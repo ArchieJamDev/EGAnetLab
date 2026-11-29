@@ -3,6 +3,9 @@
 Packaging housekeeping from jamovi's audit of 1.0.7. The results are the
 same as in 1.0.7.
 
+* Archived in Zenodo: version DOI
+  [10.5281/zenodo.24648416](https://doi.org/10.5281/zenodo.24648416).
+
 * **One icon declaration.** The `icon:` key is gone from
   `jamovi/0000.yaml`, together with `jamovi/assets/eganetlab-icon.png`.
   jamovi never read that key, so the PNG travelled in every `.jmo` without
