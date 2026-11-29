@@ -229,12 +229,17 @@ DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
 
-Defines analysis options and user interfaces. Also holds `jamovi/assets/`,
-the module's own icon and the bundled example dataset.
+Defines analysis options and user interfaces. Also holds
+`jamovi/icons/eganetlab.svg`, the ribbon icon, which `jamovi/0000.yaml`
+declares under `menuIcons:` for the `EGAnet Lab` menu group (the key must
+match `menuGroup` in both `.a.yaml` files). jamovi does not read an `icon:`
+key, so the module has none. The bundled example datasets live in `data/`.
 
 ### inst/
 
-Package-installed resources: icons/logos and the plain-text `CITATION` file.
+Package-installed resources: the translations in `inst/i18n/` and the
+`CITATION` file, which builds `citation("EGAnetLab")` from the package
+metadata (`meta$Version`) and the Zenodo DOI for all versions.
 
 ### data/ and data-raw/
 

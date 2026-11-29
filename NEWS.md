@@ -1,3 +1,26 @@
+# EGAnetLab (development version)
+
+Packaging housekeeping from jamovi's audit of 1.0.7. The results are the
+same as in 1.0.7.
+
+* **One icon declaration.** The `icon:` key is gone from
+  `jamovi/0000.yaml`, together with `jamovi/assets/eganetlab-icon.png`.
+  jamovi never read that key, so the PNG travelled in every `.jmo` without
+  being used. The ribbon icon is the one declared under `menuIcons:`
+  (`jamovi/icons/eganetlab.svg`), as since 1.0.6. The duplicate
+  `docs/logo/analysis-eganetlab.svg` is also removed: it was the first draft
+  of that same artwork, and `jamovi/icons/eganetlab.svg` is now its only
+  source.
+* **`citation("EGAnetLab")` cites the installed version.** `inst/CITATION`
+  takes the version from the package metadata, so it can no longer fall
+  behind `DESCRIPTION`. It now names the author as in `DESCRIPTION`, uses
+  the same title as the README and `CITATION.cff`, and includes the Zenodo
+  DOI for all versions
+  ([10.5281/zenodo.23886111](https://doi.org/10.5281/zenodo.23886111)).
+  Earlier versions cited "Version 1.0.0" without the DOI.
+* `ARCHITECTURE.md` and `DEVELOPER_GUIDE.md` point to
+  `jamovi/icons/eganetlab.svg` and `menuIcons:` for the ribbon icon.
+
 # EGAnetLab 1.0.7 (released 2026-11-26)
 
 The results are the same as in 1.0.6. This version answers the two points
@@ -244,6 +267,11 @@ Second round of jamovi's module audit (2026-11-13).
 * The module now has its own icon in jamovi (`jamovi/assets/eganetlab-icon.png`,
   from `docs/logo/eganetlab-icon.svg`), and the module description no longer
   says that features already available will come "in later releases".
+  *Correction (added after 1.0.7): jamovi does not read the `icon:` key that
+  declared this PNG, so it never showed in jamovi. The ribbon icon that works
+  is the `menuIcons:` declaration added in 1.0.6
+  (`jamovi/icons/eganetlab.svg`); the PNG and the `icon:` key were removed
+  after 1.0.7.*
 * New bundled dataset **Big Five personality items** (`eganetlab_bfi.csv`,
   n = 2800, from psychTools): Likert items with real missing data, negatively
   worded items for riEGA and a grouping variable. `data/README.md` now

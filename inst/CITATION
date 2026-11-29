@@ -1,9 +1,21 @@
+# R provides `meta` (the parsed DESCRIPTION) when it reads this file, so the
+# version always matches the installed package. The DOI is Zenodo's concept
+# DOI: it covers all versions and resolves to the latest one.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+doi <- "10.5281/zenodo.23886111"
+
 bibentry(
     bibtype = "Manual",
-    title = "EGAnetLab",
-    author = person("A.", "Chacon"),
+    title = "EGAnetLab: A jamovi module for Exploratory Graph Analysis",
+    author = person("Arquímedes De León", "Chacón Chacón"),
     year = "2026",
-    note = "Version 1.0.0 [jamovi module]",
+    note = paste0("Version ", version, " [jamovi module]"),
+    publisher = "Zenodo",
+    doi = doi,
     url = "https://github.com/ArchieJamDev/EGAnetLab",
-    textVersion = "Chacon, A. (2026). EGAnetLab (Version 1.0.0) [jamovi module]. https://github.com/ArchieJamDev/EGAnetLab"
+    textVersion = paste0(
+        "Chacón Chacón, A. D. L. (2026). EGAnetLab: A jamovi module for ",
+        "Exploratory Graph Analysis (Version ", version,
+        ") [Computer software]. Zenodo. https://doi.org/", doi
+    )
 )

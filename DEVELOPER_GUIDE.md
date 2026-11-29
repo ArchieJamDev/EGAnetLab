@@ -160,12 +160,16 @@ Statistical algorithms.
 
 **jamovi/**
 
-User interface definitions, plus the module's own icon and bundled example
-dataset under `jamovi/assets/`.
+User interface definitions, plus the ribbon icon `jamovi/icons/eganetlab.svg`,
+declared in `jamovi/0000.yaml` under `menuIcons:` with the key `EGAnet Lab`
+(it must match `menuGroup` in both `.a.yaml` files). jamovi does not read an
+`icon:` key, so do not add one. The bundled example datasets live in `data/`.
 
 **inst/**
 
-Package-installed icons/logos and the plain-text `CITATION` file.
+Package-installed translations (`inst/i18n/`) and the `CITATION` file.
+`citation("EGAnetLab")` takes the version from `meta$Version`, so it does
+not need editing when the version changes.
 
 **data/ and data-raw/**
 
