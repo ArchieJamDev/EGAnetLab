@@ -1,4 +1,4 @@
-# EGAnetLab (development version)
+# EGAnetLab 1.0.8 (released 2026-11-29)
 
 Packaging housekeeping from jamovi's audit of 1.0.7. The results are the
 same as in 1.0.7.
