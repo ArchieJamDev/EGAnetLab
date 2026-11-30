@@ -181,11 +181,15 @@ EGAnetLab/
 
 ├── jamovi/
 
-│   └── assets/
+│   ├── i18n/
+
+│   ├── icons/
+
+│   └── js/
 
 ├── inst/
 
-│   └── assets/
+│   └── i18n/
 
 ├── data/
 
