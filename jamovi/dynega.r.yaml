@@ -34,12 +34,12 @@ items:
   - name: keySummary
     title: Key findings
     type: Html
-    visible: (showKeySummary)
+    visible: (length(vars) > 0 && length(id) > 0 && showKeySummary)
 
   - name: choicesGuide
     title: About your choices
     type: Html
-    visible: (showChoicesGuide)
+    visible: (length(vars) > 0 && length(id) > 0 && showChoicesGuide)
 
   # Holds the cached dynEGA summary (state) and the line that says what was
   # estimated. Language changes do not clear it.
@@ -68,6 +68,7 @@ items:
   - name: summary
     title: Data and estimation
     type: Table
+    visible: (length(vars) > 0 && length(id) > 0)
     rows: 0
     refs:
       - golino_2022
@@ -100,6 +101,7 @@ items:
   - name: dataSummary
     title: Data
     type: Table
+    visible: (length(vars) > 0 && length(id) > 0)
     rows: 1
     clearWith:
       - vars
@@ -140,6 +142,7 @@ items:
   - name: membership
     title: Item membership
     type: Table
+    visible: (length(vars) > 0 && length(id) > 0)
     rows: (vars)
     refs:
       - golino_2022
@@ -172,7 +175,7 @@ items:
     title: Structure of each group
     type: Table
     rows: 0
-    visible: (levelGroup && length(group) > 0)
+    visible: (length(vars) > 0 && length(id) > 0 && levelGroup && length(group) > 0)
     clearWith:
       - vars
       - id
@@ -206,6 +209,7 @@ items:
   - name: interpretation
     title: Applied interpretation
     type: Html
+    visible: (length(vars) > 0 && length(id) > 0)
 
   - name: networkPlot
     title: Population network
@@ -213,7 +217,7 @@ items:
     width: 600
     height: 500
     renderFun: .plotNetwork
-    visible: (showNetworkPlot)
+    visible: (length(vars) > 0 && length(id) > 0 && showNetworkPlot)
     clearWith:
       - vars
       - id
@@ -252,13 +256,13 @@ items:
   - name: indStatus
     title: Structure of each person
     type: Html
-    visible: (levelIndividual)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual)
 
   - name: indFreq
     title: Number of dimensions across persons
     type: Table
     rows: 0
-    visible: (levelIndividual)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual)
     refs:
       - golino_2022
     clearWith:
@@ -293,7 +297,7 @@ items:
     title: Agreement with the population structure
     type: Table
     rows: 0
-    visible: (levelIndividual)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual)
     refs:
       - hubert_1985
     clearWith:
@@ -336,7 +340,7 @@ items:
     title: Every person
     type: Table
     rows: 0
-    visible: (levelIndividual && showIndTable)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual && showIndTable)
     clearWith:
       - vars
       - id
@@ -374,7 +378,7 @@ items:
     width: 500
     height: 350
     renderFun: .plotIndDims
-    visible: (levelIndividual && showIndPlot)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual && showIndPlot)
     clearWith:
       - vars
       - id
@@ -395,5 +399,5 @@ items:
   - name: indInterpretation
     title: Individual structures interpretation
     type: Html
-    visible: (levelIndividual)
+    visible: (length(vars) > 0 && length(id) > 0 && levelIndividual)
 ...

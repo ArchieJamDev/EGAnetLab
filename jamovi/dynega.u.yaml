@@ -152,8 +152,8 @@ children:
         margin: large
         stretchFactor: 1
         cell:
-          column: 1
-          row: 0
+          column: 0
+          row: 1
         children:
           - type: Label
             label: Nodes and Labels
@@ -176,7 +176,7 @@ children:
         stretchFactor: 1
         cell:
           column: 0
-          row: 1
+          row: 2
         children:
           - type: Label
             label: Edges
@@ -207,8 +207,8 @@ children:
         margin: large
         stretchFactor: 1
         cell:
-          column: 1
-          row: 1
+          column: 0
+          row: 3
         children:
           - type: Label
             label: Legend

@@ -1,3 +1,12 @@
+# EGAnetLab (development version)
+
+* Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
+  the Hierarchical Structure Plot are stacked in one column, so no control is
+  clipped on the right in narrow panels or longer translations.
+* Results: an analysis with no items chosen (or, in Dynamic EGA, no person ID)
+  shows only the introduction, without empty tables, empty plots or their
+  reference markers.
+
 # EGAnetLab 1.0.8 (released 2026-11-29)
 
 Packaging housekeeping from jamovi's audit of 1.0.7. The results are the

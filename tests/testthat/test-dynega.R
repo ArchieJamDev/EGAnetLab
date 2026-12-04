@@ -131,6 +131,8 @@ test_that("the introduction is shown only while the analysis is empty", {
     empty <- inSpanish(EGAnetLab::dynega(data = dynData(), vars = paste0("V", 1:24)))
     expect_true(empty$intro$visible)
     expect_match(empty$intro$content, "longitudinales intensivos", fixed = TRUE)
+    for (name in c("summary", "dataSummary", "membership", "networkPlot", "indFreq"))
+        expect_false(empty[[name]]$visible, info = name)
 })
 
 test_that("memberships are matched to the items even without names", {

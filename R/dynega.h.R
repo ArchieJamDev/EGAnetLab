@@ -448,12 +448,12 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key findings",
-                visible="(showKeySummary)"))
+                visible="(length(vars) > 0 && length(id) > 0 && showKeySummary)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="choicesGuide",
                 title="About your choices",
-                visible="(showChoicesGuide)"))
+                visible="(length(vars) > 0 && length(id) > 0 && showChoicesGuide)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="status",
@@ -479,6 +479,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="summary",
                 title="Data and estimation",
                 rows=0,
+                visible="(length(vars) > 0 && length(id) > 0)",
                 refs=list(
                     "golino_2022",
                     "boker_2010",
@@ -513,6 +514,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="dataSummary",
                 title="Data",
                 rows=1,
+                visible="(length(vars) > 0 && length(id) > 0)",
                 clearWith=list(
                     "vars",
                     "id",
@@ -558,6 +560,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="membership",
                 title="Item membership",
                 rows="(vars)",
+                visible="(length(vars) > 0 && length(id) > 0)",
                 refs=list(
                     "golino_2022"),
                 clearWith=list(
@@ -591,7 +594,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="groupTable",
                 title="Structure of each group",
                 rows=0,
-                visible="(levelGroup && length(group) > 0)",
+                visible="(length(vars) > 0 && length(id) > 0 && levelGroup && length(group) > 0)",
                 clearWith=list(
                     "vars",
                     "id",
@@ -628,7 +631,8 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
-                title="Applied interpretation"))
+                title="Applied interpretation",
+                visible="(length(vars) > 0 && length(id) > 0)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="networkPlot",
@@ -636,7 +640,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=500,
                 renderFun=".plotNetwork",
-                visible="(showNetworkPlot)",
+                visible="(length(vars) > 0 && length(id) > 0 && showNetworkPlot)",
                 clearWith=list(
                     "vars",
                     "id",
@@ -675,13 +679,13 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indStatus",
                 title="Structure of each person",
-                visible="(levelIndividual)"))
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="indFreq",
                 title="Number of dimensions across persons",
                 rows=0,
-                visible="(levelIndividual)",
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual)",
                 refs=list(
                     "golino_2022"),
                 clearWith=list(
@@ -719,7 +723,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="indAgree",
                 title="Agreement with the population structure",
                 rows=0,
-                visible="(levelIndividual)",
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual)",
                 refs=list(
                     "hubert_1985"),
                 clearWith=list(
@@ -767,7 +771,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="indTable",
                 title="Every person",
                 rows=0,
-                visible="(levelIndividual && showIndTable)",
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual && showIndTable)",
                 clearWith=list(
                     "vars",
                     "id",
@@ -809,7 +813,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=500,
                 height=350,
                 renderFun=".plotIndDims",
-                visible="(levelIndividual && showIndPlot)",
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual && showIndPlot)",
                 clearWith=list(
                     "vars",
                     "id",
@@ -830,7 +834,7 @@ dynegaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indInterpretation",
                 title="Individual structures interpretation",
-                visible="(levelIndividual)"))}))
+                visible="(length(vars) > 0 && length(id) > 0 && levelIndividual)"))}))
 
 dynegaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "dynegaBase",

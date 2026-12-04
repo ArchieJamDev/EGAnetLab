@@ -971,22 +971,23 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key findings",
-                visible="(showKeySummary)"))
+                visible="(length(vars) > 0 && showKeySummary)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="choicesGuide",
                 title="About your choices",
-                visible="(showChoicesGuide)"))
+                visible="(length(vars) > 0 && showChoicesGuide)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="summaryGuide",
                 title="Dimensional structure",
-                visible="(showGuides)"))
+                visible="(length(vars) > 0 && showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Dimensional structure",
                 rows=0,
+                visible="(length(vars) > 0)",
                 refs=list(
                     "golino_2017",
                     "golino_2020",
@@ -1015,6 +1016,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="solution",
                 title="Solution",
                 rows=1,
+                visible="(length(vars) > 0)",
                 refs=list(
                     "golino_2021"),
                 clearWith=list(
@@ -1044,6 +1046,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="membership",
                 title="Item membership",
                 rows="(vars)",
+                visible="(length(vars) > 0)",
                 refs=list(
                     "golino_2017"),
                 clearWith=list(
@@ -1069,13 +1072,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="loadingsGuide",
                 title="Network loadings",
-                visible="(showGuides && showLoadings)"))
+                visible="(length(vars) > 0 && showGuides && showLoadings)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="loadings",
                 title="Network loadings (standardized)",
                 rows="(vars)",
-                visible="(showLoadings)",
+                visible="(length(vars) > 0 && showLoadings)",
                 refs=list(
                     "christensen_2021_loadings"),
                 clearWith=list(
@@ -1096,13 +1099,14 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="interpretation",
-                title="Applied interpretation"))
+                title="Applied interpretation",
+                visible="(length(vars) > 0)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="edgeTable",
                 title="Network connections",
                 rows=0,
-                visible="(showEdgeTable)",
+                visible="(length(vars) > 0 && showEdgeTable)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1137,7 +1141,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=500,
                 renderFun=".plotNetwork",
-                visible="(showNetworkPlot)",
+                visible="(length(vars) > 0 && showNetworkPlot)",
                 clearWith=list(
                     "runHier",
                     "vars",
@@ -1170,13 +1174,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="scoresGuide",
                 title="Network scores",
-                visible="(showGuides && netScores)"))
+                visible="(length(vars) > 0 && showGuides && netScores)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="scores",
                 title="Network scores",
                 rows=0,
-                visible="(netScores)",
+                visible="(length(vars) > 0 && netScores)",
                 refs=list(
                     "christensen_2021_loadings"),
                 clearWith=list(
@@ -1248,13 +1252,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="compareStatus",
                 title="Compare structures (TEFI)",
-                visible="(runCompare)"))
+                visible="(length(vars) > 0 && runCompare)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="compareTable",
                 title="Structures compared",
                 rows=0,
-                visible="(runCompare)",
+                visible="(length(vars) > 0 && runCompare)",
                 refs=list(
                     "golino_2021"),
                 clearWith=list(
@@ -1313,7 +1317,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="compareMembership",
                 title="Item membership by structure",
                 rows="(vars)",
-                visible="(runCompare)",
+                visible="(length(vars) > 0 && runCompare)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1340,18 +1344,18 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="compareInterpretation",
                 title="Structure comparison interpretation",
-                visible="(runCompare)"))
+                visible="(length(vars) > 0 && runCompare)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="hierStatus",
                 title="Hierarchical EGA",
-                visible="(runHier)"))
+                visible="(length(vars) > 0 && runHier)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="hierSummary",
                 title="Hierarchical structure",
                 rows=0,
-                visible="(runHier)",
+                visible="(length(vars) > 0 && runHier)",
                 refs=list(
                     "jimenez_2023"),
                 clearWith=list(
@@ -1381,7 +1385,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="hierMembership",
                 title="Item membership by level",
                 rows="(vars)",
-                visible="(runHier)",
+                visible="(length(vars) > 0 && runHier)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1416,7 +1420,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=700,
                 height=450,
                 renderFun=".plotHier",
-                visible="(runHier)",
+                visible="(length(vars) > 0 && runHier)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1437,18 +1441,18 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="hierInterpretation",
                 title="Hierarchical EGA interpretation",
-                visible="(runHier)"))
+                visible="(length(vars) > 0 && runHier)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="riStatus",
                 title="Wording effects (random-intercept EGA)",
-                visible="(runRI)"))
+                visible="(length(vars) > 0 && runRI)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="riSummary",
                 title="Random-intercept EGA",
                 rows=0,
-                visible="(runRI)",
+                visible="(length(vars) > 0 && runRI)",
                 refs=list(
                     "eganet"),
                 clearWith=list(
@@ -1488,7 +1492,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="riMembership",
                 title="Item membership with and without wording control",
                 rows="(vars)",
-                visible="(runRI)",
+                visible="(length(vars) > 0 && runRI)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1525,18 +1529,18 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="riInterpretation",
                 title="Wording effects interpretation",
-                visible="(runRI)"))
+                visible="(length(vars) > 0 && runRI)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="uvaStatus",
                 title="Redundancy (UVA)",
-                visible="(runUVA)"))
+                visible="(length(vars) > 0 && runUVA)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="uvaPairs",
                 title="Item pairs by weighted topological overlap",
                 rows=0,
-                visible="(runUVA)",
+                visible="(length(vars) > 0 && runUVA)",
                 refs=list(
                     "christensen_2023_uva"),
                 clearWith=list(
@@ -1576,7 +1580,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="uvaSets",
                 title="Redundant sets",
                 rows=0,
-                visible="(runUVA)",
+                visible="(length(vars) > 0 && runUVA)",
                 refs=list(
                     "christensen_2023_uva"),
                 clearWith=list(
@@ -1610,12 +1614,12 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="uvaInterpretation",
                 title="Redundancy interpretation",
-                visible="(runUVA)"))
+                visible="(length(vars) > 0 && runUVA)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="bootStatus",
                 title="Stability (bootstrap)",
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1632,12 +1636,12 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bootSummaryGuide",
                 title="Number of dimensions across samples",
-                visible="(showGuides && runBoot)"))
+                visible="(length(vars) > 0 && showGuides && runBoot)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="bootSummary",
                 title="Number of dimensions across samples",
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 rows=0,
                 refs=list(
                     "christensen_2021_boot",
@@ -1669,7 +1673,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="bootDims",
                 title="Number of dimensions",
                 rows=1,
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 refs=list(
                     "christensen_2021_boot"),
                 clearWith=list(
@@ -1711,7 +1715,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bootFrequency",
                 title="Frequency of the number of dimensions",
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 rows=0,
                 clearWith=list(
                     "vars",
@@ -1743,7 +1747,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bootDimStability",
                 title="Dimension stability",
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 rows=0,
                 refs=list(
                     "christensen_2021_boot"),
@@ -1782,7 +1786,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bootItemStability",
                 title="Item stability",
-                visible="(runBoot)",
+                visible="(length(vars) > 0 && runBoot)",
                 rows="(vars)",
                 refs=list(
                     "christensen_2021_boot"),
@@ -1822,7 +1826,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bootInterpretation",
                 title="Stability interpretation",
-                visible="(runBoot)"))
+                visible="(length(vars) > 0 && runBoot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="bootItemPlot",
@@ -1830,7 +1834,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=450,
                 renderFun=".plotBootItems",
-                visible="(runBoot && showItemPlot)",
+                visible="(length(vars) > 0 && runBoot && showItemPlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1851,7 +1855,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=550,
                 height=400,
                 renderFun=".plotBootFrequency",
-                visible="(runBoot && showFrequencyPlot)",
+                visible="(length(vars) > 0 && runBoot && showFrequencyPlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -1868,13 +1872,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cfaStatus",
                 title="Confirmatory factor analysis",
-                visible="(runCFA)"))
+                visible="(length(vars) > 0 && runCFA)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cfaCompare",
                 title="Total sample and random subsamples",
                 rows=0,
-                visible="(runCFA)",
+                visible="(length(vars) > 0 && runCFA)",
                 refs=list(
                     "rosseel_2012",
                     "hu_bentler_1999",
@@ -1972,7 +1976,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="cfaCompareMore",
                 title="Additional fit indices",
                 rows=0,
-                visible="(runCFA)",
+                visible="(length(vars) > 0 && runCFA)",
                 refs=list(
                     "schermelleh_engel_2003"),
                 clearWith=list(
@@ -2022,7 +2026,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="cfaMembership",
                 title="Item membership by sample",
                 rows="(vars)",
-                visible="(runCFA && splitSample)",
+                visible="(length(vars) > 0 && runCFA && splitSample)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2063,7 +2067,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="cfaLoadings",
                 title="CFA standardized loadings",
                 rows="(vars)",
-                visible="(runCFA)",
+                visible="(length(vars) > 0 && runCFA)",
                 refs=list(
                     "rosseel_2012"),
                 clearWith=list(
@@ -2101,13 +2105,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cfaInterpretation",
                 title="CFA interpretation",
-                visible="(runCFA)"))
+                visible="(length(vars) > 0 && runCFA)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cfaHierModels",
                 title="Models with and without hierarchy (total sample)",
                 rows=0,
-                visible="(runCFA && runHier)",
+                visible="(length(vars) > 0 && runCFA && runHier)",
                 refs=list(
                     "rosseel_2012",
                     "reise_2012"),
@@ -2175,13 +2179,13 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cfaBifactorGuide",
                 title="Bifactor loadings",
-                visible="(showGuides && runCFA && runHier)"))
+                visible="(length(vars) > 0 && showGuides && runCFA && runHier)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cfaBifactorLoadings",
                 title="Bifactor model loadings (standardized, total sample)",
                 rows=0,
-                visible="(runCFA && runHier)",
+                visible="(length(vars) > 0 && runCFA && runHier)",
                 refs=list(
                     "rosseel_2012",
                     "rodriguez_2016"),
@@ -2227,23 +2231,23 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cfaBifactorInterpretation",
                 title="Bifactor loadings interpretation",
-                visible="(runCFA && runHier)"))
+                visible="(length(vars) > 0 && runCFA && runHier)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="cfaHierInterpretation",
                 title="Hierarchical models interpretation",
-                visible="(runCFA && runHier)"))
+                visible="(length(vars) > 0 && runCFA && runHier)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="cenStatus",
                 title="Centrality",
-                visible="(runCentrality)"))
+                visible="(length(vars) > 0 && runCentrality)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cenTable",
                 title="Centrality of each item",
                 rows="(vars)",
-                visible="(runCentrality)",
+                visible="(length(vars) > 0 && runCentrality)",
                 refs=list(
                     "opsahl_2010",
                     "robinaugh_2016",
@@ -2294,7 +2298,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=450,
                 renderFun=".plotCentrality",
-                visible="(runCentrality && showCenPlot)",
+                visible="(length(vars) > 0 && runCentrality && showCenPlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2310,12 +2314,12 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cenInterpretation",
                 title="Centrality interpretation",
-                visible="(runCentrality)"))
+                visible="(length(vars) > 0 && runCentrality)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="bnStatus",
                 title="Network stability",
-                visible="(runBootnet)",
+                visible="(length(vars) > 0 && runBootnet)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2334,7 +2338,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="bnCS",
                 title="Centrality stability (CS coefficient)",
                 rows=0,
-                visible="(runBootnet)",
+                visible="(length(vars) > 0 && runBootnet)",
                 refs=list(
                     "epskamp_2018"),
                 clearWith=list(
@@ -2369,7 +2373,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="bnEdges",
                 title="Edge weights with bootstrap intervals",
                 rows=0,
-                visible="(runBootnet)",
+                visible="(length(vars) > 0 && runBootnet)",
                 refs=list(
                     "epskamp_2018"),
                 clearWith=list(
@@ -2418,7 +2422,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=500,
                 renderFun=".plotEdgeCI",
-                visible="(runBootnet && showEdgeCIPlot)",
+                visible="(length(vars) > 0 && runBootnet && showEdgeCIPlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2438,7 +2442,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=400,
                 renderFun=".plotCaseDrop",
-                visible="(runBootnet && showCasePlot)",
+                visible="(length(vars) > 0 && runBootnet && showCasePlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2456,18 +2460,18 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="bnInterpretation",
                 title="Network stability interpretation",
-                visible="(runBootnet)"))
+                visible="(length(vars) > 0 && runBootnet)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="groupStatus",
                 title="Group comparison",
-                visible="(runInvariance || runNCT)"))
+                visible="(length(vars) > 0 && (runInvariance || runNCT))"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groupSizes",
                 title="Groups compared",
                 rows=0,
-                visible="(runInvariance || runNCT)",
+                visible="(length(vars) > 0 && (runInvariance || runNCT))",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2493,7 +2497,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="invStatus",
                 title="Metric invariance",
-                visible="(runInvariance)",
+                visible="(length(vars) > 0 && runInvariance)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2513,7 +2517,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="invTable",
                 title="Network loadings by group",
                 rows=0,
-                visible="(runInvariance)",
+                visible="(length(vars) > 0 && runInvariance)",
                 refs=list(
                     "jamison_2024"),
                 clearWith=list(
@@ -2580,7 +2584,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=600,
                 height=450,
                 renderFun=".plotInvariance",
-                visible="(runInvariance && showInvPlot)",
+                visible="(length(vars) > 0 && runInvariance && showInvPlot)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2600,12 +2604,12 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="invInterpretation",
                 title="Metric invariance interpretation",
-                visible="(runInvariance)"))
+                visible="(length(vars) > 0 && runInvariance)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="nctStatus",
                 title="Network Comparison Test",
-                visible="(runNCT)",
+                visible="(length(vars) > 0 && runNCT)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2628,7 +2632,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="nctGlobal",
                 title="Global network comparison",
                 rows=0,
-                visible="(runNCT)",
+                visible="(length(vars) > 0 && runNCT)",
                 refs=list(
                     "van_borkulo_2023"),
                 clearWith=list(
@@ -2682,7 +2686,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="nctEdgeTable",
                 title="Edges that differ",
                 rows=0,
-                visible="(runNCT && nctEdges)",
+                visible="(length(vars) > 0 && runNCT && nctEdges)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2734,7 +2738,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="nctCentralityTable",
                 title="Node strength and expected influence",
                 rows=0,
-                visible="(runNCT && nctCentrality)",
+                visible="(length(vars) > 0 && runNCT && nctCentrality)",
                 clearWith=list(
                     "vars",
                     "negItems",
@@ -2779,7 +2783,7 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="nctInterpretation",
                 title="Network Comparison Test interpretation",
-                visible="(runNCT)"))
+                visible="(length(vars) > 0 && runNCT)"))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="splitOV",

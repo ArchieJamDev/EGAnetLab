@@ -97,6 +97,24 @@ test_that("ega tolerates accented and symbol item names", {
 # los datos se leen con readDataset() y .run() retorna temprano mostrando
 # solo la introducción. Lo que sí puede probarse aquí es el veredicto del
 # helper de validación ante una selección vacía.
+# The results themselves can be built without data, which is how jamovi
+# shows the empty analysis: only the introduction, no empty tables.
+# ES: Los resultados pueden construirse sin datos, que es como jamovi
+# muestra el análisis vacío: solo la introducción, sin tablas vacías.
+test_that("an empty analysis shows no empty tables or plots", {
+
+    results <- EGAnetLab:::egaResults$new(options = EGAnetLab:::egaOptions$new())
+    expect_true(results$intro$visible)
+    for (name in c("summary", "solution", "membership", "interpretation",
+                   "loadings", "networkPlot", "keySummary", "summaryGuide"))
+        expect_false(results[[name]]$visible, info = name)
+
+    chosen <- EGAnetLab:::egaResults$new(
+        options = EGAnetLab:::egaOptions$new(vars = c("a", "b", "c")))
+    for (name in c("summary", "solution", "membership", "networkPlot"))
+        expect_true(chosen[[name]]$visible, info = name)
+})
+
 test_that("item preparation flags an empty selection as too few items", {
 
     data <- edgeStructureData()

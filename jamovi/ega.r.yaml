@@ -34,21 +34,22 @@ items:
   - name: keySummary
     title: Key findings
     type: Html
-    visible: (showKeySummary)
+    visible: (length(vars) > 0 && showKeySummary)
 
   - name: choicesGuide
     title: About your choices
     type: Html
-    visible: (showChoicesGuide)
+    visible: (length(vars) > 0 && showChoicesGuide)
 
   - name: summaryGuide
     title: Dimensional structure
     type: Html
-    visible: (showGuides)
+    visible: (length(vars) > 0 && showGuides)
 
   - name: summary
     title: Dimensional structure
     type: Table
+    visible: (length(vars) > 0)
     rows: 0
     refs:
       - golino_2017
@@ -78,6 +79,7 @@ items:
   - name: solution
     title: Solution
     type: Table
+    visible: (length(vars) > 0)
     rows: 1
     refs:
       - golino_2021
@@ -104,6 +106,7 @@ items:
   - name: membership
     title: Item membership
     type: Table
+    visible: (length(vars) > 0)
     rows: (vars)
     refs:
       - golino_2017
@@ -128,13 +131,13 @@ items:
   - name: loadingsGuide
     title: Network loadings
     type: Html
-    visible: (showGuides && showLoadings)
+    visible: (length(vars) > 0 && showGuides && showLoadings)
 
   - name: loadings
     title: Network loadings (standardized)
     type: Table
     rows: (vars)
-    visible: (showLoadings)
+    visible: (length(vars) > 0 && showLoadings)
     refs:
       - christensen_2021_loadings
     clearWith:
@@ -155,12 +158,13 @@ items:
   - name: interpretation
     title: Applied interpretation
     type: Html
+    visible: (length(vars) > 0)
 
   - name: edgeTable
     title: Network connections
     type: Table
     rows: 0
-    visible: (showEdgeTable)
+    visible: (length(vars) > 0 && showEdgeTable)
     clearWith:
       - vars
       - negItems
@@ -191,7 +195,7 @@ items:
     width: 600
     height: 500
     renderFun: .plotNetwork
-    visible: (showNetworkPlot)
+    visible: (length(vars) > 0 && showNetworkPlot)
     clearWith:
       - runHier
       - vars
@@ -229,13 +233,13 @@ items:
   - name: scoresGuide
     title: Network scores
     type: Html
-    visible: (showGuides && netScores)
+    visible: (length(vars) > 0 && showGuides && netScores)
 
   - name: scores
     title: Network scores
     type: Table
     rows: 0
-    visible: (netScores)
+    visible: (length(vars) > 0 && netScores)
     refs:
       - christensen_2021_loadings
     clearWith:
@@ -308,13 +312,13 @@ items:
   - name: compareStatus
     title: Compare structures (TEFI)
     type: Html
-    visible: (runCompare)
+    visible: (length(vars) > 0 && runCompare)
 
   - name: compareTable
     title: Structures compared
     type: Table
     rows: 0
-    visible: (runCompare)
+    visible: (length(vars) > 0 && runCompare)
     refs:
       - golino_2021
     clearWith:
@@ -365,7 +369,7 @@ items:
     title: Item membership by structure
     type: Table
     rows: (vars)
-    visible: (runCompare)
+    visible: (length(vars) > 0 && runCompare)
     clearWith:
       - vars
       - negItems
@@ -390,7 +394,7 @@ items:
   - name: compareInterpretation
     title: Structure comparison interpretation
     type: Html
-    visible: (runCompare)
+    visible: (length(vars) > 0 && runCompare)
 
   # ---------------------------------------------------------------------------
   # Hierarchical EGA and random-intercept EGA: shown only when ticked.
@@ -401,13 +405,13 @@ items:
   - name: hierStatus
     title: Hierarchical EGA
     type: Html
-    visible: (runHier)
+    visible: (length(vars) > 0 && runHier)
 
   - name: hierSummary
     title: Hierarchical structure
     type: Table
     rows: 0
-    visible: (runHier)
+    visible: (length(vars) > 0 && runHier)
     refs:
       - jimenez_2023
     clearWith:
@@ -434,7 +438,7 @@ items:
     title: Item membership by level
     type: Table
     rows: (vars)
-    visible: (runHier)
+    visible: (length(vars) > 0 && runHier)
     clearWith:
       - vars
       - negItems
@@ -465,7 +469,7 @@ items:
     width: 700
     height: 450
     renderFun: .plotHier
-    visible: (runHier)
+    visible: (length(vars) > 0 && runHier)
     clearWith:
       - vars
       - negItems
@@ -486,18 +490,18 @@ items:
   - name: hierInterpretation
     title: Hierarchical EGA interpretation
     type: Html
-    visible: (runHier)
+    visible: (length(vars) > 0 && runHier)
 
   - name: riStatus
     title: Wording effects (random-intercept EGA)
     type: Html
-    visible: (runRI)
+    visible: (length(vars) > 0 && runRI)
 
   - name: riSummary
     title: Random-intercept EGA
     type: Table
     rows: 0
-    visible: (runRI)
+    visible: (length(vars) > 0 && runRI)
     refs:
       - eganet
     clearWith:
@@ -532,7 +536,7 @@ items:
     title: Item membership with and without wording control
     type: Table
     rows: (vars)
-    visible: (runRI)
+    visible: (length(vars) > 0 && runRI)
     clearWith:
       - vars
       - negItems
@@ -564,7 +568,7 @@ items:
   - name: riInterpretation
     title: Wording effects interpretation
     type: Html
-    visible: (runRI)
+    visible: (length(vars) > 0 && runRI)
 
   # ---------------------------------------------------------------------------
   # Redundancy (UVA): shown only when "Check redundancy (UVA)" is ticked.
@@ -575,13 +579,13 @@ items:
   - name: uvaStatus
     title: Redundancy (UVA)
     type: Html
-    visible: (runUVA)
+    visible: (length(vars) > 0 && runUVA)
 
   - name: uvaPairs
     title: Item pairs by weighted topological overlap
     type: Table
     rows: 0
-    visible: (runUVA)
+    visible: (length(vars) > 0 && runUVA)
     refs:
       - christensen_2023_uva
     clearWith:
@@ -616,7 +620,7 @@ items:
     title: Redundant sets
     type: Table
     rows: 0
-    visible: (runUVA)
+    visible: (length(vars) > 0 && runUVA)
     refs:
       - christensen_2023_uva
     clearWith:
@@ -646,7 +650,7 @@ items:
   - name: uvaInterpretation
     title: Redundancy interpretation
     type: Html
-    visible: (runUVA)
+    visible: (length(vars) > 0 && runUVA)
 
   # ---------------------------------------------------------------------------
   # Stability (bootstrap): shown only when "Run bootstrap" is ticked.
@@ -660,7 +664,7 @@ items:
   - name: bootStatus
     title: Stability (bootstrap)
     type: Html
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     clearWith:
       - vars
       - negItems
@@ -677,12 +681,12 @@ items:
   - name: bootSummaryGuide
     title: Number of dimensions across samples
     type: Html
-    visible: (showGuides && runBoot)
+    visible: (length(vars) > 0 && showGuides && runBoot)
 
   - name: bootSummary
     title: Number of dimensions across samples
     type: Table
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     rows: 0
     refs:
       - christensen_2021_boot
@@ -712,7 +716,7 @@ items:
     title: Number of dimensions
     type: Table
     rows: 1
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     refs:
       - christensen_2021_boot
     clearWith:
@@ -749,7 +753,7 @@ items:
   - name: bootFrequency
     title: Frequency of the number of dimensions
     type: Table
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     rows: 0
     clearWith:
       - vars
@@ -778,7 +782,7 @@ items:
   - name: bootDimStability
     title: Dimension stability
     type: Table
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     rows: 0
     refs:
       - christensen_2021_boot
@@ -813,7 +817,7 @@ items:
   - name: bootItemStability
     title: Item stability
     type: Table
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
     rows: (vars)
     refs:
       - christensen_2021_boot
@@ -849,7 +853,7 @@ items:
   - name: bootInterpretation
     title: Stability interpretation
     type: Html
-    visible: (runBoot)
+    visible: (length(vars) > 0 && runBoot)
 
   - name: bootItemPlot
     title: Item stability
@@ -857,7 +861,7 @@ items:
     width: 600
     height: 450
     renderFun: .plotBootItems
-    visible: (runBoot && showItemPlot)
+    visible: (length(vars) > 0 && runBoot && showItemPlot)
     clearWith:
       - vars
       - negItems
@@ -878,7 +882,7 @@ items:
     width: 550
     height: 400
     renderFun: .plotBootFrequency
-    visible: (runBoot && showFrequencyPlot)
+    visible: (length(vars) > 0 && runBoot && showFrequencyPlot)
     clearWith:
       - vars
       - negItems
@@ -901,13 +905,13 @@ items:
   - name: cfaStatus
     title: Confirmatory factor analysis
     type: Html
-    visible: (runCFA)
+    visible: (length(vars) > 0 && runCFA)
 
   - name: cfaCompare
     title: Total sample and random subsamples
     type: Table
     rows: 0
-    visible: (runCFA)
+    visible: (length(vars) > 0 && runCFA)
     refs:
       - rosseel_2012
       - hu_bentler_1999
@@ -989,7 +993,7 @@ items:
     title: Additional fit indices
     type: Table
     rows: 0
-    visible: (runCFA)
+    visible: (length(vars) > 0 && runCFA)
     refs:
       - schermelleh_engel_2003
     clearWith:
@@ -1033,7 +1037,7 @@ items:
     title: Item membership by sample
     type: Table
     rows: (vars)
-    visible: (runCFA && splitSample)
+    visible: (length(vars) > 0 && runCFA && splitSample)
     clearWith:
       - vars
       - negItems
@@ -1069,7 +1073,7 @@ items:
     title: CFA standardized loadings
     type: Table
     rows: (vars)
-    visible: (runCFA)
+    visible: (length(vars) > 0 && runCFA)
     refs:
       - rosseel_2012
     clearWith:
@@ -1103,13 +1107,13 @@ items:
   - name: cfaInterpretation
     title: CFA interpretation
     type: Html
-    visible: (runCFA)
+    visible: (length(vars) > 0 && runCFA)
 
   - name: cfaHierModels
     title: Models with and without hierarchy (total sample)
     type: Table
     rows: 0
-    visible: (runCFA && runHier)
+    visible: (length(vars) > 0 && runCFA && runHier)
     refs:
       - rosseel_2012
       - reise_2012
@@ -1166,13 +1170,13 @@ items:
   - name: cfaBifactorGuide
     title: Bifactor loadings
     type: Html
-    visible: (showGuides && runCFA && runHier)
+    visible: (length(vars) > 0 && showGuides && runCFA && runHier)
 
   - name: cfaBifactorLoadings
     title: Bifactor model loadings (standardized, total sample)
     type: Table
     rows: 0
-    visible: (runCFA && runHier)
+    visible: (length(vars) > 0 && runCFA && runHier)
     refs:
       - rosseel_2012
       - rodriguez_2016
@@ -1212,12 +1216,12 @@ items:
   - name: cfaBifactorInterpretation
     title: Bifactor loadings interpretation
     type: Html
-    visible: (runCFA && runHier)
+    visible: (length(vars) > 0 && runCFA && runHier)
 
   - name: cfaHierInterpretation
     title: Hierarchical models interpretation
     type: Html
-    visible: (runCFA && runHier)
+    visible: (length(vars) > 0 && runCFA && runHier)
 
   # ---------------------------------------------------------------------------
   # Group comparison: metric invariance and NCT.
@@ -1231,13 +1235,13 @@ items:
   - name: cenStatus
     title: Centrality
     type: Html
-    visible: (runCentrality)
+    visible: (length(vars) > 0 && runCentrality)
 
   - name: cenTable
     title: Centrality of each item
     type: Table
     rows: (vars)
-    visible: (runCentrality)
+    visible: (length(vars) > 0 && runCentrality)
     refs:
       - opsahl_2010
       - robinaugh_2016
@@ -1282,7 +1286,7 @@ items:
     width: 600
     height: 450
     renderFun: .plotCentrality
-    visible: (runCentrality && showCenPlot)
+    visible: (length(vars) > 0 && runCentrality && showCenPlot)
     clearWith:
       - vars
       - negItems
@@ -1298,12 +1302,12 @@ items:
   - name: cenInterpretation
     title: Centrality interpretation
     type: Html
-    visible: (runCentrality)
+    visible: (length(vars) > 0 && runCentrality)
 
   - name: bnStatus
     title: Network stability
     type: Html
-    visible: (runBootnet)
+    visible: (length(vars) > 0 && runBootnet)
     clearWith:
       - vars
       - negItems
@@ -1322,7 +1326,7 @@ items:
     title: Centrality stability (CS coefficient)
     type: Table
     rows: 0
-    visible: (runBootnet)
+    visible: (length(vars) > 0 && runBootnet)
     refs:
       - epskamp_2018
     clearWith:
@@ -1354,7 +1358,7 @@ items:
     title: Edge weights with bootstrap intervals
     type: Table
     rows: 0
-    visible: (runBootnet)
+    visible: (length(vars) > 0 && runBootnet)
     refs:
       - epskamp_2018
     clearWith:
@@ -1398,7 +1402,7 @@ items:
     width: 600
     height: 500
     renderFun: .plotEdgeCI
-    visible: (runBootnet && showEdgeCIPlot)
+    visible: (length(vars) > 0 && runBootnet && showEdgeCIPlot)
     clearWith:
       - vars
       - negItems
@@ -1418,7 +1422,7 @@ items:
     width: 600
     height: 400
     renderFun: .plotCaseDrop
-    visible: (runBootnet && showCasePlot)
+    visible: (length(vars) > 0 && runBootnet && showCasePlot)
     clearWith:
       - vars
       - negItems
@@ -1436,18 +1440,18 @@ items:
   - name: bnInterpretation
     title: Network stability interpretation
     type: Html
-    visible: (runBootnet)
+    visible: (length(vars) > 0 && runBootnet)
 
   - name: groupStatus
     title: Group comparison
     type: Html
-    visible: (runInvariance || runNCT)
+    visible: (length(vars) > 0 && (runInvariance || runNCT))
 
   - name: groupSizes
     title: Groups compared
     type: Table
     rows: 0
-    visible: (runInvariance || runNCT)
+    visible: (length(vars) > 0 && (runInvariance || runNCT))
     clearWith:
       - vars
       - negItems
@@ -1471,7 +1475,7 @@ items:
   - name: invStatus
     title: Metric invariance
     type: Html
-    visible: (runInvariance)
+    visible: (length(vars) > 0 && runInvariance)
     clearWith:
       - vars
       - negItems
@@ -1491,7 +1495,7 @@ items:
     title: Network loadings by group
     type: Table
     rows: 0
-    visible: (runInvariance)
+    visible: (length(vars) > 0 && runInvariance)
     refs:
       - jamison_2024
     clearWith:
@@ -1549,7 +1553,7 @@ items:
     width: 600
     height: 450
     renderFun: .plotInvariance
-    visible: (runInvariance && showInvPlot)
+    visible: (length(vars) > 0 && runInvariance && showInvPlot)
     clearWith:
       - vars
       - negItems
@@ -1569,12 +1573,12 @@ items:
   - name: invInterpretation
     title: Metric invariance interpretation
     type: Html
-    visible: (runInvariance)
+    visible: (length(vars) > 0 && runInvariance)
 
   - name: nctStatus
     title: Network Comparison Test
     type: Html
-    visible: (runNCT)
+    visible: (length(vars) > 0 && runNCT)
     clearWith:
       - vars
       - negItems
@@ -1597,7 +1601,7 @@ items:
     title: Global network comparison
     type: Table
     rows: 0
-    visible: (runNCT)
+    visible: (length(vars) > 0 && runNCT)
     refs:
       - van_borkulo_2023
     clearWith:
@@ -1645,7 +1649,7 @@ items:
     title: Edges that differ
     type: Table
     rows: 0
-    visible: (runNCT && nctEdges)
+    visible: (length(vars) > 0 && runNCT && nctEdges)
     clearWith:
       - vars
       - negItems
@@ -1691,7 +1695,7 @@ items:
     title: Node strength and expected influence
     type: Table
     rows: 0
-    visible: (runNCT && nctCentrality)
+    visible: (length(vars) > 0 && runNCT && nctCentrality)
     clearWith:
       - vars
       - negItems
@@ -1731,7 +1735,7 @@ items:
   - name: nctInterpretation
     title: Network Comparison Test interpretation
     type: Html
-    visible: (runNCT)
+    visible: (length(vars) > 0 && runNCT)
 
   - name: splitOV
     title: Subsample
