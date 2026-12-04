@@ -1,4 +1,6 @@
-# EGAnetLab (development version)
+# EGAnetLab 1.0.9 (released 2026-12-04)
+
+Interface fixes. The results are the same as in 1.0.8.
 
 * Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
   the Hierarchical Structure Plot are stacked in one column, so no control is
@@ -7,6 +9,8 @@
   reaches past the right edge of the panel (NCT correlations, structure to
   test for invariance, coding of negatively worded items, sample split,
   wording effects, NCT centrality and the Dynamic EGA derivative).
+* jamovi library: shorter module description, with a link to the full
+  manual.
 * Results: an analysis with no items chosen (or, in Dynamic EGA, no person ID)
   shows only the introduction, without empty tables, empty plots or their
   reference markers.
