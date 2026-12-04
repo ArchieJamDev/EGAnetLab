@@ -299,7 +299,7 @@ options:
     options:
       - title: Already reversed
         name: recoded
-      - title: As answered (not reversed)
+      - title: Not reversed
         name: raw
     default: recoded
 
@@ -315,7 +315,7 @@ options:
     default: false
 
   - name: runRI
-    title: Control wording effects (random-intercept EGA)
+    title: Control wording effects (random intercept)
     type: Bool
     default: false
 
@@ -349,7 +349,7 @@ options:
     default: auto
 
   - name: splitSample
-    title: Split the sample at random (EGA in one subsample, CFA in the other)
+    title: Split the sample at random (EGA / CFA)
     type: Bool
     default: false
 
@@ -412,9 +412,9 @@ options:
     title: Structure to test
     type: List
     options:
-      - title: EGA solution (configural invariance assumed)
+      - title: EGA solution (assumed equal)
         name: ega
-      - title: Test configural invariance first (bootstrap)
+      - title: Configural invariance first
         name: configural
     default: ega
 
@@ -460,7 +460,7 @@ options:
     options:
       - title: Pearson (fast)
         name: pearson
-      - title: Same as EGA (polychoric with ordinal items, slow)
+      - title: Same as EGA (slower)
         name: ega
     default: pearson
 

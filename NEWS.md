@@ -3,6 +3,10 @@
 * Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
   the Hierarchical Structure Plot are stacked in one column, so no control is
   clipped on the right in narrow panels or longer translations.
+* Options panel: the longest option and choice titles are shorter, so no row
+  reaches past the right edge of the panel (NCT correlations, structure to
+  test for invariance, coding of negatively worded items, sample split,
+  wording effects, NCT centrality and the Dynamic EGA derivative).
 * Results: an analysis with no items chosen (or, in Dynamic EGA, no person ID)
   shows only the introduction, without empty tables, empty plots or their
   reference markers.

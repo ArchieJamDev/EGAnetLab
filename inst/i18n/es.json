@@ -77,8 +77,8 @@
             "Acceleration (2)": [
                 "Aceleración (2)"
             ],
-            "Acceleration (2, second derivative)": [
-                "Aceleración (2, segunda derivada)"
+            "Acceleration (2nd derivative)": [
+                "Aceleración (2.ª derivada)"
             ],
             "Across %d samples, the most frequent solution has %d dimensions (%s of samples), the same number found in the original sample. The median is %s, with 95%% of samples between %s and %s dimensions.": [
                 "En %d muestras, la solución más frecuente tiene %d dimensiones (%s de las muestras), el mismo número hallado en la muestra original. La mediana es %s, y el 95%% de las muestras está entre %s y %s dimensiones."
@@ -134,8 +134,8 @@
             "Applied interpretation": [
                 "Interpretación aplicada"
             ],
-            "As answered (not reversed)": [
-                "Tal como se respondieron (sin invertir)"
+            "Not reversed": [
+                "Sin invertir"
             ],
             "Assessment": [
                 "Valoración"
@@ -416,8 +416,8 @@
             "Connections that differ between the networks after the correction for multiple tests: %d (see the edge table).": [
                 "Conexiones que difieren entre las redes tras la corrección por pruebas múltiples: %d (ver la tabla de aristas)."
             ],
-            "Control wording effects (random-intercept EGA)": [
-                "Controlar efectos de redacción (EGA con intercepto aleatorio)"
+            "Control wording effects (random intercept)": [
+                "Controlar efectos de redacción (intercepto aleatorio)"
             ],
             "Controlling for a wording effect changes the structure: %d dimensions with the random intercept against %d without it (Random-intercept EGA).": [
                 "Controlar un efecto de redacción cambia la estructura: %d dimensiones con el intercepto aleatorio frente a %d sin él (EGA con intercepto aleatorio)."
@@ -596,8 +596,8 @@
             "EGA solution (%s)": [
                 "Solución de EGA (%s)"
             ],
-            "EGA solution (configural invariance assumed)": [
-                "Solución del EGA (se asume invarianza configural)"
+            "EGA solution (assumed equal)": [
+                "Solución del EGA (asumida igual)"
             ],
             "EGA with %s": [
                 "EGA con %s"
@@ -1178,8 +1178,8 @@
             "Level (0)": [
                 "Nivel (0)"
             ],
-            "Level (0, the values themselves)": [
-                "Nivel (0, los valores mismos)"
+            "Level (the values themselves)": [
+                "Nivel (los valores mismos)"
             ],
             "Level names": [
                 "Nombres de los niveles"
@@ -1730,8 +1730,8 @@
             "Rate of change (1)": [
                 "Velocidad de cambio (1)"
             ],
-            "Rate of change (1, first derivative)": [
-                "Velocidad de cambio (1, primera derivada)"
+            "Rate of change (1st derivative)": [
+                "Velocidad de cambio (1.ª derivada)"
             ],
             "Raw values: strength and expected influence are sums of partial correlations.": [
                 "Valores sin estandarizar: la fuerza y la influencia esperada son sumas de correlaciones parciales."
@@ -1814,8 +1814,8 @@
             "Same Items, Second Measurement": [
                 "Mismos ítems, segunda medición"
             ],
-            "Same as EGA (polychoric with ordinal items, slow)": [
-                "Igual que EGA (policóricas con ítems ordinales, lenta)"
+            "Same as EGA (slower)": [
+                "Igual que EGA (más lenta)"
             ],
             "Same as population": [
                 "Igual que la población"
@@ -1919,8 +1919,8 @@
             "Split seed": [
                 "Semilla de la división"
             ],
-            "Split the sample at random (EGA in one subsample, CFA in the other)": [
-                "Dividir la muestra al azar (EGA en una submuestra, CFA en la otra)"
+            "Split the sample at random (EGA / CFA)": [
+                "Dividir la muestra al azar (EGA / CFA)"
             ],
             "Split: %d cases in subsample A and %d in subsample B (seed %d). Report the seed so the split can be reproduced; a different seed gives a different split.": [
                 "División: %d casos en la SubMuestra A y %d en la SubMuestra B (semilla %d). Informe la semilla para poder reproducir la división; otra semilla da otra división."
@@ -2063,14 +2063,14 @@
             "Test": [
                 "Prueba"
             ],
-            "Test configural invariance first (bootstrap)": [
-                "Evaluar antes la invarianza configural (bootstrap)"
+            "Configural invariance first": [
+                "Invarianza configural primero"
             ],
             "Test every edge": [
                 "Evaluar cada arista"
             ],
             "Test node strength and expected influence": [
-                "Evaluar la fuerza y la influencia esperada de los nodos"
+                "Evaluar fuerza e influencia esperada de los nodos"
             ],
             "Text": [
                 "Texto"

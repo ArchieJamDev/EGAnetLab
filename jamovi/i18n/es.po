@@ -108,8 +108,8 @@ msgid "Acceleration (2)"
 msgstr "Aceleración (2)"
 
 #: dynega/options/derivative/2.title
-msgid "Acceleration (2, second derivative)"
-msgstr "Aceleración (2, segunda derivada)"
+msgid "Acceleration (2nd derivative)"
+msgstr "Aceleración (2.ª derivada)"
 
 #: R/texts.R
 msgid "Across %d samples, the most frequent solution has %d dimensions (%s of samples), the same number found in the original sample. The median is %s, with 95%% of samples between %s and %s dimensions."
@@ -185,8 +185,8 @@ msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
 
 #: ega/options/negCoding/raw.title
-msgid "As answered (not reversed)"
-msgstr "Tal como se respondieron (sin invertir)"
+msgid "Not reversed"
+msgstr "Sin invertir"
 
 #: ega/results/bootItemStability.columns.title
 msgid "Assessment"
@@ -594,8 +594,8 @@ msgid "Connections that differ between the networks after the correction for mul
 msgstr "Conexiones que difieren entre las redes tras la corrección por pruebas múltiples: %d (ver la tabla de aristas)."
 
 #: ega/options/runRI.title
-msgid "Control wording effects (random-intercept EGA)"
-msgstr "Controlar efectos de redacción (EGA con intercepto aleatorio)"
+msgid "Control wording effects (random intercept)"
+msgstr "Controlar efectos de redacción (intercepto aleatorio)"
 
 #: R/texts.R
 msgid "Controlling for a wording effect changes the structure: %d dimensions with the random intercept against %d without it (Random-intercept EGA)."
@@ -873,8 +873,8 @@ msgid "EGA solution (%s)"
 msgstr "Solución de EGA (%s)"
 
 #: ega/options/invStructure/ega.title
-msgid "EGA solution (configural invariance assumed)"
-msgstr "Solución del EGA (se asume invarianza configural)"
+msgid "EGA solution (assumed equal)"
+msgstr "Solución del EGA (asumida igual)"
 
 #: R/texts.R
 msgid "EGA with %s"
@@ -1734,8 +1734,8 @@ msgid "Level (0)"
 msgstr "Nivel (0)"
 
 #: dynega/options/derivative/0.title
-msgid "Level (0, the values themselves)"
-msgstr "Nivel (0, los valores mismos)"
+msgid "Level (the values themselves)"
+msgstr "Nivel (los valores mismos)"
 
 #: ega/options/hierShowLevels.title
 msgid "Level names"
@@ -2528,8 +2528,8 @@ msgid "Rate of change (1)"
 msgstr "Velocidad de cambio (1)"
 
 #: dynega/options/derivative/1.title
-msgid "Rate of change (1, first derivative)"
-msgstr "Velocidad de cambio (1, primera derivada)"
+msgid "Rate of change (1st derivative)"
+msgstr "Velocidad de cambio (1.ª derivada)"
 
 #: R/ega.b.R
 msgid "Raw values: strength and expected influence are sums of partial correlations."
@@ -2648,8 +2648,8 @@ msgid "Same Items, Second Measurement"
 msgstr "Mismos ítems, segunda medición"
 
 #: ega/options/nctCorr/ega.title
-msgid "Same as EGA (polychoric with ordinal items, slow)"
-msgstr "Igual que EGA (policóricas con ítems ordinales, lenta)"
+msgid "Same as EGA (slower)"
+msgstr "Igual que EGA (más lenta)"
 
 #: dynega/results/groupTable.columns.title
 msgid "Same as population"
@@ -2795,8 +2795,8 @@ msgid "Split seed"
 msgstr "Semilla de la división"
 
 #: ega/options/splitSample.title
-msgid "Split the sample at random (EGA in one subsample, CFA in the other)"
-msgstr "Dividir la muestra al azar (EGA en una submuestra, CFA en la otra)"
+msgid "Split the sample at random (EGA / CFA)"
+msgstr "Dividir la muestra al azar (EGA / CFA)"
 
 #: R/texts.R
 msgid "Split: %d cases in subsample A and %d in subsample B (seed %d). Report the seed so the split can be reproduced; a different seed gives a different split."
@@ -3001,8 +3001,8 @@ msgid "Test"
 msgstr "Prueba"
 
 #: ega/options/invStructure/configural.title
-msgid "Test configural invariance first (bootstrap)"
-msgstr "Evaluar antes la invarianza configural (bootstrap)"
+msgid "Configural invariance first"
+msgstr "Invarianza configural primero"
 
 #: ega/options/nctEdges.title
 msgid "Test every edge"
@@ -3010,7 +3010,7 @@ msgstr "Evaluar cada arista"
 
 #: ega/options/nctCentrality.title
 msgid "Test node strength and expected influence"
-msgstr "Evaluar la fuerza y la influencia esperada de los nodos"
+msgstr "Evaluar fuerza e influencia esperada de los nodos"
 
 #: ega/ui[12][1][0].label
 msgid "Text"

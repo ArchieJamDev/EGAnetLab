@@ -110,11 +110,11 @@ options:
     title: Derivative analyzed
     type: List
     options:
-      - title: Level (0, the values themselves)
+      - title: Level (the values themselves)
         name: '0'
-      - title: Rate of change (1, first derivative)
+      - title: Rate of change (1st derivative)
         name: '1'
-      - title: Acceleration (2, second derivative)
+      - title: Acceleration (2nd derivative)
         name: '2'
     default: '1'
 
