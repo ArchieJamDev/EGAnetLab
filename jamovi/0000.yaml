@@ -8,15 +8,12 @@ authors:
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
   EGAnetLab brings the network psychometrics methods of the EGAnet package to
-  jamovi and pairs every result with evidence-based methodological guidance,
-  interpretation and educational support. It estimates the number and content of
-  dimensions with Exploratory Graph Analysis, with bootstrap stability,
-  redundancy analysis (UVA), network loadings and scores, entropy fit and
-  comparison of structures, confirmatory factor analysis, hierarchical and
-  random-intercept structures, group comparisons, centrality, and dynamic EGA
-  for intensive longitudinal data. Every method-backed table cites its own
-  source in jamovi's native numbered format, and the complete APA 7th edition
-  bibliography lives in the module's documentation.
+  jamovi, with evidence-based guidance and interpretation for every result. It
+  estimates the number and content of dimensions with Exploratory Graph
+  Analysis, with bootstrap stability, redundancy (UVA), network loadings and
+  scores, hierarchical and random-intercept structures, centrality and dynamic
+  EGA, citing its sources in each table. Full manual and worked examples:
+  https://imetric.es/index.php/en/eganetlab
 usesNative: false
 minApp: 1.0.8
 menuIcons:
