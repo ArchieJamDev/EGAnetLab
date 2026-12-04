@@ -105,14 +105,22 @@ test_that("an empty analysis shows no empty tables or plots", {
 
     results <- EGAnetLab:::egaResults$new(options = EGAnetLab:::egaOptions$new())
     expect_true(results$intro$visible)
+    # jmvcore evaluates each `visible` expression in .update(), which the
+    # analysis calls during init; here it is called directly.
+    # ES: jmvcore evalúa cada expresión `visible` en .update(), que el
+    # análisis llama durante init; aquí se llama directamente.
     for (name in c("summary", "solution", "membership", "interpretation",
-                   "loadings", "networkPlot", "keySummary", "summaryGuide"))
+                   "loadings", "networkPlot", "keySummary", "summaryGuide")) {
+        results[[name]]$.update()
         expect_false(results[[name]]$visible, info = name)
+    }
 
     chosen <- EGAnetLab:::egaResults$new(
         options = EGAnetLab:::egaOptions$new(vars = c("a", "b", "c")))
-    for (name in c("summary", "solution", "membership", "networkPlot"))
+    for (name in c("summary", "solution", "membership", "networkPlot")) {
+        chosen[[name]]$.update()
         expect_true(chosen[[name]]$visible, info = name)
+    }
 })
 
 test_that("item preparation flags an empty selection as too few items", {
