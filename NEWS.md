@@ -14,6 +14,10 @@ Interface fixes. The results are the same as in 1.0.8.
 * Results: an analysis with no items chosen (or, in Dynamic EGA, no person ID)
   shows only the introduction, without empty tables, empty plots or their
   reference markers.
+* Ribbon icon: the `.jmo` built by the release workflow now carries
+  `icons/eganetlab.svg`, the icon declared under `menuIcons:`. jmvtools does
+  not copy it, so modules installed from the GitHub release showed jamovi's
+  generic icon; the workflow now adds it and fails if it is missing.
 
 # EGAnetLab 1.0.8 (released 2026-11-29)
 
