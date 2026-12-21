@@ -1,0 +1,497 @@
+# -----------------------------------------------------------------------------
+# EGAnetLab
+# A jamovi module for Exploratory Graph Analysis and evidence-based
+# methodological decision support on dimensional structure.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of EGAnetLab.
+#
+# EGAnetLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# EGAnetLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with EGAnetLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+name: netanalysis
+title: Network Analysis
+menuGroup: EGAnet Lab
+menuSubgroup: Network Analysis
+menuTitle: Psychological Network Analysis
+version: '1.1.0'
+jas: '1.2'
+
+description:
+    main: >
+      Estimates a psychological network of variables (symptoms, items or
+      scale scores) as a regularized partial correlation network, with edge
+      weights, strength, expected influence and bridge centrality, their
+      accuracy and stability by bootstrap, the Network Comparison Test
+      between groups, and plain-language interpretation.
+
+options:
+  - name: data
+    type: Data
+
+  # The variables (nodes) of the network. At least three; the .b.R file
+  # rejects fewer (Category A).
+  # ES: Las variables (nodos) de la red. Al menos tres; el .b.R rechaza menos
+  # (Categoría A).
+  - name: vars
+    title: Variables
+    type: Variables
+    suggested:
+      - continuous
+      - ordinal
+    permitted:
+      - numeric
+
+  # Groups of nodes for bridge centrality (for example, the symptoms of two
+  # disorders). Used when Node groups is "declared".
+  # ES: Grupos de nodos para la centralidad puente (por ejemplo, los síntomas
+  # de dos trastornos). Se usan cuando Grupos de nodos es "declarados".
+  - name: nodeGroups
+    title: Node groups
+    type: Array
+    default:
+      - label: Group 1
+        vars: []
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+        - name: vars
+          type: Variables
+          suggested:
+            - continuous
+            - ordinal
+          permitted:
+            - numeric
+
+  # Independent groups (grouping variable) or the same people measured
+  # twice (second set of variables, paired) for the Network Comparison Test.
+  # ES: Grupos independientes (variable de agrupación) o las mismas personas
+  # medidas dos veces (segundo conjunto de variables, pareado) para el NCT.
+  - name: group
+    title: Grouping variable
+    type: Variable
+    suggested:
+      - nominal
+      - ordinal
+    permitted:
+      - factor
+    default: null
+
+  - name: pairedVars
+    title: Same variables, second measurement
+    type: Variables
+    suggested:
+      - continuous
+      - ordinal
+    permitted:
+      - numeric
+    default: []
+
+  # ---------------------------------------------------------------------------
+  # Estimation: Gaussian graphical model with the graphical lasso and EBIC
+  # model selection (EGAnet::network.estimation, model = "glasso").
+  # ES: Estimación: modelo gráfico gaussiano con el lazo gráfico y selección
+  # por EBIC (EGAnet::network.estimation, model = "glasso").
+  # ---------------------------------------------------------------------------
+  - name: corr
+    title: Correlation
+    type: List
+    options:
+      - title: Automatic (Pearson / polychoric)
+        name: auto
+      - title: Pearson
+        name: pearson
+      - title: Spearman
+        name: spearman
+    default: auto
+
+  - name: naData
+    title: Missing values
+    type: List
+    options:
+      - title: Pairwise
+        name: pairwise
+      - title: Listwise
+        name: listwise
+    default: pairwise
+
+  - name: gamma
+    title: EBIC gamma
+    type: List
+    options:
+      - title: "0.50 (sparser)"
+        name: g50
+      - title: "0.25"
+        name: g25
+      - title: "0 (BIC, denser)"
+        name: g0
+    default: g50
+
+  - name: communities
+    title: Bridge centrality
+    type: List
+    options:
+      - title: None
+        name: none
+      - title: Declared node groups
+        name: declared
+      - title: Detected (Walktrap)
+        name: detect
+    default: none
+
+  # ---------------------------------------------------------------------------
+  # Centrality: strength, expected influence (one and two steps) and bridge
+  # centrality when there are node groups.
+  # ES: Centralidad: fuerza, influencia esperada (uno y dos pasos) y
+  # centralidad puente cuando hay grupos de nodos.
+  # ---------------------------------------------------------------------------
+  - name: runCentrality
+    title: Centrality of each variable
+    type: Bool
+    default: true
+
+  - name: cenStandardize
+    title: Standardized values (z)
+    type: Bool
+    default: true
+
+  - name: showCenPlot
+    title: Centrality plot
+    type: Bool
+    default: true
+
+  # ---------------------------------------------------------------------------
+  # Accuracy and stability (bootnet): resampling cases for edge intervals and
+  # difference tests, dropping cases for the CS coefficient. Run in blocks
+  # with a checkpoint between blocks; cached.
+  # ES: Precisión y estabilidad (bootnet): remuestreo de casos para los
+  # intervalos de las aristas y las pruebas de diferencia, eliminación de
+  # casos para el coeficiente CS. En bloques con checkpoint entre bloques; en
+  # caché.
+  # ---------------------------------------------------------------------------
+  - name: runStability
+    title: Accuracy and stability (bootstrap)
+    type: Bool
+    default: false
+
+  - name: bnIter
+    title: Samples resampling cases
+    type: Integer
+    min: 100
+    max: 10000
+    default: 1000
+
+  - name: bnCaseIter
+    title: Samples dropping cases
+    type: Integer
+    min: 100
+    max: 10000
+    default: 1000
+
+  - name: bnSeed
+    title: Seed
+    type: Integer
+    default: 2026
+
+  - name: diffTest
+    title: Difference tests
+    type: Bool
+    default: false
+
+  - name: showEdgeCIPlot
+    title: Edge intervals plot
+    type: Bool
+    default: true
+
+  - name: showCasePlot
+    title: Case-dropping plot
+    type: Bool
+    default: true
+
+  # ---------------------------------------------------------------------------
+  # Network Comparison Test (NetworkComparisonTest::NCT) with the same
+  # estimator as the main network, in blocks of permutations.
+  # ES: Network Comparison Test con el mismo estimador que la red principal,
+  # en bloques de permutaciones.
+  # ---------------------------------------------------------------------------
+  - name: runNCT
+    title: Network Comparison Test (NCT)
+    type: Bool
+    default: false
+
+  - name: nctIter
+    title: Permutations
+    type: Integer
+    min: 100
+    max: 10000
+    default: 1000
+
+  - name: nctCorr
+    title: Correlations (NCT)
+    type: List
+    options:
+      - title: Pearson (fast)
+        name: pearson
+      - title: Same as the network (slower)
+        name: same
+    default: pearson
+
+  - name: nctEdges
+    title: Test every edge
+    type: Bool
+    default: false
+
+  - name: nctCentrality
+    title: Test strength and expected influence
+    type: Bool
+    default: false
+
+  - name: nctAdjust
+    title: p-value correction
+    type: List
+    options:
+      - title: Holm
+        name: holm
+      - title: Benjamini-Hochberg (FDR)
+        name: BH
+      - title: Bonferroni
+        name: bonferroni
+      - title: None
+        name: none
+    default: holm
+
+  - name: groupSeed
+    title: Seed (NCT)
+    type: Integer
+    default: 2026
+
+  - name: showNctPlot
+    title: Network of each group
+    type: Bool
+    default: true
+
+  # ---------------------------------------------------------------------------
+  # Output.
+  # ES: Salida.
+  # ---------------------------------------------------------------------------
+  - name: showKeySummary
+    title: Key findings summary
+    type: Bool
+    default: true
+
+  - name: showChoicesGuide
+    title: About your choices
+    type: Bool
+    default: true
+
+  - name: showGuides
+    title: Reading guides
+    type: Bool
+    default: true
+
+  - name: showEdgeTable
+    title: Table of edges
+    type: Bool
+    default: true
+
+  - name: showReport
+    title: Report paragraph and record
+    type: Bool
+    default: true
+
+  - name: showNetworkPlot
+    title: Network plot
+    type: Bool
+    default: true
+
+  # ---------------------------------------------------------------------------
+  # Network plot: the same parameters as in Exploratory Graph Analysis.
+  # ES: Gráfico de red: los mismos parámetros que en el Análisis Exploratorio
+  # de Grafos.
+  # ---------------------------------------------------------------------------
+  - name: layout
+    title: Layout
+    type: List
+    options:
+      - title: Spring (Fruchterman-Reingold)
+        name: qgraph
+      - title: Kamada-Kawai
+        name: kamadakawai
+      - title: Circle
+        name: circle
+      - title: Multidimensional scaling
+        name: mds
+      - title: Eigenvector
+        name: eigen
+    default: qgraph
+
+  - name: plotTitle
+    title: Plot title
+    type: String
+    default: ''
+
+  - name: nodeSize
+    title: Node size
+    type: Number
+    min: 2
+    max: 30
+    default: 12
+
+  - name: nodeShape
+    title: Node shape
+    type: List
+    options:
+      - title: Circle
+        name: circle
+      - title: Square
+        name: square
+      - title: Triangle
+        name: triangle
+      - title: Diamond
+        name: diamond
+    default: circle
+
+  - name: nodeAlpha
+    title: Node fill opacity
+    type: Number
+    min: 0
+    max: 1
+    default: 0.5
+
+  - name: labelSize
+    title: Label size
+    type: Number
+    min: 1
+    max: 15
+    default: 5
+
+  - name: labelColor
+    title: Label color
+    type: List
+    options:
+      - title: Black
+        name: black
+      - title: Dark gray
+        name: grey30
+      - title: Navy
+        name: navy
+      - title: White
+        name: white
+    default: black
+
+  - name: edgeSize
+    title: Edge width
+    type: Number
+    min: 1
+    max: 20
+    default: 8
+
+  - name: edgePosColor
+    title: Positive edges
+    type: List
+    options:
+      - title: Dark green
+        name: darkgreen
+      - title: Blue
+        name: blue
+      - title: Black
+        name: black
+      - title: Gray
+        name: grey50
+    default: darkgreen
+
+  - name: edgeNegColor
+    title: Negative edges
+    type: List
+    options:
+      - title: Red
+        name: red
+      - title: Orange
+        name: orange
+      - title: Dark red
+        name: darkred
+      - title: Gray
+        name: grey50
+    default: red
+
+  - name: edgeNegLty
+    title: Negative edge line
+    type: List
+    options:
+      - title: Solid
+        name: solid
+      - title: Dashed
+        name: dashed
+      - title: Dotted
+        name: dotted
+    default: solid
+
+  # Edges whose absolute weight is below this value are hidden from the
+  # plot only; the estimated network, memberships and loadings are not
+  # changed.
+  # ES: Las aristas con peso absoluto menor a este valor se ocultan solo en
+  # el gráfico; la red estimada, las pertenencias y las cargas no cambian.
+  - name: edgeMin
+    title: Hide edges weaker than
+    type: Number
+    min: 0
+    max: 1
+    default: 0
+
+  - name: showEdgeLabels
+    title: Edge weights
+    type: Bool
+    default: false
+
+  - name: edgeLabelSize
+    title: Edge weight size
+    type: Number
+    min: 1
+    max: 10
+    default: 3
+
+  - name: edgeLabelDigits
+    title: Decimals
+    type: Integer
+    min: 1
+    max: 3
+    default: 2
+
+  - name: showLegend
+    title: Legend
+    type: Bool
+    default: true
+
+  - name: legendPosition
+    title: Legend position
+    type: List
+    options:
+      - title: Right
+        name: right
+      - title: Bottom
+        name: bottom
+      - title: Left
+        name: left
+      - title: Top
+        name: top
+    default: right
+
+  - name: legendTitle
+    title: Legend title
+    type: String
+    default: ''

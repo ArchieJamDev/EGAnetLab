@@ -986,8 +986,8 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="summary",
                 title="Dimensional structure",
-                rows=0,
                 visible="(length(vars) > 0)",
+                rows=0,
                 refs=list(
                     "golino_2017",
                     "golino_2020",
@@ -1015,8 +1015,8 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="solution",
                 title="Solution",
-                rows=1,
                 visible="(length(vars) > 0)",
+                rows=1,
                 refs=list(
                     "golino_2021"),
                 clearWith=list(
@@ -1045,8 +1045,8 @@ egaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="membership",
                 title="Item membership",
-                rows="(vars)",
                 visible="(length(vars) > 0)",
+                rows="(vars)",
                 refs=list(
                     "golino_2017"),
                 clearWith=list(
@@ -2810,7 +2810,7 @@ egaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "EGAnetLab",
                 name = "ega",
-                version = c(1,0,5),
+                version = c(1,1,0),
                 options = options,
                 results = egaResults$new(options=options),
                 data = data,

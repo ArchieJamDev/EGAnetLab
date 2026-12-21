@@ -1,0 +1,249 @@
+# -----------------------------------------------------------------------------
+# EGAnetLab
+# A jamovi module for Exploratory Graph Analysis and evidence-based
+# methodological decision support on dimensional structure.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of EGAnetLab.
+#
+# EGAnetLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# EGAnetLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with EGAnetLab.
+# If not, see https://www.gnu.org/licenses/.
+
+# -----------------------------------------------------------------------------
+# Psychological network analysis (netanalysis): GGM network, centrality,
+# bridge centrality, accuracy and stability in blocks, and the Network
+# Comparison Test.
+# ES: Análisis de redes psicológicas (netanalysis): red GGM, centralidad,
+# centralidad puente, precisión y estabilidad en bloques, y el Network
+# Comparison Test.
+# -----------------------------------------------------------------------------
+
+netItems <- paste0("item", 1:12)
+
+runNet <- function(data, ...) {
+    do.call(EGAnetLab::netanalysis,
+            c(list(data = data, vars = netItems, showNetworkPlot = FALSE), list(...)))
+}
+
+netEstimator <- function() EGAnetLab:::.el_net_estimator("pearson", "pairwise", 0.5)
+
+test_that("netanalysis shows only the introduction without variables", {
+
+    results <- EGAnetLab:::netanalysisResults$new(
+        options = EGAnetLab:::netanalysisOptions$new())
+    expect_true(results$intro$visible)
+    for (name in c("summary", "netStats", "networkPlot", "cenTable", "bnCS", "nctGlobal",
+                   "report", "keySummary")) {
+        results[[name]]$.update()
+        expect_false(results[[name]]$visible, info = name)
+    }
+})
+
+test_that("netanalysis rejects too few variables with its own message", {
+
+    data <- edgeStructureData()
+    expect_error(EGAnetLab::netanalysis(data = data, vars = c("item1", "item2")),
+                 EGAnetLab:::.el_net_text(textSelf(), "common", "too_few_items"), fixed = TRUE)
+})
+
+test_that("the network matches EGAnet's GLASSO-EBIC network", {
+
+    data <- edgeStructureData()
+    net <- netEstimator()(data)
+    ref <- as.matrix(EGAnet::network.estimation(data, model = "glasso", corr = "pearson",
+                                                verbose = FALSE))
+    expect_equal(unname(net), unname(ref), tolerance = 1e-8)
+    expect_equal(diag(net), setNames(rep(0, 12), netItems))
+})
+
+test_that("centrality matches networktools on the network", {
+
+    data <- edgeStructureData()
+    res <- runNet(data, corr = "pearson", cenStandardize = FALSE)
+
+    table <- res$cenTable$asDF
+    expect_equal(nrow(table), 12)
+    net <- netEstimator()(data)
+    expect_equal(table$strength, unname(colSums(abs(net))), tolerance = 1e-8)
+    expect_equal(table$ei, unname(colSums(net)), tolerance = 1e-8)
+    ei2 <- networktools::expectedInf(net, step = "both")$step2
+    expect_equal(table$ei2, unname(ei2[netItems]), tolerance = 1e-8)
+})
+
+test_that("declared node groups give networktools' bridge centrality", {
+
+    data <- edgeStructureData()
+    groups <- list(list(label = "A", vars = netItems[1:4]),
+                   list(label = "B", vars = netItems[5:12]))
+    res <- runNet(data, corr = "pearson", cenStandardize = FALSE,
+                  communities = "declared", nodeGroups = groups)
+
+    table <- res$cenTable$asDF
+    net <- netEstimator()(data)
+    br <- networktools::bridge(net, communities = rep(c("A", "B"), c(4, 8)))
+    expect_equal(table$bstrength, unname(br[["Bridge Strength"]]), tolerance = 1e-8)
+    expect_equal(table$bei, unname(br[["Bridge Expected Influence (1-step)"]]),
+                 tolerance = 1e-8)
+})
+
+test_that("without stability the most central variables are named with a caution", {
+
+    res <- runNet(edgeStructureData())
+    expect_false(grepl("The order is stable", res$cenInterpretation$content, fixed = TRUE))
+})
+
+test_that("one block of resampling reproduces bootnet exactly", {
+
+    data <- edgeStructureData()
+    est <- netEstimator()
+    r <- EGAnetLab:::.el_net_bootnet(data, est, iter = 60, case_iter = 60, seed = 11)
+
+    net <- EGAnetLab:::.el_with_seed(11, bootnet::estimateNetwork(
+        data, default = "none", fun = est, labels = netItems, verbose = FALSE))
+    bc <- EGAnetLab:::.el_with_seed(11, suppressMessages(bootnet::bootnet(
+        net, nBoots = 60, type = "case", statistics = c("strength", "expectedInfluence"),
+        nCores = 1, verbose = FALSE)))
+    cs <- bootnet::corStability(bc, cor = 0.7, statistics = c("strength", "expectedInfluence"),
+                                verbose = FALSE)
+    expect_equal(unname(r$cs[["strength"]]), unname(cs[["strength"]]))
+    expect_equal(unname(r$cs[["expectedInfluence"]]), unname(cs[["expectedInfluence"]]))
+})
+
+test_that("resampling calls the checkpoint once per block", {
+
+    data <- edgeStructureData()
+    calls <- 0
+    EGAnetLab:::.el_net_bootnet(data, netEstimator(), iter = 150, case_iter = 150, seed = 1,
+                                checkpoint = function() calls <<- calls + 1)
+    expect_equal(calls, 4)
+})
+
+test_that("a restart request from the checkpoint stops resampling and NCT", {
+
+    data <- edgeStructureData()
+    restart <- function() stop(jmvcore::createError("restarting", "restart"))
+    expect_error(EGAnetLab:::.el_net_bootnet(data, netEstimator(), iter = 50, case_iter = 50,
+                                             seed = 1, checkpoint = restart), "restarting")
+    expect_error(EGAnetLab:::.el_net_nct(data[1:150, ], data[151:300, ], iter = 50,
+                                         estimator = netEstimator(), seed = 1,
+                                         checkpoint = restart), "restarting")
+})
+
+test_that("one block of permutations reproduces NCT exactly", {
+
+    data <- edgeStructureData()
+    est <- netEstimator()
+    mine <- EGAnetLab:::.el_net_nct(data[1:150, ], data[151:300, ], iter = 60,
+                                    estimator = est, seed = 5)$value
+    ref <- EGAnetLab:::.el_with_seed(5, suppressMessages(NetworkComparisonTest::NCT(
+        data[1:150, ], data[151:300, ], it = 60, progressbar = FALSE, verbose = FALSE,
+        estimator = est)))
+    expect_equal(mine$M_p, ref$nwinv.pval)
+    expect_equal(mine$S_p, ref$glstrinv.pval)
+})
+
+test_that("stability fills CS, edge intervals and bridge rows, reproducibly", {
+
+    data <- edgeStructureData()
+    groups <- list(list(label = "A", vars = netItems[1:4]),
+                   list(label = "B", vars = netItems[5:12]))
+    run <- function() runNet(data, runStability = TRUE, bnIter = 100, bnCaseIter = 100,
+                             communities = "declared", nodeGroups = groups, diffTest = TRUE)
+    seed_before <- if (exists(".Random.seed", envir = globalenv()))
+        get(".Random.seed", envir = globalenv()) else NULL
+    res1 <- run()
+    seed_after <- if (exists(".Random.seed", envir = globalenv()))
+        get(".Random.seed", envir = globalenv()) else NULL
+    expect_identical(seed_after, seed_before)
+
+    cs <- res1$bnCS$asDF
+    expect_equal(nrow(cs), 5)
+    expect_true(is.numeric(cs$cs))
+    expect_true(all(cs$cs >= 0 & cs$cs <= 0.75, na.rm = TRUE))
+    expect_gt(nrow(res1$bnEdges$asDF), 0)
+    expect_gt(nrow(res1$bnDiff$asDF), 0)
+
+    res2 <- run()
+    expect_equal(res2$bnCS$asDF, cs)
+})
+
+test_that("NCT compares the networks of two groups", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, nctCentrality = TRUE)
+
+    global <- res$nctGlobal$asDF
+    expect_equal(nrow(global), 2)
+    expect_true(is.numeric(global$p))
+    expect_true(all(global$p > 0 & global$p <= 1))
+    expect_gt(nrow(res$nctEdgeTable$asDF), 0)
+    expect_gt(nrow(res$nctCentralityTable$asDF), 0)
+    expect_match(res$nctInterpretation$content, "F", fixed = TRUE)
+})
+
+test_that("every plot of the analysis renders", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    opts <- EGAnetLab:::netanalysisOptions$new(
+        vars = netItems, runStability = TRUE, bnIter = 100, bnCaseIter = 100,
+        showCenPlot = TRUE, showEdgeCIPlot = TRUE, showCasePlot = TRUE,
+        runNCT = TRUE, group = "sex", nctIter = 100, showNctPlot = TRUE)
+    a <- EGAnetLab:::netanalysisClass$new(options = opts, data = data)
+    a$init()
+    a$run()
+    r <- a$results
+    pr <- a$.__enclos_env__$private
+    theme <- ggplot2::theme_bw()
+    grDevices::png(tempfile(fileext = ".png"))
+    on.exit(grDevices::dev.off())
+    expect_true(isTRUE(pr$.plotNetwork(r$networkPlot, theme, list())))
+    expect_true(isTRUE(pr$.plotCentrality(r$cenPlot, theme, list())))
+    expect_true(isTRUE(pr$.plotEdgeCI(r$bnEdgePlot, theme, list())))
+    expect_true(isTRUE(pr$.plotCaseDrop(r$bnCasePlot, theme, list())))
+    for (k in r$nctPlots$itemKeys)
+        expect_true(isTRUE(pr$.plotGroupNetwork(r$nctPlots$get(key = k), theme, list())))
+})
+
+test_that("the report and interpretations are in Spanish when jamovi is", {
+
+    res <- inSpanish(runNet(edgeStructureData()))
+    expect_match(res$report$content, "Se estimó una red", fixed = TRUE)
+    expect_match(res$interpretation$content, "aristas posibles", fixed = TRUE)
+})
+
+test_that("every network text has a Spanish translation", {
+
+    keys <- EGAnetLab:::.el_net_text_keys()
+    for (section in names(keys)) {
+        for (key in keys[[section]]) {
+            en <- EGAnetLab:::.el_net_text(textSelf(), section, key)
+            es <- inSpanish(EGAnetLab:::.el_net_text(textSelf(), section, key))
+            expect_false(identical(en, es) && grepl("[a-z]{4} [a-z]{4}", en),
+                         info = paste(section, key))
+        }
+    }
+})
+
+test_that("the report names EGAnetLab, never EGAnet alone, and no R functions", {
+
+    res <- runNet(edgeStructureData())
+    text <- paste(res$report$content, res$interpretation$content,
+                  res$cenInterpretation$content)
+    expect_false(grepl("EGAnet[^L]", text))
+    expect_false(grepl("[a-zA-Z]\\(\\)", text))
+})

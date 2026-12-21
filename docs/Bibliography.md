@@ -97,6 +97,18 @@ Opsahl, T., Agneessens, F., & Skvoretz, J. (2010). Node centrality in weighted n
 
 Robinaugh, D. J., Millner, A. J., & McNally, R. J. (2016). Identifying highly influential nodes in the complicated grief network. *Journal of Abnormal Psychology, 125*(6), 747–757. https://doi.org/10.1037/abn0000181
 
+## Psychological network analysis (since 1.1.0)
+
+Epskamp, S., & Fried, E. I. (2018). A tutorial on regularized partial correlation networks. *Psychological Methods, 23*(4), 617–634. https://doi.org/10.1037/met0000167
+
+Foygel, R., & Drton, M. (2010). Extended Bayesian information criteria for Gaussian graphical models. *Advances in Neural Information Processing Systems, 23*, 604–612. https://arxiv.org/abs/1011.6640
+
+Friedman, J., Hastie, T., & Tibshirani, R. (2008). Sparse inverse covariance estimation with the graphical lasso. *Biostatistics, 9*(3), 432–441. https://doi.org/10.1093/biostatistics/kxm045
+
+Jones, P. J., Ma, R., & McNally, R. J. (2021). Bridge centrality: A network approach to understanding comorbidity. *Multivariate Behavioral Research, 56*(2), 353–367. https://doi.org/10.1080/00273171.2019.1614898
+
+The analysis also cites Epskamp et al. (2018), Opsahl et al. (2010), Robinaugh et al. (2016) and van Borkulo et al. (2023), listed above.
+
 ## Dynamic EGA
 
 Boker, S. M., Deboeck, P. R., Edler, C., & Keel, P. K. (2010). Generalized local linear approximation of derivatives from time series. In S.-M. Chow, E. Ferrer, & F. Hsieh (Eds.), *Statistical methods for modeling human dynamics: An interdisciplinary dialogue* (pp. 161–178). Routledge. https://www.routledge.com/Statistical-Methods-for-Modeling-Human-Dynamics-An-Interdisciplinary-Dialogue/Chow-Ferrer-Hsieh/p/book/9781848728257

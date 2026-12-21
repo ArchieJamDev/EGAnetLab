@@ -1,4 +1,42 @@
-# EGAnetLab (development version)
+# EGAnetLab 1.1.0 (in preparation)
+
+A new analysis, **Psychological Network Analysis**, in the new
+**Network Analysis** submenu of EGAnet Lab, plus the interface fixes
+prepared for 1.0.9 (never released on its own). The results of EGA and
+Dynamic EGA are the same as in 1.0.8.
+
+## New analysis: Psychological Network Analysis
+
+* **Network.** A regularized partial correlation network (Gaussian graphical
+  model: graphical lasso with EBIC selection) for any set of variables, with
+  the correlation (automatic, Pearson, Spearman), the handling of missing
+  values and the EBIC gamma (0.50, 0.25, 0) as options. The network is the
+  same one EGAnet estimates. Density, global strength, the edge table and a
+  network plot with the same controls as the EGA plot.
+* **Centrality.** Strength, expected influence and two-step expected
+  influence, raw or standardized, with a table, a plot and an
+  interpretation that names the most central variables only with the
+  caution their stability allows.
+* **Bridge centrality.** Bridge strength and bridge expected influence for
+  node groups you declare (for example, the symptoms of two disorders) or
+  that the Walktrap algorithm detects.
+* **Accuracy and stability.** Bootstrap intervals for every edge, CS
+  coefficients for every centrality measure (bridge measures and two-step
+  expected influence included), optional difference tests, and the edge
+  interval and case-dropping plots. The resampling runs in blocks of 100
+  samples, so jamovi can stop or restart the analysis between blocks; one
+  block gives exactly the same numbers as bootnet itself.
+* **Network Comparison Test.** Two independent groups or two measurements of
+  the same people, with global strength, network structure, optional edge
+  and centrality tests (corrected for multiple comparisons) and the two
+  networks drawn with a common layout. Permutations also run in blocks.
+* **Report.** Summary of findings, guides, a methods paragraph ready to
+  adapt, and a record of the versions and the equivalent R code. Everything
+  in English and Spanish.
+* `networktools` is now imported (expected influence and bridge centrality).
+
+## Interface fixes (prepared as 1.0.9)
+
 
 * Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
   the Hierarchical Structure Plot are stacked in one column, so no control is
@@ -7,6 +45,8 @@
   reaches past the right edge of the panel (NCT correlations, structure to
   test for invariance, coding of negatively worded items, sample split,
   wording effects, NCT centrality and the Dynamic EGA derivative).
+* jamovi library: shorter module description, with a link to the full
+  manual.
 * Results: an analysis with no items chosen (or, in Dynamic EGA, no person ID)
   shows only the introduction, without empty tables, empty plots or their
   reference markers.

@@ -1,0 +1,300 @@
+# -----------------------------------------------------------------------------
+# EGAnetLab
+# A jamovi module for Exploratory Graph Analysis and evidence-based
+# methodological decision support on dimensional structure.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of EGAnetLab.
+#
+# EGAnetLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# EGAnetLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with EGAnetLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+title: Network Analysis
+name: netanalysis
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Variables
+        children:
+          - type: VariablesListBox
+            name: vars
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Node Groups
+        children:
+          - type: ListBox
+            name: nodeGroups
+            height: large
+            addButton: Add New Group
+            enable: (communities:declared)
+            events:
+              listItemAdded: './netanalysis.events::onGroupsChanged'
+              listItemRemoved: './netanalysis.events::onGroupsChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: blockName
+                  stretchFactor: 1
+                  margin: normal
+                  events:
+                    change: './netanalysis.events::onGroupsChanged'
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: blockList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag variables here
+      - type: TargetLayoutBox
+        label: Grouping Variable
+        children:
+          - type: VariablesListBox
+            name: group
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Same Variables, Second Measurement
+        children:
+          - type: VariablesListBox
+            name: pairedVars
+            isTarget: true
+            height: small
+  - type: LayoutBox
+    margin: large
+    stretchFactor: 1
+    children:
+      - type: CheckBox
+        name: runCentrality
+      - type: CheckBox
+        name: runStability
+      - type: CheckBox
+        name: runNCT
+  - type: CollapseBox
+    label: Estimation
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: corr
+          - type: ComboBox
+            name: naData
+          - type: ComboBox
+            name: gamma
+          - type: ComboBox
+            name: communities
+  - type: CollapseBox
+    label: Centrality
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: cenStandardize
+            enable: (runCentrality)
+          - type: CheckBox
+            name: showCenPlot
+            enable: (runCentrality)
+  - type: CollapseBox
+    label: Accuracy and Stability
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: bnIter
+            format: number
+            enable: (runStability)
+          - type: TextBox
+            name: bnCaseIter
+            format: number
+            enable: (runStability)
+          - type: TextBox
+            name: bnSeed
+            format: number
+            enable: (runStability)
+          - type: CheckBox
+            name: diffTest
+            enable: (runStability)
+          - type: CheckBox
+            name: showEdgeCIPlot
+            enable: (runStability)
+          - type: CheckBox
+            name: showCasePlot
+            enable: (runStability)
+  - type: CollapseBox
+    label: Network Comparison Test
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: nctIter
+            format: number
+            enable: (runNCT)
+          - type: ComboBox
+            name: nctCorr
+            enable: (runNCT)
+          - type: CheckBox
+            name: nctEdges
+            enable: (runNCT)
+          - type: CheckBox
+            name: nctCentrality
+            enable: (runNCT)
+          - type: ComboBox
+            name: nctAdjust
+            enable: (runNCT && (nctEdges || nctCentrality))
+          - type: TextBox
+            name: groupSeed
+            format: number
+            enable: (runNCT)
+          - type: CheckBox
+            name: showNctPlot
+            enable: (runNCT)
+  - type: CollapseBox
+    label: Output
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showChoicesGuide
+          - type: CheckBox
+            name: showGuides
+          - type: CheckBox
+            name: showEdgeTable
+          - type: CheckBox
+            name: showReport
+          - type: CheckBox
+            name: showNetworkPlot
+  - type: CollapseBox
+    label: Network Plot
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 0
+        children:
+          - type: Label
+            label: Layout
+            children:
+              - type: ComboBox
+                name: layout
+              - type: TextBox
+                name: plotTitle
+                format: string
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 1
+        children:
+          - type: Label
+            label: Nodes and Labels
+            children:
+              - type: TextBox
+                name: nodeSize
+                format: number
+              - type: ComboBox
+                name: nodeShape
+              - type: TextBox
+                name: nodeAlpha
+                format: number
+              - type: TextBox
+                name: labelSize
+                format: number
+              - type: ComboBox
+                name: labelColor
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 2
+        children:
+          - type: Label
+            label: Edges
+            children:
+              - type: TextBox
+                name: edgeSize
+                format: number
+              - type: ComboBox
+                name: edgePosColor
+              - type: ComboBox
+                name: edgeNegColor
+              - type: ComboBox
+                name: edgeNegLty
+              - type: TextBox
+                name: edgeMin
+                format: number
+              - type: CheckBox
+                name: showEdgeLabels
+              - type: TextBox
+                name: edgeLabelSize
+                format: number
+                enable: (showEdgeLabels)
+              - type: TextBox
+                name: edgeLabelDigits
+                format: number
+                enable: (showEdgeLabels)
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 3
+        children:
+          - type: Label
+            label: Legend
+            children:
+              - type: CheckBox
+                name: showLegend
+              - type: ComboBox
+                name: legendPosition
+                enable: (showLegend)
+              - type: TextBox
+                name: legendTitle
+                format: string
+                enable: (showLegend)

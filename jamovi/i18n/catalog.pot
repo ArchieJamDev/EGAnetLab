@@ -58,6 +58,14 @@ msgstr ""
 msgid "* p ≤ .05 (uncorrected)"
 msgstr ""
 
+#: netanalysis/options/gamma/g0.title
+msgid "0 (BIC, denser)"
+msgstr ""
+
+#: netanalysis/options/gamma/g50.title
+msgid "0.50 (sparser)"
+msgstr ""
+
 #: R/texts.R
 msgid "1 dimension"
 msgstr ""
@@ -77,6 +85,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "A random-intercept component was estimated (standardized loadings {min} to {max}). Reading it as acquiescence or a wording effect requires justifying the direction and the content of the items: the component captures whatever all items share to the same degree, and that can include content."
+msgstr ""
+
+#: R/texts-net.R
+msgid "A regularized partial correlation network (Gaussian graphical model) was estimated for {p} variables (n = {n}) with the graphical lasso and EBIC model selection (gamma = {gamma}; Epskamp & Fried, 2018), on {corr} correlations with {na} handling of missing values, using EGAnetLab {version} in jamovi. The network had {edges} of {possible} possible edges (density = {density})."
 msgstr ""
 
 #: ega/results/cfaCompareMore.columns.title
@@ -111,6 +123,27 @@ msgstr ""
 msgid "Acceleration (2nd derivative)"
 msgstr ""
 
+#: netanalysis/ui[4].label
+msgid "Accuracy and Stability"
+msgstr ""
+
+#: R/netanalysis.b.R
+#: netanalysis/results/bnStatus.title
+msgid "Accuracy and stability"
+msgstr ""
+
+#: netanalysis/options/runStability.title
+msgid "Accuracy and stability (bootstrap)"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Accuracy and stability use %d samples resampling cases and %d samples dropping cases, with seed %d, run in blocks of %d samples. About 1000 of each is the usual recommendation (Epskamp et al., 2018; see references). The same seed with the same data and options reproduces the same results."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Accuracy was assessed with {iter} bootstrap samples resampling cases and {caseIter} samples dropping cases (seed {seed}; Epskamp et al., 2018). Centrality stability: {cs}."
+msgstr ""
+
 #: R/texts.R
 msgid "Across %d samples, the most frequent solution has %d dimensions (%s of samples), the same number found in the original sample. The median is %s, with 95%% of samples between %s and %s dimensions."
 msgstr ""
@@ -121,6 +154,14 @@ msgstr ""
 
 #: ega/options/compareCFA.title
 msgid "Add CFA fit for each structure"
+msgstr ""
+
+#: ega/ui[0][2]/theoryFactors.addButton
+msgid "Add New Factor"
+msgstr ""
+
+#: netanalysis/ui[0][1]/nodeGroups.addButton
+msgid "Add New Group"
 msgstr ""
 
 #: ega/results/cfaCompareMore.title
@@ -182,10 +223,6 @@ msgstr ""
 #: ega/results/interpretation.title
 #: dynega/results/interpretation.title
 msgid "Applied interpretation"
-msgstr ""
-
-#: ega/options/negCoding/raw.title
-msgid "Not reversed"
 msgstr ""
 
 #: ega/results/bootItemStability.columns.title
@@ -298,6 +335,10 @@ msgstr ""
 msgid "Bifactor model loadings (standardized, total sample)"
 msgstr ""
 
+#: package/datasets/BigFivepersonalityitems(n=2800).name
+msgid "Big Five personality items (n=2800)"
+msgstr ""
+
 #: ega/options/labelColor/black.title
 #: ega/options/edgePosColor/black.title
 #: ega/options/hierEdgeColor/black.title
@@ -350,8 +391,47 @@ msgstr ""
 msgid "Bottom"
 msgstr ""
 
+#: R/texts-net.R
+#: netanalysis/options/communities.title
+msgid "Bridge centrality"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Bridge centrality is not shown because there are not two or more node groups."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Bridge centrality needs at least two node groups; only one was found, so it is not computed."
+msgstr ""
+
+#: R/texts-net.R
+#: netanalysis/results/cenTable.columns.title
+msgid "Bridge expected influence"
+msgstr ""
+
+#: R/texts-net.R
+#: netanalysis/results/cenTable.columns.title
+msgid "Bridge strength"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Bridge strength and bridge expected influence count only the edges to variables of other groups, so they point to the variables that connect groups (Jones et al., 2021; see references)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "By %s, the most central variables are %s. The order is moderately stable (CS = %s): interpret only large differences between variables."
+msgstr ""
+
+#: R/texts-net.R
+msgid "By %s, the most central variables are %s. The order is stable (CS = %s)."
+msgstr ""
+
 #: R/texts.R
 msgid "By group, %s."
+msgstr ""
+
+#: R/texts-net.R
+msgid "By strength, %d of %d pairs of variables differ (bootstrap difference test). Use the differences only for variables whose order is stable (CS of .25 or more)."
 msgstr ""
 
 #: R/texts.R
@@ -400,6 +480,14 @@ msgstr ""
 msgid "CS coefficient: the largest proportion of cases that can be dropped while the centrality order still correlates .70 or more with the original in 95% of the samples. Below .25 the order should not be interpreted; .50 or more is preferred (Epskamp et al., 2018)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "CS coefficient: the largest proportion of cases that can be dropped while the order of centrality still correlates .70 or more with the original in 95% of the samples. Below .25 the order should not be interpreted; .50 or more is preferred (Epskamp et al., 2018)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "CS of %s = %s (Accuracy and stability)."
+msgstr ""
+
 #: ega/options/showCasePlot.title
 msgid "Case-dropping plot"
 msgstr ""
@@ -442,8 +530,20 @@ msgstr ""
 msgid "Centrality by %s is stable, CS = %s (Network stability)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Centrality describes a variable within this set of variables: a central variable shares much unique variance with the rest. It does not show that the variable causes the others or that intervening on it would change them."
+msgstr ""
+
 #: R/texts.R
 msgid "Centrality describes the position of each item in the estimated network. Strength is the sum of the absolute weights of an item's connections; expected influence is the same sum keeping the sign, so negative connections subtract (Opsahl et al., 2010; Robinaugh et al., 2016; see references)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Centrality describes the position of each variable in the network. Strength sums the absolute weights of its edges; expected influence sums them keeping the sign, so negative edges subtract, and its two-step version adds the edges of its neighbors, weighted by the edge that reaches them (Robinaugh et al., 2016; see references)."
+msgstr ""
+
+#: netanalysis/results/bnDiff.title
+msgid "Centrality differences"
 msgstr ""
 
 #: ega/results/cenInterpretation.title
@@ -458,6 +558,12 @@ msgstr ""
 #: ega/results/cenTable.title
 #: ega/results/cenPlot.title
 msgid "Centrality of each item"
+msgstr ""
+
+#: netanalysis/options/runCentrality.title
+#: netanalysis/results/cenTable.title
+#: netanalysis/results/cenPlot.title
+msgid "Centrality of each variable"
 msgstr ""
 
 #: ega/options/showCenPlot.title
@@ -554,6 +660,10 @@ msgstr ""
 #: ega/results/nctEdgeTable.columns.title
 #: ega/results/nctCentralityTable.columns.title
 msgid "Comparison"
+msgstr ""
+
+#: ega/options/invStructure/configural.title
+msgid "Configural invariance first"
 msgstr ""
 
 #: R/texts.R
@@ -689,6 +799,27 @@ msgstr ""
 msgid "Decimals"
 msgstr ""
 
+#: R/netanalysis.b.R
+#: netanalysis/options/communities/declared.title
+msgid "Declared node groups"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Declared node groups was chosen, but no variable was placed in a group. Bridge centrality needs at least two groups."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Declared node groups: bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references)."
+msgstr ""
+
+#: netanalysis/results/netStats.columns.title
+msgid "Density"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Density: the share of the possible edges that are not zero. Global strength: the sum of the absolute weights of all edges."
+msgstr ""
+
 #: dynega/options/derivative.title
 #: R/texts.R
 msgid "Derivative analyzed"
@@ -697,6 +828,15 @@ msgstr ""
 #: dynega/ui[1].label
 #: R/texts.R
 msgid "Derivatives (GLLA)"
+msgstr ""
+
+#: R/netanalysis.b.R
+#: netanalysis/options/communities/detect.title
+msgid "Detected (Walktrap)"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Detected groups: the Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret."
 msgstr ""
 
 #: ega/options/nodeShape/diamond.title
@@ -716,6 +856,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "Difference from lowest: how far each structure is from the lowest TEFI among the structures that use the same items. There is no established cutoff for a meaningful difference."
+msgstr ""
+
+#: netanalysis/options/diffTest.title
+msgid "Difference tests"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Difference tests (optional): a variable is counted as higher than another when the 95% bootstrap interval of their difference excludes zero. The tests are not corrected for multiple comparisons, so they are exploratory."
 msgstr ""
 
 #: R/texts.R
@@ -830,6 +978,11 @@ msgstr ""
 msgid "Dynamic Exploratory Graph Analysis (dynEGA) estimates the dimensional structure of intensive longitudinal data: the same items answered many times by each person, for example in daily diaries or ecological momentary assessment (Golino et al., 2022; see references)."
 msgstr ""
 
+#: R/texts-net.R
+#: netanalysis/options/gamma.title
+msgid "EBIC gamma"
+msgstr ""
+
 #: ega/results/compareMembership.columns.title
 #: ega/results/hierMembership.columns.title
 #: ega/results/riMembership.columns.title
@@ -892,6 +1045,10 @@ msgstr ""
 msgid "EGAnetLab brings the network psychometrics methods of the EGAnet package to jamovi and pairs every result with evidence-based methodological guidance, interpretation and educational support. It estimates the number and content of dimensions with Exploratory Graph Analysis, with bootstrap stability, redundancy analysis (UVA), network loadings and scores, entropy fit and comparison of structures, confirmatory factor analysis, hierarchical and random-intercept structures, group comparisons, centrality, and dynamic EGA for intensive longitudinal data. Every method-backed table cites its own source in jamovi's native numbered format, and the complete APA 7th edition bibliography lives in the module's documentation."
 msgstr ""
 
+#: package.description
+msgid "EGAnetLab brings the network psychometrics methods of the EGAnet package to jamovi, with evidence-based guidance and interpretation for every result. It estimates the number and content of dimensions with Exploratory Graph Analysis, with bootstrap stability, redundancy (UVA), network loadings and scores, hierarchical and random-intercept structures, centrality and dynamic EGA, citing its sources in each table. Full manual and worked examples: https://imetric.es/index.php/en/eganetlab"
+msgstr ""
+
 #: R/texts.R
 msgid "EGAnetLab could not complete the bootstrap: %s. The EGA above was estimated, so the problem lies in some bootstrap samples: try the resampling bootstrap, or fewer items with very few categories."
 msgstr ""
@@ -924,6 +1081,10 @@ msgstr ""
 msgid "EGAnetLab could not estimate the network: %s. This usually means the correlation matrix is not positive definite (too few cases for the number of items, or items that are near-duplicates). Check the sample size and item redundancy, or try a different correlation or network model."
 msgstr ""
 
+#: R/texts-net.R
+msgid "EGAnetLab could not estimate the network: %s. This usually means the correlation matrix is not positive definite (too few cases for the number of variables, or variables that are near-duplicates). Check the sample size and remove duplicated variables."
+msgstr ""
+
 #: R/texts.R
 msgid "EGAnetLab could not estimate the random-intercept EGA: %s. The results above are not affected."
 msgstr ""
@@ -934,6 +1095,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "EGAnetLab could not run the NCT for %s: %s. Check that both groups have enough complete cases and that no item is constant within a group."
+msgstr ""
+
+#: R/texts-net.R
+msgid "EGAnetLab could not run the accuracy and stability analysis: %s."
 msgstr ""
 
 #: R/texts.R
@@ -964,6 +1129,10 @@ msgstr ""
 msgid "Each lower-order dimension stays on its own at the higher level, so there is no evidence of broader dimensions grouping them."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Each network is estimated exactly as the network above (graphical lasso, EBIC gamma {gamma}, same correlation). The correlations are recomputed in every permutation, so the test can be slow."
+msgstr ""
+
 #: R/texts.R
 msgid "Each network is estimated with the graphical lasso (EBIC, gamma .50) on Pearson correlations, the default of the NCT. With ordinal items Pearson slightly underestimates the associations, but both networks are estimated the same way, so the comparison stays fair. Choose Same as EGA in Correlations (NCT) for polychoric correlations; they are recomputed in every permutation, so the test takes several times longer."
 msgstr ""
@@ -974,6 +1143,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Each network is estimated with the graphical lasso (EBIC, gamma .50) on polychoric correlations, because the items have few categories and Same as EGA was chosen in Correlations (NCT). They are recomputed in every permutation, so the test is slow."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Each network is estimated with the graphical lasso (EBIC, gamma {gamma}) on Pearson correlations, the fast choice. With ordinal variables Pearson slightly underestimates the associations, but both networks are estimated the same way."
 msgstr ""
 
 #: R/texts.R
@@ -995,6 +1168,10 @@ msgstr ""
 
 #: ega/options/showEdgeCIPlot.title
 msgid "Edge intervals plot"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Edge intervals: the range covering 95% of the bootstrap weights of each edge. An interval that includes 0 means the edge may be absent in other samples."
 msgstr ""
 
 #: R/texts.R
@@ -1026,9 +1203,17 @@ msgstr ""
 msgid "Edge width"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Edge: the association between two variables after controlling for all the others. A positive edge means they rise together; a negative edge, that one rises when the other falls."
+msgstr ""
+
 #: ega/ui[11][2][0].label
 #: dynega/ui[5][2][0].label
 msgid "Edges"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Edges are partial associations in cross-sectional data and do not indicate causal direction."
 msgstr ""
 
 #: ega/results/nctEdgeTable.title
@@ -1075,6 +1260,11 @@ msgstr ""
 msgid "Estimated network (hierarchical: higher · lower order)"
 msgstr ""
 
+#: package/analyses/netanalysis.description
+#: netanalysis/options.description.main
+msgid "Estimates a psychological network of variables (symptoms, items or scale scores) as a regularized partial correlation network, with edge weights, strength, expected influence and bridge centrality, their accuracy and stability by bootstrap, the Network Comparison Test between groups, and plain-language interpretation."
+msgstr ""
+
 #: package/analyses/dynega.description
 #: dynega/options.description.main
 msgid "Estimates the dimensional structure of intensive longitudinal data (many measurements per person) with dynamic Exploratory Graph Analysis: derivatives of each person's time series, and their structure for the whole sample, for each group and for each person, with plain-language interpretation."
@@ -1089,6 +1279,10 @@ msgstr ""
 #: dynega/ui[2].label
 #: dynega/results/status.title
 msgid "Estimation"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Estimator"
 msgstr ""
 
 #: R/texts.R
@@ -1109,6 +1303,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Every dimension reappears with exactly the same items in at least %s of samples."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Every group is drawn with the same node positions, so edges can be compared directly."
 msgstr ""
 
 #: R/texts.R
@@ -1146,6 +1344,15 @@ msgstr ""
 msgid "Expected influence"
 msgstr ""
 
+#: R/texts-net.R
+#: netanalysis/results/cenTable.columns.title
+msgid "Expected influence (2 steps)"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Expected influence differs from strength only when a variable has negative edges."
+msgstr ""
+
 #: R/texts.R
 msgid "Expected influence: like strength, but negative connections count against. It differs from strength only when the item has negative connections."
 msgstr ""
@@ -1164,8 +1371,16 @@ msgstr ""
 msgid "Factor"
 msgstr ""
 
+#: ega/options/theoryFactors.default[0].label
+msgid "Factor 1"
+msgstr ""
+
 #: jamovi/js/ega.events.js
 msgid "Factor {0}"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Fewer than ten cases per variable; the network may miss weak edges (Data and estimation)."
 msgstr ""
 
 #: R/texts.R
@@ -1210,6 +1425,18 @@ msgstr ""
 msgid "GLASSO with EBIC model selection estimates a sparse network of regularized partial correlations: weak edges are shrunk to exactly zero, so only associations supported by the data remain. It is EGA's original and most studied estimator (Golino et al., 2020; see references) and works best with moderate to large samples."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Gamma 0 is the ordinary BIC: the densest network of the three, with the most sensitivity and the most false edges. Use it for exploration or as a sensitivity check, not as the main result."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Gamma 0.25 penalizes extra edges less, so the network keeps more weak edges. It finds more true edges with moderate samples, at the cost of a few more false ones. Report it as a deliberate choice, ideally next to the 0.50 network."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation."
+msgstr ""
+
 #: ega/results/cfaBifactorLoadings.columns.title
 msgid "General"
 msgstr ""
@@ -1220,6 +1447,10 @@ msgstr ""
 
 #: ega/results/nctGlobal.title
 msgid "Global network comparison"
+msgstr ""
+
+#: netanalysis/results/netStats.columns.title
+msgid "Global strength"
 msgstr ""
 
 #: R/texts.R
@@ -1238,6 +1469,10 @@ msgstr ""
 msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Graphical lasso, EBIC (gamma = {gamma})"
+msgstr ""
+
 #: ega/options/edgePosColor/grey50.title
 #: ega/options/edgeNegColor/grey50.title
 #: ega/options/hierEdgeColor/grey55.title
@@ -1253,6 +1488,14 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Group %s"
+msgstr ""
+
+#: netanalysis/options/nodeGroups.default[0].label
+msgid "Group 1"
+msgstr ""
+
 #: ega/ui[6].label
 msgid "Group Comparison"
 msgstr ""
@@ -1260,6 +1503,10 @@ msgstr ""
 #: ega/results/groupStatus.title
 #: R/ega.b.R
 msgid "Group comparison"
+msgstr ""
+
+#: jamovi/js/netanalysis.events.js:23
+msgid "Group {0}"
 msgstr ""
 
 #: ega/ui[0][3].label
@@ -1347,6 +1594,14 @@ msgstr ""
 msgid "Higher order (higher-order factors: %s)"
 msgstr ""
 
+#: netanalysis/results/bnDiff.columns.title
+msgid "Higher than"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Highest bridge strength: %s. These variables have the strongest connections with other groups; read them with the CS of bridge strength in Accuracy and stability."
+msgstr ""
+
 #: ega/options/nctAdjust/holm.title
 msgid "Holm"
 msgstr ""
@@ -1365,6 +1620,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "In a network of items, a central item shares much unique variance with the rest of the set. That describes the item within this item set; it does not show that the item causes or defines the construct."
+msgstr ""
+
+#: R/texts-net.R
+msgid "In cross-sectional data an edge does not show which variable influences which, or whether either does: it describes a conditional association."
 msgstr ""
 
 #: ega/options/negCoding.title
@@ -1405,6 +1664,13 @@ msgstr ""
 
 #: R/texts.R
 msgid "Interpret with care (.25 to .50)"
+msgstr ""
+
+#: netanalysis/results/interpretation.title
+#: netanalysis/results/cenInterpretation.title
+#: netanalysis/results/bnInterpretation.title
+#: netanalysis/results/nctInterpretation.title
+msgid "Interpretation"
 msgstr ""
 
 #: ega/results/intro.title
@@ -1818,6 +2084,10 @@ msgstr ""
 msgid "Lower order"
 msgstr ""
 
+#: netanalysis/results/bnDiff.columns.title
+msgid "Lower than"
+msgstr ""
+
 #: R/texts.R
 msgid "M = largest difference in a single edge; S = difference in global strength (sum of absolute edge weights). p values come from the permutations."
 msgstr ""
@@ -1841,6 +2111,10 @@ msgstr ""
 
 #: ega/results/scores.columns.title
 msgid "Mean"
+msgstr ""
+
+#: netanalysis/results/netStats.columns.title
+msgid "Mean absolute weight"
 msgstr ""
 
 #: ega/results/bootDimStability.columns.title
@@ -1886,6 +2160,10 @@ msgstr ""
 msgid "Messages from EGAnetLab under these key findings: %d."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Messages from the estimation: %d (see the notices)."
+msgstr ""
+
 #: ega/results/invStatus.title
 #: R/ega.b.R
 msgid "Metric invariance"
@@ -1929,6 +2207,10 @@ msgstr ""
 msgid "Moderate to large"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Most central by %s: %s (Centrality)."
+msgstr ""
+
 #: ega/options/layout/mds.title
 #: dynega/options/layout/mds.title
 msgid "Multidimensional scaling"
@@ -1958,6 +2240,10 @@ msgstr ""
 msgid "Negative edges"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Negative edges (%d): the variables they join move in opposite directions once the rest are held constant. Check whether one of them is reverse worded."
+msgstr ""
+
 #: ega/ui[0][1].label
 msgid "Negatively Worded Items"
 msgstr ""
@@ -1977,6 +2263,23 @@ msgstr ""
 
 #: R/texts.R
 msgid "Negatively worded items: %s. They are as answered in the data, so riEGA uses them as they are (the other analyses use them reversed)."
+msgstr ""
+
+#: netanalysis/results/netStats.title
+msgid "Network"
+msgstr ""
+
+#: package/analyses/netanalysis.title
+#: package/analyses/netanalysis.menuSubgroup
+#: netanalysis/options.title
+#: netanalysis/options.menuSubgroup
+#: netanalysis/ui.title
+#: netanalysis/results.title
+msgid "Network Analysis"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Network Analysis estimates how a set of variables (symptoms, items or scale scores) relate to each other once every other variable is held constant. Each variable is a node and each edge is a regularized partial correlation (Epskamp & Fried, 2018; see references)."
 msgstr ""
 
 #: ega/ui[6][0][1].label
@@ -2040,6 +2343,11 @@ msgstr ""
 msgid "Network model"
 msgstr ""
 
+#: netanalysis/options/showNctPlot.title
+#: netanalysis/results/nctPlots.title
+msgid "Network of each group"
+msgstr ""
+
 #: ega/options/showNetworkPlot.title
 msgid "Network plot"
 msgstr ""
@@ -2087,6 +2395,10 @@ msgstr ""
 msgid "Network structure (M): the largest difference in a single edge between the two networks. A small p means at least one connection differs."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023)."
+msgstr ""
+
 #: R/texts.R
 msgid "Next step: if a specific factor collapses or has very few items, fit the model without it or keep the correlated-factors model. Do not add parameters suggested by modification indices to rescue an inadmissible bifactor: that tends to fit the noise of this sample."
 msgstr ""
@@ -2107,8 +2419,16 @@ msgstr ""
 msgid "Next step: report the confirmation fit (subsample B) as the main evidence for the structure, and the total-sample fit as a reference. If the fit is poor, look at the items with low loadings or that change dimension."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Next step: report the estimator, the number of permutations, the seed, the correction and the size of each group. A non-significant test does not show that the networks are equal."
+msgstr ""
+
 #: R/texts.R
 msgid "Next step: report the number of samples, the seed and the CS coefficient together with the centrality results. If stability is low, a larger sample is the main remedy; removing items to raise it changes the construct being measured."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Next step: report the number of samples, the seed and the CS coefficients together with the centrality results. If stability is low, a larger sample is the main remedy."
 msgstr ""
 
 #: R/texts.R
@@ -2117,6 +2437,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Next step: review the content of the non-invariant items (wording, cultural meaning, relevance in each group). If they cannot be fixed, compare groups with scores that exclude them, or report the comparison with and without them. Report the structure tested, the number of permutations, the seed and both p values."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Next step: tick Accuracy and stability (bootstrap) to see how precise each edge is and whether the order of centrality holds before interpreting differences between variables."
 msgstr ""
 
 #: R/texts.R
@@ -2146,6 +2470,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "No edge differs between the networks at p of .05 or less after the correction."
+msgstr ""
+
+#: R/texts-net.R
+msgid "No evidence that the networks of %s differ (Network Comparison Test)."
 msgstr ""
 
 #: R/texts.R
@@ -2184,6 +2512,10 @@ msgstr ""
 msgid "No network loading differs between groups beyond chance (Group comparison)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "No node groups: bridge centrality is not computed."
+msgstr ""
+
 #: R/texts.R
 msgid "No pair of items reaches a wTO of %s, so there is no evidence of redundancy (local dependence) at the recommended cutoff. Each item contributes its own information to the network."
 msgstr ""
@@ -2196,9 +2528,22 @@ msgstr ""
 msgid "No redundant set found"
 msgstr ""
 
+#: R/texts-net.R
+msgid "No result to summarize."
+msgstr ""
+
+#: netanalysis/ui[0][1].label
+msgid "Node Groups"
+msgstr ""
+
 #: ega/options/nodeAlpha.title
 #: dynega/options/nodeAlpha.title
 msgid "Node fill opacity"
+msgstr ""
+
+#: R/texts-net.R
+#: netanalysis/options/nodeGroups.title
+msgid "Node groups"
 msgstr ""
 
 #: ega/options/nodeShape.title
@@ -2213,6 +2558,10 @@ msgstr ""
 
 #: ega/results/nctCentralityTable.title
 msgid "Node strength and expected influence"
+msgstr ""
+
+#: netanalysis/results/netStats.columns.title
+msgid "Nodes"
 msgstr ""
 
 #: ega/ui[12][2][0].label
@@ -2240,6 +2589,10 @@ msgstr ""
 msgid "None."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Not assigned"
+msgstr ""
+
 #: R/texts.R
 msgid "Not computable"
 msgstr ""
@@ -2264,6 +2617,10 @@ msgstr ""
 msgid "Not interpretable (below .25)"
 msgstr ""
 
+#: ega/options/negCoding/raw.title
+msgid "Not reversed"
+msgstr ""
+
 #: ega/results/bootDims.title
 #: R/texts.R
 msgid "Number of dimensions"
@@ -2285,6 +2642,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "Number of dimensions: how many communities the algorithm found. Isolated items (no edges) are not assigned to any dimension."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Number of variables each variable is higher or lower than, when the 95% bootstrap interval of the difference excludes zero (exploratory, without correction)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Of %d pairs of edges, %d differ in weight (bootstrap difference test)."
 msgstr ""
 
 #: R/texts.R
@@ -2365,8 +2730,16 @@ msgstr ""
 msgid "Pearson (fast)"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Pearson and polychoric"
+msgstr ""
+
 #: R/texts.R
 msgid "Pearson correlations treat every item as continuous and linearly related. Choose them for scale scores, reaction times or other genuinely continuous items with roughly symmetric distributions. With ordinal or dichotomous items they underestimate associations; use Automatic instead."
+msgstr ""
+
+#: netanalysis/options/nctIter.title
+msgid "Permutations"
 msgstr ""
 
 #: ega/options/nctIter.title
@@ -2375,6 +2748,10 @@ msgstr ""
 
 #: ega/options/invIter.title
 msgid "Permutations (invariance)"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Permutations: %d, seed %d, run in blocks of %d."
 msgstr ""
 
 #: R/texts.R
@@ -2459,6 +2836,10 @@ msgstr ""
 msgid "Positive edges"
 msgstr ""
 
+#: netanalysis/results/netStats.columns.title
+msgid "Possible edges"
+msgstr ""
+
 #: R/texts.R
 msgid "Possible redundancy between items: %s. Consider keeping one item per set (Redundancy)."
 msgstr ""
@@ -2486,6 +2867,11 @@ msgstr ""
 
 #: R/texts.R
 msgid "Proposed effect-size guidelines for the dominant loading: about 0.15 small, 0.25 moderate, 0.35 large."
+msgstr ""
+
+#: package/analyses/netanalysis.menuTitle
+#: netanalysis/options.menuTitle
+msgid "Psychological Network Analysis"
 msgstr ""
 
 #: ega/results/compareTable.columns.title
@@ -2543,6 +2929,10 @@ msgstr ""
 msgid "Read the results in this order: the distribution of the number of dimensions, the stability of each dimension, the stability of each item, and the stability interpretation."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Read the results in this order: the network and its edges, the centrality of each variable, and only then, with Accuracy and stability ticked, whether the edges and the order of centrality can be trusted."
+msgstr ""
+
 #: R/texts.R
 msgid "Read the results in this order: the number of dimensions and its fit (TEFI), the item memberships, the network loadings, and finally the network plot."
 msgstr ""
@@ -2598,6 +2988,19 @@ msgstr ""
 msgid "Redundant sets: items linked by wTO at or above the cutoff. The suggestion follows EGAnetLab's automatic rule: with two items it keeps the one less redundant with the rest of the scale; with three or more it keeps the one most central to the set."
 msgstr ""
 
+#: R/netanalysis.b.R
+#: netanalysis/results/report.title
+msgid "Report"
+msgstr ""
+
+#: netanalysis/options/showReport.title
+msgid "Report paragraph and record"
+msgstr ""
+
+#: netanalysis/results/record.title
+msgid "Reproducibility record"
+msgstr ""
+
 #: ega/options/bootType/resampling.title
 #: R/ega.b.R
 msgid "Resampling (cases)"
@@ -2605,6 +3008,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Resampling bootstrap draws cases from your data with replacement. It keeps the real response distributions (skewness, number of categories, outliers) instead of assuming normality, so prefer it when items are markedly non-normal or when you want the stability estimate to reflect the observed responses."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Resampling cases with replacement gives an interval for each edge weight and the difference tests; dropping growing proportions of cases gives the CS coefficient of each centrality measure."
 msgstr ""
 
 #: ega/results/cfaBifactorLoadings.columns.title
@@ -2647,6 +3054,10 @@ msgstr ""
 msgid "Same Items, Second Measurement"
 msgstr ""
 
+#: netanalysis/ui[0][3].label
+msgid "Same Variables, Second Measurement"
+msgstr ""
+
 #: ega/options/nctCorr/ega.title
 msgid "Same as EGA (slower)"
 msgstr ""
@@ -2657,6 +3068,10 @@ msgstr ""
 
 #: R/dynega.b.R
 msgid "Same as population: identical item membership."
+msgstr ""
+
+#: netanalysis/options/nctCorr/same.title
+msgid "Same as the network (slower)"
 msgstr ""
 
 #: ega/results/uvaPairs.columns.title
@@ -2683,6 +3098,10 @@ msgstr ""
 msgid "Same people, both measurements"
 msgstr ""
 
+#: netanalysis/options/pairedVars.title
+msgid "Same variables, second measurement"
+msgstr ""
+
 #: ega/results/cfaCompare.columns.title
 #: ega/results/cfaCompareMore.columns.title
 msgid "Sample"
@@ -2690,6 +3109,14 @@ msgstr ""
 
 #: ega/results/bootFrequency.columns.title
 msgid "Samples"
+msgstr ""
+
+#: netanalysis/options/bnCaseIter.title
+msgid "Samples dropping cases"
+msgstr ""
+
+#: netanalysis/options/bnIter.title
+msgid "Samples resampling cases"
 msgstr ""
 
 #: ega/results/bnEdges.columns.title
@@ -2740,8 +3167,16 @@ msgstr ""
 msgid "Seed"
 msgstr ""
 
+#: netanalysis/options/groupSeed.title
+msgid "Seed (NCT)"
+msgstr ""
+
 #: R/texts.R
 msgid "Select at least three items. Exploratory Graph Analysis needs at least three variables to estimate a network in which communities (dimensions) can form."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Select at least three variables. A network needs at least three nodes for partial correlations and centrality to be defined."
 msgstr ""
 
 #: R/texts.R
@@ -2750,6 +3185,14 @@ msgstr ""
 
 #: ega/results/uvaSets.columns.title
 msgid "Set"
+msgstr ""
+
+#: package/datasets/Simulatedintensivelongitudinaldata(100personsx50timepoints).name
+msgid "Simulated intensive longitudinal data (100 persons x 50 time points)"
+msgstr ""
+
+#: netanalysis/results/groupSizes.title
+msgid "Size of each group"
 msgstr ""
 
 #: R/texts.R
@@ -2763,6 +3206,10 @@ msgstr ""
 
 #: ega/results/solution.title
 msgid "Solution"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Some variables are binary; the Gaussian network is an approximation (Data and estimation)."
 msgstr ""
 
 #: ega/options/corr/spearman.title
@@ -2858,8 +3305,20 @@ msgstr ""
 msgid "Strength"
 msgstr ""
 
+#: netanalysis/results/nctCentralityTable.title
+msgid "Strength and expected influence"
+msgstr ""
+
+#: R/texts-net.R
+msgid "Strength and expected influence are the most stable centrality measures in psychological networks. Closeness and betweenness are not offered because they are unstable and hard to interpret in these networks (Bringmann et al., 2019; see references)."
+msgstr ""
+
 #: R/texts.R
 msgid "Strength: how strongly the item is connected overall, on the same network as EGA."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Strongest edges: %s."
 msgstr ""
 
 #: ega/results/bootDimStability.columns.title
@@ -2988,6 +3447,10 @@ msgstr ""
 msgid "TMFG (Triangulated Maximally Filtered Graph) keeps the strongest correlations under a fixed rule, always retaining 3(p - 2) edges for p items regardless of sample size. It does not depend on a regularization parameter, which makes it a useful robustness check against GLASSO, especially with small samples or few items per dimension."
 msgstr ""
 
+#: netanalysis/options/showEdgeTable.title
+msgid "Table of edges"
+msgstr ""
+
 #: ega/options/showEdgeTable.title
 msgid "Table of network connections"
 msgstr ""
@@ -3000,16 +3463,16 @@ msgstr ""
 msgid "Test"
 msgstr ""
 
-#: ega/options/invStructure/configural.title
-msgid "Configural invariance first"
-msgstr ""
-
 #: ega/options/nctEdges.title
 msgid "Test every edge"
 msgstr ""
 
 #: ega/options/nctCentrality.title
 msgid "Test node strength and expected influence"
+msgstr ""
+
+#: netanalysis/options/nctCentrality.title
+msgid "Test strength and expected influence"
 msgstr ""
 
 #: ega/ui[12][1][0].label
@@ -3052,6 +3515,10 @@ msgstr ""
 msgid "The NCT needs complete data, so each comparison uses only the cases with every item answered."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The NCT needs complete data, so each comparison uses only the cases with every variable answered."
+msgstr ""
+
 #: R/texts.R
 msgid "The Network Comparison Test (NCT) compares two whole networks: whether their connections differ, and whether the total strength of their connections differs (van Borkulo et al., 2023; see references)."
 msgstr ""
@@ -3088,12 +3555,20 @@ msgstr ""
 msgid "The estimated network has no edges, so centrality is not defined."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The estimated network has no edges, so its accuracy and stability cannot be assessed."
+msgstr ""
+
 #: R/texts.R
 msgid "The estimated network has no edges, so its stability cannot be assessed."
 msgstr ""
 
 #: R/texts.R
 msgid "The estimated network has no edges."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The estimated network has no edges: after regularization, no partial correlation is supported by the data."
 msgstr ""
 
 #: R/texts.R
@@ -3112,12 +3587,24 @@ msgstr ""
 msgid "The following items have zero variance (every respondent gave the same answer), so their correlations are undefined: %s. Remove them from the analysis; a constant item carries no information about dimensional structure."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The following variables have fewer than two observed values and cannot enter a correlation matrix: %s. Remove them from the analysis."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The following variables have zero variance (every respondent gave the same answer), so their correlations are undefined: %s. Remove them from the analysis."
+msgstr ""
+
 #: R/texts.R
 msgid "The general factor explains %s of the common variance (explained common variance, ECV = %s). Below .70, the specific factors keep an important part of the common variance, so the scale is not essentially unidimensional."
 msgstr ""
 
 #: R/texts.R
 msgid "The general factor explains %s of the common variance (explained common variance, ECV = %s). From .70 upward, the items are close to unidimensional: the specific factors add little, and a single score is often defensible."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The graphical lasso shrinks weak partial correlations to exactly zero, and the extended Bayesian information criterion (EBIC) chooses how much to shrink, so only the edges supported by the data remain."
 msgstr ""
 
 #: R/texts.R
@@ -3240,6 +3727,22 @@ msgstr ""
 msgid "The network comparison test finds no global difference between %s (Group comparison)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The network has %d of %d possible edges (density %s) (Estimated network)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The network has %d of %d possible edges (density %s) and a global strength of %s."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The network has no edges (Estimated network)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The network has no edges. With a small sample or weakly related variables, regularization removes every edge; a lower EBIC gamma or more cases may recover them."
+msgstr ""
+
 #: R/texts.R
 msgid "The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between items is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere."
 msgstr ""
@@ -3248,8 +3751,16 @@ msgstr ""
 msgid "The networks of %s differ in %s (Group comparison)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The networks of %s differ in %s (Network Comparison Test)."
+msgstr ""
+
 #: R/texts.R
 msgid "The number of dimensions could not be computed (Exploratory Graph Analysis)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The order of centrality has not been checked for stability (Centrality)."
 msgstr ""
 
 #: R/texts.R
@@ -3262,6 +3773,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "The order of the items by %s is stable (CS = %s): it holds when up to %s of the cases are dropped, so differences between items can be interpreted."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The order of the variables by %s is not stable (CS = %s), so no variable is singled out as most central. Read the table as a description of this sample only."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The order of the variables by centrality is not interpreted yet: without the CS coefficient it is unknown whether it would hold in another sample (Epskamp et al., 2018; see references). Tick Accuracy and stability (bootstrap) to compute it."
 msgstr ""
 
 #: R/texts.R
@@ -3344,8 +3863,16 @@ msgstr ""
 msgid "Theoretical structure: build it as in jamovi's Confirmatory Factor Analysis. Drag the items of each dimension into a factor, use Add New Factor for the next one, and click a factor's name to rename it. Items left out of every factor are not part of the theoretical structure."
 msgstr ""
 
+#: R/texts-net.R
+msgid "There are %d cases for %d variables (%d possible edges). With fewer than about ten cases per variable, weak edges are easily missed and the network is less accurate; tick Accuracy and stability before interpreting it."
+msgstr ""
+
 #: R/texts.R
 msgid "There are no negative connections, so expected influence orders the items exactly as strength does."
+msgstr ""
+
+#: R/texts-net.R
+msgid "There are no negative edges, so expected influence orders the variables as strength does."
 msgstr ""
 
 #: R/texts.R
@@ -3354,6 +3881,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal; with small groups the test has little power."
+msgstr ""
+
+#: R/texts-net.R
+msgid "These are partial associations in cross-sectional data. They show which variables share unique variance, not which variable causes which."
 msgstr ""
 
 #: R/texts.R
@@ -3376,6 +3907,10 @@ msgstr ""
 msgid "This result is valid only if the negatively worded items are in their original, unrecoded direction and the scale mixes both directions. If all items are worded in the same direction, do not read it as a wording effect."
 msgstr ""
 
+#: R/texts-net.R
+msgid "This section checks how accurate the estimated network is and whether the order of centrality holds, with the bootnet procedures (Epskamp et al., 2018; see references). Each bootstrap sample re-estimates the same network with the same correlation, gamma and missing-value handling."
+msgstr ""
+
 #: R/texts.R
 msgid "This section checks how accurate the estimated network is, with the bootnet procedures (Epskamp et al., 2018; see references). It re-estimates the same network as EGA (same correlation, model and missing-value handling) in many bootstrap samples."
 msgstr ""
@@ -3386,6 +3921,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "This section compares the structure found by EGA with alternative structures for the same items, using the Total Entropy Fit Index (TEFI; Golino et al., 2021; see references). Every structure is evaluated on the same correlation matrix as the EGA above, so their TEFI values can be compared directly."
+msgstr ""
+
+#: R/texts-net.R
+msgid "This summary gathers the main results of the sections below, what remains uncertain and what needs attention. Each line points to the section that explains it."
 msgstr ""
 
 #: R/texts.R
@@ -3426,6 +3965,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "To run the NCT, add a grouping variable with at least two groups of 10 or more cases, or the items of a second measurement of the same people."
+msgstr ""
+
+#: R/texts-net.R
+msgid "To run the NCT, add a grouping variable with at least two groups of 10 or more cases, or the variables of a second measurement of the same people."
 msgstr ""
 
 #: R/texts.R
@@ -3495,6 +4038,10 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Values are raw sums of partial correlations."
+msgstr ""
+
 #: R/texts.R
 msgid "Values are raw: strength and expected influence are sums of partial correlations, closeness and betweenness keep their own scales."
 msgstr ""
@@ -3503,16 +4050,64 @@ msgstr ""
 msgid "Values are standardized across items (mean 0, SD 1). A value above 1 marks an item clearly more central than the average item; below -1, clearly less central."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Values are standardized across variables (mean 0, SD 1)."
+msgstr ""
+
 #: R/ega.b.R
 msgid "Values standardized across items (z): mean 0, SD 1."
+msgstr ""
+
+#: netanalysis/results/cenTable.columns.title
+#: netanalysis/results/bnDiff.columns.title
+#: netanalysis/results/nctCentralityTable.columns.title
+msgid "Variable"
+msgstr ""
+
+#: netanalysis/results/edgeTable.columns.title
+msgid "Variable 1"
+msgstr ""
+
+#: netanalysis/results/edgeTable.columns.title
+msgid "Variable 2"
+msgstr ""
+
+#: R/texts-net.R
+#: netanalysis/options/vars.title
+#: netanalysis/ui[0][0].label
+msgid "Variables"
 msgstr ""
 
 #: R/texts.R
 msgid "Variables in the second measurement: %d. However, the analysis uses %d items. Add one variable for each item, in the same order as the items, to compare the two measurements."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Variables in the second measurement: %d. However, the analysis uses %d variables. Add one variable for each variable, in the same order, to compare the two measurements."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Variables not placed in any declared group form their own group (Not assigned): %s."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Variables placed in more than one group keep the first one: %s."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Variables with negative edges, whose expected influence is lower than their strength (%d): %s."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Variables with only two values (%s): the automatic correlation uses tetrachoric correlations for them. A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data."
+msgstr ""
+
 #: ega/options/cfaEstimator/WLSMV.title
 msgid "WLSMV (ordinal)"
+msgstr ""
+
+#: package/datasets/WMT-2MatricesTest(n=1185).name
+msgid "WMT-2 Matrices Test (n=1185)"
 msgstr ""
 
 #: ega/options/algorithm/walktrap.title
@@ -3553,6 +4148,10 @@ msgstr ""
 msgid "Weight, second"
 msgstr ""
 
+#: R/texts-net.R
+msgid "Weights are regularized partial correlations, from strongest to weakest in absolute value."
+msgstr ""
+
 #: R/texts.R
 msgid "Weights are the partial correlations of the estimated network (each pair of items, controlling for all the others), from strongest to weakest in absolute value. A negative weight means the two items move in opposite directions once the rest are held constant."
 msgstr ""
@@ -3572,6 +4171,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "With only %s lower-order dimensions, the higher level rests on very few scores; read it as a hint and confirm it with a higher-order or bifactor CFA."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Within %s"
 msgstr ""
 
 #: R/ega.b.R
@@ -3607,6 +4210,11 @@ msgstr ""
 
 #: R/texts.R
 msgid "dimension %s with %d items"
+msgstr ""
+
+#: ega/ui[0][2]/theoryFactors.template/blockList.ghostText
+#: netanalysis/ui[0][1]/nodeGroups.template/blockList.ghostText
+msgid "drag variables here"
 msgstr ""
 
 #: R/texts.R
@@ -3689,6 +4297,10 @@ msgstr ""
 msgid "level"
 msgstr ""
 
+#: R/texts-net.R
+msgid "listwise"
+msgstr ""
+
 #: R/cfa-helpers.R
 msgid "negative factor variance"
 msgstr ""
@@ -3723,6 +4335,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "p: proportion of permutations with a difference at least as large as the observed one. p (BH): the same p value corrected for the number of items with the Benjamini-Hochberg method."
+msgstr ""
+
+#: R/texts-net.R
+msgid "pairwise"
 msgstr ""
 
 #: R/ega.b.R
@@ -3831,6 +4447,14 @@ msgstr ""
 
 #: R/ega.b.R
 msgid "{a} vs. {b}"
+msgstr ""
+
+#: R/texts-net.R
+msgid "{n} declared"
+msgstr ""
+
+#: R/texts-net.R
+msgid "{n} detected (Walktrap)"
 msgstr ""
 
 #: R/ega.b.R

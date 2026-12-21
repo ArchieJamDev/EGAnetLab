@@ -163,7 +163,21 @@ explanation.
 | **Centrality** (qgraph + bootnet) | Which items are central, and are those indices stable (CS-coefficient)? | ✅ 0.1.0 (in EGA, Centrality and network stability section) |
 | **Edge accuracy** (bootnet) | How precise is each edge weight (bootstrap confidence intervals)? | ✅ 0.1.0 (in EGA, Centrality and network stability section) |
 
-### 5. Reporting
+### 5. Psychological network analysis
+
+Own analysis: **EGAnet Lab › Network Analysis › Psychological Network
+Analysis**. It is for any set of variables (symptoms, attitudes, items),
+not only for the items of one scale.
+
+| Analysis | Question it answers | Available since |
+|---|---|---|
+| **Gaussian graphical model** (graphical lasso, EBIC) | Which variables share unique variance once the others are held constant? | ✅ 1.1.0 |
+| **Centrality** (strength, expected influence, two-step expected influence) | Which variables hold a central position in the network? | ✅ 1.1.0 |
+| **Bridge centrality** (networktools) | Which variables connect groups of variables, declared by you or detected with Walktrap? | ✅ 1.1.0 |
+| **Accuracy and stability** (bootnet, in blocks) | How precise are the edges, and is the order of centrality stable (CS-coefficient)? | ✅ 1.1.0 |
+| **Network Comparison Test** | Do the networks of two groups, or of two measurements, differ? | ✅ 1.1.0 |
+
+### 6. Reporting
 
 | Feature | What it gives you | Available since |
 |---|---|---|
@@ -243,7 +257,7 @@ file.
 ### From a release (recommended)
 
 1. Download the latest `EGAnetLab_x.y.z.jmo` (currently
-   [v1.0.8](https://github.com/ArchieJamDev/EGAnetLab/releases/tag/v1.0.8)) from
+   [v1.1.0](https://github.com/ArchieJamDev/EGAnetLab/releases/tag/v1.1.0)) from
    [Releases](https://github.com/ArchieJamDev/EGAnetLab/releases).
 2. In jamovi, open the **⋮** menu (top right) → **Modules** →
    **Install from file**, and choose the `.jmo` file.
@@ -322,6 +336,7 @@ source("validation/procedure_equivalence.R")   # compare every procedure
 | 7 | Dynamic EGA for longitudinal and intensive data | ✅ Done |
 | 8 | Key findings summary at the top of each report (findings, uncertainties, warnings) | ✅ Done |
 | 9 | Review for the jamovi Library: references, icon, example datasets, stress tests, README | ✅ Done (in the Library since 1.0.2) |
+| 10 | Psychological network analysis: GGM, centrality, bridge centrality, accuracy and stability, Network Comparison Test | ✅ 1.1.0 |
 | Next | Side-by-side network comparison (`compare.EGA.plots`) | 🗓 Planned |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
@@ -346,7 +361,7 @@ versions and always resolves to the latest one; each version also has its own
 DOI, listed on the Zenodo page.
 
 > Chacón Chacón, A. D. L. (2026). *EGAnetLab: A jamovi module for Exploratory
-> Graph Analysis* (Version 1.0.8) [Computer software]. Zenodo.
+> Graph Analysis* (Version 1.1.0) [Computer software]. Zenodo.
 > https://doi.org/10.5281/zenodo.23886111
 
 > Golino, H., & Christensen, A. P. (2026). *EGAnet: Exploratory graph
@@ -384,7 +399,10 @@ cargas y puntuaciones de red, ajuste (TEFI) y comparación de estructuras,
 análisis factorial confirmatorio (también con SubMuestras de Exploración y
 Confirmación), estructuras jerárquicas, efectos de redacción, invarianza entre
 grupos (incluido pre/post), centralidad y su estabilidad, y cambio en el
-tiempo (EGA dinámico). Cada informe abre con un Resumen de hallazgos:
+tiempo (EGA dinámico). Desde la 1.1.0 incluye además el Análisis de redes
+psicológicas (submenú Network Analysis): red de correlaciones parciales
+regularizadas, centralidad, centralidad puente, precisión y estabilidad, y
+el Network Comparison Test. Cada informe abre con un Resumen de hallazgos:
 hallazgos principales, incertidumbres y advertencias.
 
 Trabaja con ítems continuos, ordinales y dicotómicos. Cada opción del menú
@@ -396,7 +414,7 @@ aristas y leyenda) y usan paletas aptas para daltonismo.
 EGAnetLab está en la Biblioteca oficial de jamovi (**⋮** → **Modules** →
 **jamovi library**). La Biblioteca puede tener una versión anterior a la
 última publicada; para tener la última versión, descargue el archivo
-`.jmo` (actualmente la v1.0.8) desde
+`.jmo` (actualmente la v1.1.0) desde
 [Releases](https://github.com/ArchieJamDev/EGAnetLab/releases) y, en jamovi,
 use **⋮** → **Modules** → **Install from file**.
 

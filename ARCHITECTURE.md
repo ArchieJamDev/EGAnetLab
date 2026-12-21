@@ -231,6 +231,13 @@ number cleaning, plot palettes, item preparation and EGAnet error capture.
 A new duplicate belongs there, not copy-pasted into a third file. See
 DEVELOPER_GUIDE.md §13.
 
+The Psychological Network Analysis (`netanalysis`, since 1.1.0) keeps its
+computations in `R/net-helpers.R` (`.el_net_*()`: the GLASSO-EBIC
+estimator, node groups, centrality and bridge centrality, bootnet and the
+Network Comparison Test in blocks of 100 samples with jamovi's checkpoint
+between blocks) and its report text in `R/texts-net.R`, read with
+`.el_net_text(self, section, key)`.
+
 ### jamovi/
 
 Defines analysis options and user interfaces. Also holds
@@ -820,6 +827,7 @@ order:
 | 5 | Measurement Invariance | `invariance`, `community.compare` |
 | 5 | Network Comparison | `network.compare`, `network.confusion` |
 | 6 | Dynamic EGA | `dynEGA`, `glla`, `Embed` |
+| 1.1.0 | Psychological Network Analysis | `network.estimation` (glasso), bootnet, networktools, NetworkComparisonTest |
 | 7 | EGA Library | none (static content) |
 
 -------------------------------------------------------------------------------

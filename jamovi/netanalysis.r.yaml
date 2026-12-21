@@ -1,0 +1,660 @@
+# -----------------------------------------------------------------------------
+# EGAnetLab
+# A jamovi module for Exploratory Graph Analysis and evidence-based
+# methodological decision support on dimensional structure.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of EGAnetLab.
+#
+# EGAnetLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# EGAnetLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with EGAnetLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+name: netanalysis
+title: Network Analysis
+jrs: '1.1'
+
+items:
+  - name: intro
+    title: Introduction
+    type: Html
+
+  - name: keySummary
+    title: Key findings
+    type: Html
+    visible: (length(vars) > 0 && showKeySummary)
+
+  - name: choicesGuide
+    title: About your choices
+    type: Html
+    visible: (length(vars) > 0 && showChoicesGuide)
+
+  # ---------------------------------------------------------------------------
+  # Estimated network.
+  # ES: Red estimada.
+  # ---------------------------------------------------------------------------
+  - name: summaryGuide
+    title: Estimated network
+    type: Html
+    visible: (length(vars) > 0 && showGuides)
+
+  - name: summary
+    title: Data and estimation
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0)
+    refs:
+      - epskamp_fried_2018
+      - friedman_2008
+      - foygel_2010
+      - eganet
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+    columns:
+      - name: element
+        title: "Element"
+        type: text
+      - name: value
+        title: "Value"
+        type: text
+
+  - name: netStats
+    title: Network
+    type: Table
+    rows: 1
+    visible: (length(vars) > 0)
+    refs:
+      - epskamp_fried_2018
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+    columns:
+      - name: nodes
+        title: "Nodes"
+        type: integer
+      - name: n
+        title: "Cases"
+        type: integer
+      - name: edges
+        title: "Edges"
+        type: integer
+      - name: possible
+        title: "Possible edges"
+        type: integer
+      - name: density
+        title: "Density"
+        type: number
+        format: zto
+      - name: strength
+        title: "Global strength"
+        type: number
+      - name: meanWeight
+        title: "Mean absolute weight"
+        type: number
+        format: zto
+
+  - name: networkPlot
+    title: Estimated network
+    type: Image
+    visible: (length(vars) > 0 && showNetworkPlot)
+    width: 600
+    height: 500
+    renderFun: .plotNetwork
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - layout
+      - plotTitle
+      - nodeSize
+      - nodeShape
+      - nodeAlpha
+      - labelSize
+      - labelColor
+      - edgeSize
+      - edgePosColor
+      - edgeNegColor
+      - edgeNegLty
+      - edgeMin
+      - showEdgeLabels
+      - edgeLabelSize
+      - edgeLabelDigits
+      - showLegend
+      - legendPosition
+      - legendTitle
+
+  - name: edgeTable
+    title: Edges
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && showEdgeTable)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+    columns:
+      - name: item1
+        title: "Variable 1"
+        type: text
+      - name: item2
+        title: "Variable 2"
+        type: text
+      - name: weight
+        title: "Weight"
+        type: number
+        format: zto
+      - name: relation
+        title: "Groups"
+        type: text
+        visible: (communities:declared || communities:detect)
+
+  - name: interpretation
+    title: Interpretation
+    type: Html
+    visible: (length(vars) > 0)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+
+  # ---------------------------------------------------------------------------
+  # Centrality.
+  # ES: Centralidad.
+  # ---------------------------------------------------------------------------
+  - name: cenGuide
+    title: Centrality
+    type: Html
+    visible: (length(vars) > 0 && runCentrality && showGuides)
+
+  - name: cenTable
+    title: Centrality of each variable
+    type: Table
+    rows: (vars)
+    visible: (length(vars) > 0 && runCentrality)
+    refs:
+      - opsahl_2010
+      - robinaugh_2016
+      - jones_2021
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - cenStandardize
+    columns:
+      - name: item
+        title: "Variable"
+        type: text
+        content: ($key)
+      - name: group
+        title: "Group"
+        type: text
+        visible: (communities:declared || communities:detect)
+      - name: strength
+        title: "Strength"
+        type: number
+      - name: ei
+        title: "Expected influence"
+        type: number
+      - name: ei2
+        title: "Expected influence (2 steps)"
+        type: number
+      - name: bstrength
+        title: "Bridge strength"
+        type: number
+        visible: (communities:declared || communities:detect)
+      - name: bei
+        title: "Bridge expected influence"
+        type: number
+        visible: (communities:declared || communities:detect)
+
+  - name: cenPlot
+    title: Centrality of each variable
+    type: Image
+    visible: (length(vars) > 0 && runCentrality && showCenPlot)
+    width: 600
+    height: 450
+    renderFun: .plotCentrality
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - cenStandardize
+
+  - name: cenInterpretation
+    title: Interpretation
+    type: Html
+    visible: (length(vars) > 0 && runCentrality)
+
+  # ---------------------------------------------------------------------------
+  # Accuracy and stability.
+  # ES: Precisión y estabilidad.
+  # ---------------------------------------------------------------------------
+  - name: bnStatus
+    title: Accuracy and stability
+    type: Html
+    visible: (length(vars) > 0 && runStability)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+
+  - name: bnCS
+    title: Centrality stability (CS coefficient)
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runStability)
+    refs:
+      - epskamp_2018
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+    columns:
+      - name: measure
+        title: "Measure"
+        type: text
+      - name: cs
+        title: "CS"
+        type: number
+        format: zto
+      - name: reading
+        title: "Reading"
+        type: text
+
+  - name: bnEdges
+    title: Edge weights with bootstrap intervals
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runStability)
+    refs:
+      - epskamp_2018
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+    columns:
+      - name: edge
+        title: "Edge"
+        type: text
+      - name: weight
+        title: "Weight"
+        type: number
+        format: zto
+      - name: low
+        title: "Lower"
+        type: number
+        format: zto
+        superTitle: 95% bootstrap interval
+      - name: high
+        title: "Upper"
+        type: number
+        format: zto
+        superTitle: 95% bootstrap interval
+      - name: nonzero
+        title: "Samples with the edge"
+        type: number
+        format: pc
+
+  - name: bnDiff
+    title: Centrality differences
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runStability && diffTest)
+    refs:
+      - epskamp_2018
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+    columns:
+      - name: item
+        title: "Variable"
+        type: text
+      - name: measure
+        title: "Measure"
+        type: text
+      - name: higher
+        title: "Higher than"
+        type: integer
+      - name: lower
+        title: "Lower than"
+        type: integer
+
+  - name: bnEdgePlot
+    title: Edge weights with bootstrap intervals
+    type: Image
+    visible: (length(vars) > 0 && runStability && showEdgeCIPlot)
+    width: 600
+    height: 500
+    renderFun: .plotEdgeCI
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+
+  - name: bnCasePlot
+    title: Centrality stability when dropping cases
+    type: Image
+    visible: (length(vars) > 0 && runStability && showCasePlot)
+    width: 600
+    height: 400
+    renderFun: .plotCaseDrop
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - communities
+      - nodeGroups
+      - bnIter
+      - bnCaseIter
+      - bnSeed
+      - diffTest
+
+  - name: bnInterpretation
+    title: Interpretation
+    type: Html
+    visible: (length(vars) > 0 && runStability)
+
+  # ---------------------------------------------------------------------------
+  # Network Comparison Test.
+  # ES: Network Comparison Test.
+  # ---------------------------------------------------------------------------
+  - name: nctStatus
+    title: Network Comparison Test
+    type: Html
+    visible: (length(vars) > 0 && runNCT)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - group
+      - pairedVars
+      - groupSeed
+      - nctIter
+      - nctCorr
+      - nctEdges
+      - nctCentrality
+      - nctAdjust
+
+  - name: groupSizes
+    title: Size of each group
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runNCT)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - group
+      - pairedVars
+      - groupSeed
+      - nctIter
+      - nctCorr
+      - nctEdges
+      - nctCentrality
+      - nctAdjust
+    columns:
+      - name: group
+        title: "Group"
+        type: text
+      - name: n
+        title: "N"
+        type: integer
+
+  - name: nctGlobal
+    title: Global network comparison
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runNCT)
+    refs:
+      - van_borkulo_2023
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - group
+      - pairedVars
+      - groupSeed
+      - nctIter
+      - nctCorr
+      - nctEdges
+      - nctCentrality
+      - nctAdjust
+    columns:
+      - name: pair
+        title: "Comparison"
+        type: text
+      - name: test
+        title: "Test"
+        type: text
+      - name: value1
+        title: "First"
+        type: number
+        format: zto
+      - name: value2
+        title: "Second"
+        type: number
+        format: zto
+      - name: stat
+        title: "Statistic"
+        type: number
+        format: zto
+      - name: p
+        title: "p"
+        type: number
+        format: zto,pvalue
+
+  - name: nctEdgeTable
+    title: Edges that differ
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runNCT && nctEdges)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - group
+      - pairedVars
+      - groupSeed
+      - nctIter
+      - nctCorr
+      - nctEdges
+      - nctCentrality
+      - nctAdjust
+    columns:
+      - name: pair
+        title: "Comparison"
+        type: text
+      - name: edge
+        title: "Edge"
+        type: text
+      - name: w1
+        title: "Weight, first"
+        type: number
+        format: zto
+      - name: w2
+        title: "Weight, second"
+        type: number
+        format: zto
+      - name: diff
+        title: "Difference"
+        type: number
+        format: zto
+      - name: p
+        title: "p (adjusted)"
+        type: number
+        format: zto,pvalue
+
+  - name: nctCentralityTable
+    title: Strength and expected influence
+    type: Table
+    rows: 0
+    visible: (length(vars) > 0 && runNCT && nctCentrality)
+    clearWith:
+      - vars
+      - corr
+      - naData
+      - gamma
+      - group
+      - pairedVars
+      - groupSeed
+      - nctIter
+      - nctCorr
+      - nctEdges
+      - nctCentrality
+      - nctAdjust
+    columns:
+      - name: pair
+        title: "Comparison"
+        type: text
+      - name: item
+        title: "Variable"
+        type: text
+      - name: measure
+        title: "Measure"
+        type: text
+      - name: diff
+        title: "Difference"
+        type: number
+        format: zto
+      - name: p
+        title: "p (adjusted)"
+        type: number
+        format: zto,pvalue
+
+  - name: nctPlots
+    title: Network of each group
+    type: Array
+    visible: (length(vars) > 0 && runNCT && showNctPlot)
+    template:
+      title: ($key)
+      type: Image
+      width: 500
+      height: 450
+      renderFun: .plotGroupNetwork
+      clearWith:
+        - vars
+        - corr
+        - naData
+        - gamma
+        - group
+        - pairedVars
+        - groupSeed
+        - nctIter
+        - nctCorr
+        - nctEdges
+        - nctCentrality
+        - nctAdjust
+        - communities
+        - nodeGroups
+        - layout
+        - plotTitle
+        - nodeSize
+        - nodeShape
+        - nodeAlpha
+        - labelSize
+        - labelColor
+        - edgeSize
+        - edgePosColor
+        - edgeNegColor
+        - edgeNegLty
+        - edgeMin
+        - showEdgeLabels
+        - edgeLabelSize
+        - edgeLabelDigits
+        - showLegend
+        - legendPosition
+        - legendTitle
+
+  - name: nctInterpretation
+    title: Interpretation
+    type: Html
+    visible: (length(vars) > 0 && runNCT)
+
+  # ---------------------------------------------------------------------------
+  # Report.
+  # ES: Informe.
+  # ---------------------------------------------------------------------------
+  - name: report
+    title: Report
+    type: Html
+    visible: (length(vars) > 0 && showReport)
+
+  - name: record
+    title: Reproducibility record
+    type: Preformatted
+    visible: (length(vars) > 0 && showReport)
