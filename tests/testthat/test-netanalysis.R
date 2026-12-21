@@ -267,3 +267,45 @@ test_that("the bundled CES-D symptoms run with declared symptom groups", {
     # ES: Los ítems redactados en positivo dan aristas negativas.
     expect_true(any(table$ei < table$strength))
 })
+
+test_that("fixed texts follow Reading guides and About your choices", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    run <- function(guides, choices)
+        runNet(data, runStability = TRUE, bnIter = 100, bnCaseIter = 100,
+               runNCT = TRUE, group = "sex", nctIter = 100,
+               showGuides = guides, showChoicesGuide = choices)
+    html <- function(res) {
+        parts <- c(res$summaryGuide$content, res$interpretation$content,
+                   res$cenGuide$content, res$cenInterpretation$content,
+                   res$bnStatus$content, res$bnInterpretation$content,
+                   res$nctStatus$content, res$nctInterpretation$content)
+        paste(unlist(parts), collapse = " ")
+    }
+    first <- function(x) substr(x, 1, 40)
+    fixed <- c(first(EGAnetLab:::.el_net_text(textSelf(), "cen", "intro")[1]),
+               first(EGAnetLab:::.el_net_text(textSelf(), "bn", "intro")[1]),
+               first(EGAnetLab:::.el_text(textSelf(), "nct", "intro")[1]),
+               first(EGAnetLab:::.el_net_text(textSelf(), "net", "interp_causal")),
+               first(EGAnetLab:::.el_net_text(textSelf(), "bn", "interp_next")))
+    estimator <- "Each network is estimated"
+
+    on <- html(run(TRUE, TRUE))
+    for (f in fixed) expect_true(grepl(f, on, fixed = TRUE), info = f)
+    expect_true(grepl(estimator, on, fixed = TRUE))
+
+    off <- html(run(FALSE, FALSE))
+    for (f in fixed) expect_false(grepl(f, off, fixed = TRUE), info = f)
+    expect_false(grepl(estimator, off, fixed = TRUE))
+})
+
+test_that("the help source lists every section with its reading guide", {
+
+    help <- EGAnetLab:::.el_net_help(textSelf())
+    expect_named(help, c("network", "centrality", "stability", "nct"))
+    for (s in help) {
+        expect_true(nzchar(s$title))
+        expect_gt(length(s$items), 0)
+    }
+})

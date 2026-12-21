@@ -142,7 +142,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             private$.fillSummary(prep, gamma, groups, txt)
             stats <- private$.fillStats(prep, network)
             if (isTRUE(o$showGuides))
-                self$results$summaryGuide$setContent(.el_html_block(NULL, .el_html_list(txt("net", "guide")), raw = TRUE))
+                self$results$summaryGuide$setContent(.el_html_block(NULL, .el_html_list(.el_net_help(self)$network$items), raw = TRUE))
             if (isTRUE(o$showEdgeTable))
                 private$.fillEdgeTable(network, groups$groups, txt)
             private$.interpretNetwork(network, stats, txt)
@@ -361,9 +361,14 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 private$.addKey("findings", sprintf(txt("key", "network"), as.integer(stats$edges),
                     as.integer(stats$possible), .el_fmt_num(stats$density, 2)))
             }
-            paragraphs <- c(paragraphs, txt("net", "interp_causal"))
-            if (!isTRUE(self$options$runStability))
-                paragraphs <- c(paragraphs, txt("net", "interp_next"))
+            # Fixed sentences (the same for every result) follow Reading guides.
+            # ES: Las oraciones fijas (iguales para todo resultado) siguen a
+            # Reading guides.
+            if (isTRUE(self$options$showGuides)) {
+                paragraphs <- c(paragraphs, txt("net", "interp_causal"))
+                if (!isTRUE(self$options$runStability))
+                    paragraphs <- c(paragraphs, txt("net", "interp_next"))
+            }
             self$results$interpretation$setContent(.el_html_block(NULL, paragraphs))
         },
 
@@ -387,7 +392,9 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         # ---------------------------------------------------------------------
         .runCentrality = function(network, groups, txt) {
             heading <- .("Centrality")
-            intro <- txt("cen", "intro")
+            guides <- isTRUE(self$options$showGuides)
+            help <- .el_net_help(self)$centrality
+            intro <- if (guides) help$text else character(0)
             if (sum(network[upper.tri(network)] != 0) == 0) {
                 self$results$cenGuide$setContent(.el_html_block(heading, intro))
                 .el_notice(self, "cenTable", txt("cen", "empty"), error = FALSE, before = TRUE)
@@ -401,10 +408,10 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 return(NULL)
             }
             cen <- fit$value
-            guide <- c(txt("cen", "guide"), txt("cen", if (z) "guide_z" else "guide_raw"))
+            guide <- c(help$items, txt("cen", if (z) "guide_z" else "guide_raw"))
             self$results$cenGuide$setContent(paste0(
                 .el_html_block(heading, intro),
-                .el_html_block(NULL, .el_html_list(guide), raw = TRUE)))
+                if (guides) .el_html_block(NULL, .el_html_list(guide), raw = TRUE) else ""))
 
             bridge <- !is.null(groups) && length(unique(groups)) >= 2
             table <- self$results$cenTable
@@ -489,7 +496,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             o <- self$options
             etxt <- function(section, key) .el_text(self, section, key)
             heading <- .("Accuracy and stability")
-            intro <- txt("bn", "intro")
+            intro <- if (isTRUE(o$showGuides)) .el_net_help(self)$stability$text else character(0)
             if (sum(network[upper.tri(network)] != 0) == 0) {
                 self$results$bnStatus$setContent(.el_html_block(heading, intro))
                 .el_notice(self, "bnStatus", txt("bn", "empty"), error = FALSE)
@@ -516,14 +523,15 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             self$results$bnStatus$setContent(paste0(
                 .el_html_block(heading, c(intro, sprintf(txt("bn", "done"), cache$iter, cache$case_iter, cache$seed))),
-                if (isTRUE(o$showGuides)) .el_html_block(NULL, .el_html_list(txt("bn", "guide")), raw = TRUE) else ""))
+                if (isTRUE(o$showGuides)) .el_html_block(NULL, .el_html_list(.el_net_help(self)$stability$items), raw = TRUE) else ""))
 
             labels <- private$.measureLabels()
             paragraphs <- private$.fillCS(cache$cs, labels, etxt, txt)
             paragraphs <- c(paragraphs, private$.fillBootEdges(cache$edges, etxt))
             if (isTRUE(o$diffTest))
                 paragraphs <- c(paragraphs, private$.fillDiff(cache, labels, txt))
-            paragraphs <- c(paragraphs, txt("bn", "interp_next"))
+            if (isTRUE(o$showGuides))
+                paragraphs <- c(paragraphs, txt("bn", "interp_next"))
             self$results$bnInterpretation$setContent(.el_html_block(NULL, paragraphs))
             private$.setStabilityPlots(cache, labels)
 
@@ -710,10 +718,16 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             gr <- private$.ncGroups(prep, txt)
             gamma_text <- formatC(gamma, format = "f", digits = 2)
-            status <- c(etxt("nct", "intro"),
-                        jmvcore::format(txt("nct", if (identical(o$nctCorr, "same")) "estimator_same" else "estimator_pearson"),
-                                        gamma = gamma_text),
-                        sprintf(txt("nct", "blocks"), as.integer(o$nctIter), as.integer(o$groupSeed), .el_net_block()),
+            # Fixed introduction with Reading guides; the description of the
+            # chosen estimator and permutations with About your choices.
+            # ES: Introducción fija con Reading guides; la descripción del
+            # estimador y las permutaciones elegidas con About your choices.
+            help <- .el_net_help(self)$nct
+            status <- c(if (isTRUE(o$showGuides)) help$text,
+                        if (isTRUE(o$showChoicesGuide)) c(
+                            jmvcore::format(txt("nct", if (identical(o$nctCorr, "same")) "estimator_same" else "estimator_pearson"),
+                                            gamma = gamma_text),
+                            sprintf(txt("nct", "blocks"), as.integer(o$nctIter), as.integer(o$groupSeed), .el_net_block())),
                         gr$notes)
             comps <- private$.ncComparisons(prep, gr$g, gr$d2)
             if (length(comps) == 0) {
@@ -726,7 +740,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 status <- c(status, txt("nct", "complete_cases"))
             self$results$nctStatus$setContent(paste0(
                 .el_html_block(heading, status),
-                if (isTRUE(o$showGuides)) .el_html_block(NULL, .el_html_list(etxt("nct", "guide")), raw = TRUE) else ""))
+                if (isTRUE(o$showGuides)) .el_html_block(NULL, .el_html_list(help$items), raw = TRUE) else ""))
 
             corr <- if (identical(o$nctCorr, "same")) o$corr else "pearson"
             estimator <- .el_net_estimator(corr, "pairwise", gamma)
@@ -776,7 +790,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 edge_table$getColumn("w2")$setTitle(sprintf(.("Weight, %s"), comps[[1]]$names[2]))
             }
             global$setNote("M", etxt("nct", "note_table"))
-            paragraphs <- c(paragraphs, txt("nct", "interp_next"))
+            if (isTRUE(o$showGuides))
+                paragraphs <- c(paragraphs, txt("nct", "interp_next"))
             self$results$nctInterpretation$setContent(.el_html_block(NULL, paragraphs))
             private$.setGroupPlots(networks, txt)
             unique(warnings)

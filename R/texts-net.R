@@ -205,3 +205,30 @@
         report = c("p_network", "p_stability", "p_nct", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
 }
+
+# -----------------------------------------------------------------------------
+# .el_net_help()
+#
+# Input: self - the analysis (for `.()`).
+# Output: the fixed explanatory texts of the analysis, the ones that do not
+#   change with the results, as an ordered list of sections. Each section
+#   has a title, the paragraphs that introduce it (text) and its reading
+#   guide (items). The report shows them only with Reading guides ticked;
+#   the same list is the single source for a future help panel.
+# ES: Salida: los textos explicativos fijos del análisis, los que no cambian
+#   con los resultados, como una lista ordenada de secciones con título,
+#   párrafos de introducción (text) y guía de lectura (items). El informe
+#   los muestra solo con Reading guides marcada; la misma lista es la fuente
+#   única de un futuro panel de ayuda.
+# -----------------------------------------------------------------------------
+.el_net_help <- function(self) {
+    list(
+        network = list(title = .("Estimated network"), text = character(0),
+                       items = .el_net_text(self, "net", "guide")),
+        centrality = list(title = .("Centrality"), text = .el_net_text(self, "cen", "intro"),
+                          items = .el_net_text(self, "cen", "guide")),
+        stability = list(title = .("Accuracy and stability"), text = .el_net_text(self, "bn", "intro"),
+                         items = .el_net_text(self, "bn", "guide")),
+        nct = list(title = .("Network Comparison Test"), text = .el_text(self, "nct", "intro"),
+                   items = .el_text(self, "nct", "guide")))
+}

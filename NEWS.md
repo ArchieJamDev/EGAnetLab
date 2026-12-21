@@ -47,6 +47,12 @@ Dynamic EGA are the same as in 1.0.8.
   comparison that cannot run (for example, a very small group with rare
   answers) is explained in plain language, without R's own messages, and
   the structure row no longer shows NaN for the group values.
+* Fixed texts (those that do not change with the results) follow the
+  report options, as in EGA: the introduction of each section, its reading
+  guide and the "Next step" sentences appear only with *Reading guides*
+  ticked, and the description of the NCT estimator and permutations only
+  with *About your choices*. These texts come from one source
+  (`.el_net_help()`), ready for a future help panel.
 
 ## Interface fixes (prepared as 1.0.9)
 
