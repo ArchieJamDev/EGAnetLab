@@ -33,8 +33,28 @@ the evidence behind it and the next step to take.
 
 ---
 
+## What's new in 1.1.0
+
+- **Psychological Network Analysis**, a new analysis in the **Network
+  Analysis** submenu of EGAnet Lab: a regularized partial correlation
+  network (graphical lasso, EBIC), centrality (strength, expected influence
+  and its two-step version), bridge centrality for declared or detected
+  groups, accuracy and stability with bootnet (CS-coefficients, edge
+  intervals, difference tests) and the Network Comparison Test for two groups
+  or two measurements. Manual with a worked example:
+  [docs/network-analysis-manual.md](docs/network-analysis-manual.md).
+- New example dataset: **Depressive symptoms, CES-D** (11 symptoms, n = 515).
+- Fixed teaching texts (section introductions, how to read each table,
+  "Next step" sentences) follow **Reading guides** in every analysis, off by
+  default so the report starts compact.
+- Interface in one column and shorter texts (changes prepared for 1.0.9).
+  Full list in [NEWS.md](NEWS.md).
+
+---
+
 ## Contents
 
+- [What's new in 1.1.0](#whats-new-in-110)
 - [Why EGAnetLab?](#why-eganetlab)
 - [Screenshots](#screenshots)
 - [Analyses](#analyses)
@@ -406,6 +426,12 @@ psicológicas (submenú Network Analysis): red de correlaciones parciales
 regularizadas, centralidad, centralidad puente, precisión y estabilidad, y
 el Network Comparison Test. Cada informe abre con un Resumen de hallazgos:
 hallazgos principales, incertidumbres y advertencias.
+
+**Novedades de la 1.1.0:** el Análisis de redes psicológicas (con manual y
+ejemplo resuelto en `docs/network-analysis-manual.md`), un nuevo conjunto de
+datos de síntomas depresivos (CES-D, n = 515), textos didácticos fijos que se
+muestran u ocultan con la casilla **Reading guides** (desmarcada por defecto
+para un informe compacto) e interfaz en una sola columna.
 
 Trabaja con ítems continuos, ordinales y dicotómicos. Cada opción del menú
 incluye un párrafo que explica qué hace y cuándo conviene elegirla, y los
