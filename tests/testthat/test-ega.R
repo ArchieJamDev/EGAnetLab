@@ -58,12 +58,13 @@ test_that("ega recovers a clean three-dimensional structure", {
 test_that("the introduction and the reading guides follow their options", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = names(data), showNetworkPlot = FALSE)
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), showNetworkPlot = FALSE)
     expect_false(res$intro$visible)
     expect_true(res$summaryGuide$visible)
 
-    quiet <- EGAnetLab::ega(data = data, vars = names(data), showNetworkPlot = FALSE,
-                            showGuides = FALSE)
+    # Off by default, as in the rest of the suite.
+    # ES: Desactivadas por defecto, como en el resto de la suite.
+    quiet <- EGAnetLab::ega(data = data, vars = names(data), showNetworkPlot = FALSE)
     expect_false(quiet$summaryGuide$visible)
     expect_false(quiet$loadingsGuide$visible)
 })

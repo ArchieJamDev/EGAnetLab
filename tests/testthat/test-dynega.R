@@ -48,7 +48,7 @@ test_that("dynega waits for the items and the person ID", {
 test_that("dynega matches EGAnet::dynEGA at the population level", {
 
     d <- dynData()
-    res <- EGAnetLab::dynega(data = d, vars = paste0("V", 1:24), id = "ID", time = "Time")
+    res <- EGAnetLab::dynega(showGuides = TRUE, data = d, vars = paste0("V", 1:24), id = "ID", time = "Time")
 
     fit <- EGAnet::dynEGA(d[c(items, "ID")], id = "ID", level = "population", model = "glasso",
                           algorithm = "walktrap", uni.method = "louvain", ncores = 1,
@@ -119,7 +119,7 @@ test_that("the adjusted Rand index matches its definition", {
 
 test_that("dynega is reported in Spanish", {
 
-    res <- inSpanish(EGAnetLab::dynega(data = dynData(), vars = paste0("V", 1:24), id = "ID",
+    res <- inSpanish(EGAnetLab::dynega(showGuides = TRUE, data = dynData(), vars = paste0("V", 1:24), id = "ID",
                                        time = "Time"))
     expect_false(res$intro$visible)
     expect_match(res$interpretation$content, "Siguiente paso", fixed = TRUE)
@@ -238,7 +238,7 @@ test_that("Reading guides hides the fixed Next step sentence", {
 
     d <- dynData()
     nxt <- substr(EGAnetLab:::.el_text(textSelf(), "dyn", "interp_next"), 1, 40)
-    on <- EGAnetLab::dynega(data = d, vars = paste0("V", 1:24), id = "ID", time = "Time")
+    on <- EGAnetLab::dynega(data = d, vars = paste0("V", 1:24), id = "ID", time = "Time", showGuides = TRUE)
     off <- EGAnetLab::dynega(data = d, vars = paste0("V", 1:24), id = "ID", time = "Time",
                              showGuides = FALSE)
     expect_true(grepl(nxt, on$interpretation$content, fixed = TRUE))

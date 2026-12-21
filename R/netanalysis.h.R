@@ -35,7 +35,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             showNctPlot = TRUE,
             showKeySummary = TRUE,
             showChoicesGuide = TRUE,
-            showGuides = TRUE,
+            showGuides = FALSE,
             showEdgeTable = TRUE,
             showReport = TRUE,
             showNetworkPlot = TRUE,
@@ -238,7 +238,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=TRUE)
+                default=FALSE)
             private$..showEdgeTable <- jmvcore::OptionBool$new(
                 "showEdgeTable",
                 showEdgeTable,
@@ -1383,7 +1383,7 @@ netanalysis <- function(
     showNctPlot = TRUE,
     showKeySummary = TRUE,
     showChoicesGuide = TRUE,
-    showGuides = TRUE,
+    showGuides = FALSE,
     showEdgeTable = TRUE,
     showReport = TRUE,
     showNetworkPlot = TRUE,

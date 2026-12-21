@@ -62,7 +62,7 @@ egaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showCasePlot = TRUE,
             showKeySummary = TRUE,
             showChoicesGuide = TRUE,
-            showGuides = TRUE,
+            showGuides = FALSE,
             showLoadings = TRUE,
             showEdgeTable = FALSE,
             showNetworkPlot = TRUE,
@@ -427,7 +427,7 @@ egaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showGuides <- jmvcore::OptionBool$new(
                 "showGuides",
                 showGuides,
-                default=TRUE)
+                default=FALSE)
             private$..showLoadings <- jmvcore::OptionBool$new(
                 "showLoadings",
                 showLoadings,
@@ -3062,7 +3062,7 @@ ega <- function(
     showCasePlot = TRUE,
     showKeySummary = TRUE,
     showChoicesGuide = TRUE,
-    showGuides = TRUE,
+    showGuides = FALSE,
     showLoadings = TRUE,
     showEdgeTable = FALSE,
     showNetworkPlot = TRUE,

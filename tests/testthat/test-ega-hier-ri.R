@@ -41,7 +41,7 @@ test_that("ega shows no hierarchical or random-intercept EGA until asked", {
 test_that("hierarchical EGA reports both levels and every item", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = names(data), runHier = TRUE)
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), runHier = TRUE)
     summary <- res$hierSummary$asDF
 
     expect_equal(nrow(summary), 3)
@@ -86,7 +86,7 @@ test_that("random-intercept EGA works with item names lavaan cannot read", {
 test_that("hierarchical and random-intercept EGA render in Spanish", {
 
     data <- edgeStructureData()
-    res <- inSpanish(EGAnetLab::ega(data = data, vars = names(data), runHier = TRUE, runRI = TRUE))
+    res <- inSpanish(EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), runHier = TRUE, runRI = TRUE))
     expect_match(res$hierStatus$content, "orden superior", fixed = TRUE)
     expect_match(res$riStatus$content, "aquiescencia", fixed = TRUE)
 })

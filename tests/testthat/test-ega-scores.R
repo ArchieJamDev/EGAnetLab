@@ -63,14 +63,14 @@ test_that("network scores keep missing responses as missing", {
 test_that("network scores render in Spanish", {
 
     data <- edgeStructureData()
-    res <- inSpanish(EGAnetLab::ega(data = data, vars = names(data), netScores = TRUE))
+    res <- inSpanish(EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), netScores = TRUE))
     expect_match(res$scoresGuide$content, "puntuaciones de red", fixed = TRUE)
 })
 
 test_that("network score means are reported as exactly 0", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = names(data), netScores = TRUE)
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), netScores = TRUE)
     scores <- res$scores$asDF
 
     expect_true(all(scores$mean == 0))

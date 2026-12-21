@@ -39,7 +39,7 @@ runBoot <- function(data, ...) {
 test_that("ega runs no bootstrap until Run bootstrap is ticked", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = names(data))
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data))
 
     expect_false(res$bootStatus$visible)
     expect_equal(res$bootSummary$rowCount, 0)

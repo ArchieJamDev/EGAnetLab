@@ -69,7 +69,9 @@ Dynamic EGA are the same as in 1.0.8.
   introduction of every optional section and the "Next step" sentences
   now hide with *Reading guides*, as the reading guides already did.
   *Dynamic EGA* gains the *Reading guides* option for its own fixed texts.
-  A section keeps its heading when its text is hidden.
+  A section keeps its heading when its text is hidden. *Reading guides* is
+  now off by default in the three analyses, so the report starts compact,
+  as in the rest of the suite; one tick shows every fixed text.
 * Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
   the Hierarchical Structure Plot are stacked in one column, so no control is
   clipped on the right in narrow panels or longer translations.

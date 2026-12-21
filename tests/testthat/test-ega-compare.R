@@ -145,7 +145,7 @@ test_that("theoretical factor names with spaces reach the CFA without lavaan not
 
 test_that("the structure comparison renders in Spanish", {
 
-    res <- inSpanish(runCompare(theoryFactors = theory3))
+    res <- inSpanish(runCompare(theoryFactors = theory3, showGuides = TRUE))
     expect_match(res$compareStatus$content, "Índice de Ajuste de Entropía Total", fixed = TRUE)
     expect_equal(res$compareTable$asDF$agree[4], "12 de 12 (100%)")
 })

@@ -137,7 +137,7 @@ edgeBinaryData <- function(n = 400) {
 # -----------------------------------------------------------------------------
 inSpanish <- function(expr) withr::with_envvar(c(LANGUAGE = "es"), expr)
 
-textSelf <- function() list(options = EGAnetLab:::egaOptions$new())
+textSelf <- function() list(options = EGAnetLab:::egaOptions$new(showGuides = TRUE))
 
 # -----------------------------------------------------------------------------
 # noticeText(): the text of every jamovi notice in an analysis' results, in

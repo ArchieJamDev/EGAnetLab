@@ -214,7 +214,7 @@ options:
   - name: showGuides
     title: Reading guides
     type: Bool
-    default: true
+    default: false
 
   - name: showNetworkPlot
     title: Population network plot

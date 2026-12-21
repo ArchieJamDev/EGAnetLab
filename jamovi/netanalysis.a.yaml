@@ -302,7 +302,7 @@ options:
   - name: showGuides
     title: Reading guides
     type: Bool
-    default: true
+    default: false
 
   - name: showEdgeTable
     title: Table of edges

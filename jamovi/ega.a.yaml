@@ -569,15 +569,17 @@ options:
     type: Bool
     default: true
 
-  # "How to read this table" blocks next to the main tables. On by default,
-  # because the module is meant for teaching; one tick hides all of them.
-  # ES: Bloques "cómo leer esta tabla" junto a las tablas principales.
-  # Activado por defecto, porque el módulo está pensado para enseñar; una
-  # casilla los oculta todos.
+  # Fixed teaching texts: "how to read" blocks, section introductions and
+  # "Next step" sentences. Off by default so the report stays compact, as in
+  # the rest of the suite; one tick shows all of them.
+  # ES: Textos didácticos fijos: bloques "cómo leer", introducciones de las
+  # secciones y frases de "Siguiente paso". Desactivados por defecto para que
+  # el informe sea compacto, como en el resto de la suite; una casilla los
+  # muestra todos.
   - name: showGuides
     title: Reading guides
     type: Bool
-    default: true
+    default: false
 
   - name: showLoadings
     title: Network loadings

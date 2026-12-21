@@ -95,7 +95,7 @@ test_that("the hierarchical CFA reads a small CFI loss cautiously", {
 test_that("UVA does not suggest comparing TEFI across different item sets", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = names(data), runUVA = TRUE)
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = names(data), runUVA = TRUE)
     expect_match(res$uvaInterpretation$content, "only comparable between structures of the same items", fixed = TRUE)
 })
 

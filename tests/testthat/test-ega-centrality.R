@@ -38,7 +38,7 @@ test_that("ega shows no centrality or stability until asked", {
 test_that("centrality matches qgraph on the EGA network", {
 
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12),
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12),
                           runCentrality = TRUE, cenStandardize = FALSE)
 
     table <- res$cenTable$asDF
@@ -80,7 +80,7 @@ test_that("negative edges separate expected influence from strength", {
 test_that("centrality is reported in Spanish", {
 
     data <- edgeStructureData()
-    res <- inSpanish(EGAnetLab::ega(data = data, vars = paste0("item", 1:12),
+    res <- inSpanish(EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12),
                                     runCentrality = TRUE))
 
     expect_match(res$cenStatus$content, "fuerza", fixed = TRUE)
@@ -92,7 +92,7 @@ test_that("bootnet gives edge intervals and CS coefficients", {
 
     skip_if_not_installed("bootnet")
     data <- edgeStructureData()
-    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12),
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12),
                           runBootnet = TRUE, bnIter = 100, bnCaseIter = 100)
 
     cs <- res$bnCS$asDF

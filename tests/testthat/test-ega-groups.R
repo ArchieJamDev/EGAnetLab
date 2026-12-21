@@ -70,7 +70,7 @@ test_that("invariance without a grouping variable explains what to add", {
 test_that("metric invariance tests every item between two groups", {
 
     data <- groupData()
-    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12), group = "grp",
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12), group = "grp",
                           runInvariance = TRUE, invIter = 100)
 
     sizes <- res$groupSizes$asDF
@@ -117,7 +117,7 @@ test_that("NCT compares two independent groups", {
 
     skip_if_not_installed("NetworkComparisonTest")
     data <- groupData()
-    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12), group = "grp",
+    res <- EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12), group = "grp",
                           runNCT = TRUE, nctIter = 100, nctEdges = TRUE, nctCentrality = TRUE)
 
     global <- res$nctGlobal$asDF
@@ -155,7 +155,7 @@ test_that("a second measurement with the wrong number of variables is explained"
 test_that("group comparison texts switch to Spanish", {
 
     data <- groupData()
-    res <- inSpanish(EGAnetLab::ega(data = data, vars = paste0("item", 1:12), group = "grp",
+    res <- inSpanish(EGAnetLab::ega(showGuides = TRUE, data = data, vars = paste0("item", 1:12), group = "grp",
                                     runInvariance = TRUE, invIter = 100))
 
     expect_match(res$invStatus$content, "Invarianza métrica", fixed = TRUE)
