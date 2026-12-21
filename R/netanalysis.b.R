@@ -717,8 +717,10 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                         gr$notes)
             comps <- private$.ncComparisons(prep, gr$g, gr$d2)
             if (length(comps) == 0) {
+                # The empty tables stay in place; a notice says why.
+                # ES: Las tablas vacías siguen en su sitio; un aviso dice por qué.
                 self$results$nctStatus$setContent(.el_html_block(heading, c(status, txt("nct", "nothing"))))
-                return(character(0))
+                return(c(gr$notes, txt("nct", "nothing")))
             }
             if (anyNA(prep$data))
                 status <- c(status, txt("nct", "complete_cases"))
