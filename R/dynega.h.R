@@ -24,6 +24,7 @@ dynegaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showIndTable = FALSE,
             showKeySummary = TRUE,
             showChoicesGuide = TRUE,
+            showGuides = TRUE,
             showNetworkPlot = TRUE,
             showIndPlot = TRUE,
             layout = "qgraph",
@@ -163,6 +164,10 @@ dynegaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
                 showChoicesGuide,
+                default=TRUE)
+            private$..showGuides <- jmvcore::OptionBool$new(
+                "showGuides",
+                showGuides,
                 default=TRUE)
             private$..showNetworkPlot <- jmvcore::OptionBool$new(
                 "showNetworkPlot",
@@ -312,6 +317,7 @@ dynegaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showIndTable)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showChoicesGuide)
+            self$.addOption(private$..showGuides)
             self$.addOption(private$..showNetworkPlot)
             self$.addOption(private$..showIndPlot)
             self$.addOption(private$..layout)
@@ -352,6 +358,7 @@ dynegaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showIndTable = function() private$..showIndTable$value,
         showKeySummary = function() private$..showKeySummary$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
+        showGuides = function() private$..showGuides$value,
         showNetworkPlot = function() private$..showNetworkPlot$value,
         showIndPlot = function() private$..showIndPlot$value,
         layout = function() private$..layout$value,
@@ -391,6 +398,7 @@ dynegaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showIndTable = NA,
         ..showKeySummary = NA,
         ..showChoicesGuide = NA,
+        ..showGuides = NA,
         ..showNetworkPlot = NA,
         ..showIndPlot = NA,
         ..layout = NA,
@@ -884,6 +892,7 @@ dynegaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showIndTable .
 #' @param showKeySummary .
 #' @param showChoicesGuide .
+#' @param showGuides .
 #' @param showNetworkPlot .
 #' @param showIndPlot .
 #' @param layout .
@@ -951,6 +960,7 @@ dynega <- function(
     showIndTable = FALSE,
     showKeySummary = TRUE,
     showChoicesGuide = TRUE,
+    showGuides = TRUE,
     showNetworkPlot = TRUE,
     showIndPlot = TRUE,
     layout = "qgraph",
@@ -1008,6 +1018,7 @@ dynega <- function(
         showIndTable = showIndTable,
         showKeySummary = showKeySummary,
         showChoicesGuide = showChoicesGuide,
+        showGuides = showGuides,
         showNetworkPlot = showNetworkPlot,
         showIndPlot = showIndPlot,
         layout = layout,

@@ -172,3 +172,19 @@ test_that("the centrality bootstrap passes jamovi's checkpoint", {
     skip_if(!nzchar(body) || !grepl(".el_bootnet", body, fixed = TRUE))
     expect_match(body, "checkpoint = function() private$.checkpoint()", fixed = TRUE)
 })
+
+test_that("Reading guides hides the fixed texts of EGA's sections", {
+
+    data <- edgeStructureData()
+    run <- function(guides) EGAnetLab::ega(data = data, vars = paste0("item", 1:12),
+                                           runCentrality = TRUE, showGuides = guides)
+    intro <- substr(EGAnetLab:::.el_text(textSelf(), "cen", "intro")[1], 1, 40)
+    nxt <- substr(EGAnetLab:::.el_text(textSelf(), "ega", "interp_next"), 1, 40)
+    on <- run(TRUE)
+    off <- run(FALSE)
+    expect_true(grepl(intro, on$cenStatus$content, fixed = TRUE))
+    expect_false(grepl(intro, off$cenStatus$content, fixed = TRUE))
+    expect_true(grepl("Centrality", off$cenStatus$content, fixed = TRUE))
+    expect_true(grepl(nxt, on$interpretation$content, fixed = TRUE))
+    expect_false(grepl(nxt, off$interpretation$content, fixed = TRUE))
+})

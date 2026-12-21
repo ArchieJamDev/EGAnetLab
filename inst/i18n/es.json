@@ -284,6 +284,12 @@
             "Bridge centrality": [
                 "Centralidad puente"
             ],
+            "Bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references).": [
+                "La centralidad puente se calcula para los grupos que usted declaró (por ejemplo, los síntomas de dos trastornos). La fuerza puente suma los pesos absolutos de las aristas de cada variable hacia otros grupos; la influencia esperada puente conserva su signo (Jones et al., 2021; ver referencias)."
+            ],
+            "Bridge centrality is not computed.": [
+                "La centralidad puente no se calcula."
+            ],
             "Bridge centrality is not shown because there are not two or more node groups.": [
                 "La centralidad puente no se muestra porque no hay dos o más grupos de nodos."
             ],
@@ -421,6 +427,9 @@
             ],
             "Centrality: the difference in strength and expected influence of each item between the networks, with the chosen correction.": [
                 "Centralidad: la diferencia en fuerza e influencia esperada de cada ítem entre las redes, con la corrección elegida."
+            ],
+            "Centrality: the difference in strength and expected influence of each variable between the networks, with the chosen correction.": [
+                "Centralidad: la diferencia en fuerza e influencia esperada de cada variable entre las redes, con la corrección elegida."
             ],
             "Changes": [
                 "Cambia"
@@ -569,9 +578,6 @@
             "Declared node groups was chosen, but no variable was placed in a group. Bridge centrality needs at least two groups.": [
                 "Se eligió Grupos de nodos declarados, pero no se colocó ninguna variable en un grupo. La centralidad puente necesita al menos dos grupos."
             ],
-            "Declared node groups: bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references).": [
-                "Grupos de nodos declarados: la centralidad puente se calcula para los grupos que usted declaró (por ejemplo, los síntomas de dos trastornos). La fuerza puente suma los pesos absolutos de las aristas de cada variable hacia otros grupos; la influencia esperada puente conserva su signo (Jones et al., 2021; ver referencias)."
-            ],
             "Density": [
                 "Densidad"
             ],
@@ -589,9 +595,6 @@
             ],
             "Detected (Walktrap)": [
                 "Detectados (Walktrap)"
-            ],
-            "Detected groups: the Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret.": [
-                "Grupos detectados: el algoritmo Walktrap agrupa las variables densamente conectadas de la red estimada, como en el Análisis Exploratorio de Grafos, y la centralidad puente se calcula para esos grupos. Los grupos detectados describen esta muestra; los grupos declarados a partir de la teoría son más fáciles de interpretar."
             ],
             "Diamond": [
                 "Rombo"
@@ -1028,8 +1031,14 @@
             "Global strength differs: %s in %s and %s in %s (%s). In one network the items are, overall, more strongly connected, which often goes with a more homogeneous or more severe presentation of the construct.": [
                 "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes los ítems están, en conjunto, más fuertemente conectados, lo que suele acompañar una presentación más homogénea o más intensa del constructo."
             ],
+            "Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected.": [
+                "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes las variables están, en conjunto, más fuertemente conectadas."
+            ],
             "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance.": [
                 "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre los ítems no difiere más allá del azar."
+            ],
+            "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance.": [
+                "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre las variables no difiere más allá del azar."
             ],
             "Graphical lasso, EBIC (gamma = {gamma})": [
                 "Lazo gráfico, EBIC (gamma = {gamma})"
@@ -1739,9 +1748,6 @@
             "No network loading differs between groups beyond chance (Group comparison).": [
                 "Ninguna carga de red difiere entre grupos más allá del azar (Comparación entre grupos)."
             ],
-            "No node groups: bridge centrality is not computed.": [
-                "Sin grupos de nodos: la centralidad puente no se calcula."
-            ],
             "No pair of items reaches a wTO of %s, so there is no evidence of redundancy (local dependence) at the recommended cutoff. Each item contributes its own information to the network.": [
                 "Ningún par de ítems alcanza un wTO de %s, así que no hay evidencia de redundancia (dependencia local) con el punto de corte recomendado. Cada ítem aporta su propia información a la red."
             ],
@@ -1753,6 +1759,9 @@
             ],
             "No result to summarize.": [
                 "No hay resultados que resumir."
+            ],
+            "No variable differs in centrality between the networks after the correction for multiple tests.": [
+                "Ninguna variable difiere en centralidad entre las redes tras la corrección por pruebas múltiples."
             ],
             "Node Groups": [
                 "Grupos de Nodos"
@@ -2456,6 +2465,9 @@
             "The Network Comparison Test (NCT) compares two whole networks: whether their connections differ, and whether the total strength of their connections differs (van Borkulo et al., 2023; see references).": [
                 "El Network Comparison Test (NCT) compara dos redes completas: si sus conexiones difieren y si la fuerza total de sus conexiones difiere (van Borkulo et al., 2023; ver referencias)."
             ],
+            "The Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret.": [
+                "El algoritmo Walktrap agrupa las variables densamente conectadas de la red estimada, como en el Análisis Exploratorio de Grafos, y la centralidad puente se calcula para esos grupos. Los grupos detectados describen esta muestra; los grupos declarados a partir de la teoría son más fáciles de interpretar."
+            ],
             "The agreement with the population (median ARI = %s) is lower because the population mixes the groups.": [
                 "El acuerdo con la población (ARI mediano = %s) es menor porque la población mezcla los grupos."
             ],
@@ -2624,6 +2636,9 @@
             "The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between items is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere.": [
                 "La estructura de la red difiere: la mayor diferencia en una sola conexión (M = %s) es mayor que la esperable por azar (%s). Al menos una relación entre ítems no es la misma en las dos redes. La prueba de aristas (Evaluar cada arista) busca cuáles; tras su corrección por muchas pruebas, puede que ninguna arista aislada alcance significación aunque M sí la alcance, así que lea M como evidencia de que las redes difieren en algún punto."
             ],
+            "The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between variables is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere.": [
+                "La estructura de la red difiere: la mayor diferencia en una sola conexión (M = %s) es mayor que la esperable por azar (%s). Al menos una relación entre variables no es la misma en las dos redes. La prueba de aristas (Evaluar cada arista) busca cuáles; tras su corrección por pruebas múltiples, una arista puede no alcanzar significación aunque M sí lo haga, así que lea M como evidencia de que las redes difieren en algún punto."
+            ],
             "The networks of %s differ in %s (Group comparison).": [
                 "Las redes de %s difieren en %s (Comparación entre grupos)."
             ],
@@ -2645,8 +2660,17 @@
             "The order of the items by %s is stable (CS = %s): it holds when up to %s of the cases are dropped, so differences between items can be interpreted.": [
                 "El orden de los ítems por %s es estable (CS = %s): se mantiene al eliminar hasta el %s de los casos, así que las diferencias entre ítems pueden interpretarse."
             ],
+            "The order of the variables by %s is moderately stable (CS = %s): interpret only large differences between variables, and with care.": [
+                "El orden de las variables por %s es moderadamente estable (CS = %s): interprete solo las diferencias grandes entre variables, y con cautela."
+            ],
             "The order of the variables by %s is not stable (CS = %s), so no variable is singled out as most central. Read the table as a description of this sample only.": [
                 "El orden de las variables según la %s no es estable (CS = %s), así que no se destaca ninguna variable como la más central. Lea la tabla solo como una descripción de esta muestra."
+            ],
+            "The order of the variables by %s is not stable (CS = %s): it changes when only a few cases are dropped, so differences between variables should not be interpreted.": [
+                "El orden de las variables por %s no es estable (CS = %s): cambia al eliminar unos pocos casos, así que las diferencias entre variables no deben interpretarse."
+            ],
+            "The order of the variables by %s is stable (CS = %s): it holds when up to %s of the cases are dropped, so differences between variables can be interpreted.": [
+                "El orden de las variables por %s es estable (CS = %s): se mantiene al eliminar hasta el %s de los casos, así que las diferencias entre variables pueden interpretarse."
             ],
             "The order of the variables by centrality is not interpreted yet: without the CS coefficient it is unknown whether it would hold in another sample (Epskamp et al., 2018; see references). Tick Accuracy and stability (bootstrap) to compute it.": [
                 "El orden de las variables por centralidad aún no se interpreta: sin el coeficiente CS no se sabe si se mantendría en otra muestra (Epskamp et al., 2018; ver referencias). Marque Precisión y estabilidad (bootstrap) para calcularlo."
@@ -2722,6 +2746,9 @@
             ],
             "There is no established cutoff for a meaningful TEFI difference. Read the differences together with the bootstrap stability, the CFA fit and the content of the items that move, and report the TEFI of every structure compared.": [
                 "No hay un punto de corte establecido para una diferencia de TEFI importante. Lea las diferencias junto con la estabilidad bootstrap, el ajuste CFA y el contenido de los ítems que cambian, e informe el TEFI de cada estructura comparada."
+            ],
+            "There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal: small differences can go undetected, more so when a group is small.": [
+                "No hay evidencia de que la estructura de la red difiera: la mayor diferencia en una sola conexión (M = %s) está dentro de lo esperable por azar (%s). Esto no demuestra que las redes sean iguales: las diferencias pequeñas pueden pasar inadvertidas, más aún cuando un grupo es pequeño."
             ],
             "There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal; with small groups the test has little power.": [
                 "No hay evidencia de que la estructura de la red difiera: la mayor diferencia en una sola conexión (M = %s) está dentro de lo esperable por azar (%s). Esto no demuestra que las redes sean iguales; con grupos pequeños la prueba tiene poca potencia."

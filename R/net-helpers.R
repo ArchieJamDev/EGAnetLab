@@ -522,3 +522,24 @@
     .el_with_seed(2026, tryCatch(sna::gplot.layout.fruchtermanreingold(mean_net, NULL),
                                  error = function(e) sna::gplot.layout.circle(mean_net, NULL)))
 }
+
+# -----------------------------------------------------------------------------
+# .el_pkg_version()
+#
+# Input: pkg - a package name.
+# Output: its version as text. jamovi loads the module's packages from the
+#   module's own library, which utils::packageVersion() does not search, so
+#   the version is read from the loaded namespace (loading it if needed).
+# ES: Salida: su versión como texto. jamovi carga los paquetes del módulo
+#   desde la biblioteca propia del módulo, que utils::packageVersion() no
+#   busca, así que la versión se lee del espacio de nombres cargado
+#   (cargándolo si hace falta).
+# -----------------------------------------------------------------------------
+.el_pkg_version <- function(pkg) {
+    if (!isNamespaceLoaded(pkg))
+        suppressWarnings(suppressMessages(requireNamespace(pkg, quietly = TRUE)))
+    v <- tryCatch(getNamespaceVersion(pkg), error = function(e) NULL)
+    if (is.null(v))
+        v <- tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+    unname(as.character(v))
+}

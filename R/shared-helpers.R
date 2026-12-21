@@ -70,20 +70,29 @@
     } else {
         parts <- .el_clean_text(text)
 
-        if (length(parts) == 0)
-            return("")
+        # A section heading stays even when its text is hidden (Reading
+        # guides unticked).
+        # ES: El encabezado de una sección se mantiene aunque su texto esté
+        # oculto (Reading guides desmarcada).
+        if (length(parts) == 0) {
+            if (is.null(title) || !nzchar(title))
+                return("")
+            parts <- character(0)
+        }
 
         p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
         maybe_escape <- if (isTRUE(escape)) .el_html_escape else identity
 
-        if (isTRUE(paragraphs)) {
+        if (length(parts) == 0) {
+            body <- ""
+        } else if (isTRUE(paragraphs)) {
             body <- paste0("<p style=\"", p_style, "\">", maybe_escape(parts), "</p>", collapse = "\n")
         } else {
             body <- paste0("<p style=\"", p_style, "\">", maybe_escape(paste(parts, collapse = " ")), "</p>")
         }
     }
 
-    if (!nzchar(body))
+    if (!nzchar(body) && (is.null(title) || !nzchar(title)))
         return("")
 
     h_style <- "margin: 0.55em 0 0.50em 0; line-height: 1.25;"
@@ -152,11 +161,45 @@
     # is set by its position instead.
     # ES: jmvcore busca la clave con identical(), así que 1 y 1L difieren;
     # la fila se fija por su posición.
+    # A numeric NA reaches jamovi as a number and shows as NaN; a logical NA
+    # is sent as a missing value and shows as an empty cell.
+    # ES: Un NA numérico llega a jamovi como número y se ve como NaN; un NA
+    # lógico se envía como valor ausente y se ve como celda vacía.
+    values <- .el_blank_na(values)
     row_no <- match(as.character(key), vapply(table$rowKeys, as.character, character(1)))
     if ( ! is.na(row_no))
         table$setRow(rowNo = row_no, values = values)
     else
         table$addRow(rowKey = key, values = values)
+}
+
+# -----------------------------------------------------------------------------
+# .el_fixed_text()
+#
+# Input: self - the analysis; section, key - a text key; value - its text.
+# Output: the text, or nothing when it is a fixed teaching text (the same
+#   whatever the results: introductions, reading guides, "Next step"
+#   sentences) and Reading guides is unticked. The help for an empty
+#   analysis (ega.intro, dyn.intro) is always kept.
+# ES: Salida: el texto, o nada cuando es un texto didáctico fijo (igual sean
+#   cuales sean los resultados: introducciones, guías de lectura, frases de
+#   "Siguiente paso") y Reading guides está desmarcada. La ayuda del análisis
+#   vacío (ega.intro, dyn.intro) se conserva siempre.
+# -----------------------------------------------------------------------------
+.el_fixed_keys <- c("intro", "guide", "interp_next", "interp_with_bn", "ind_intro", "interp_causal")
+
+.el_fixed_text <- function(self, section, key, value) {
+    if (!(key %in% .el_fixed_keys) || section %in% c("ega", "dyn") && key == "intro")
+        return(value)
+    if (isTRUE(getOption("eganetlab.all_texts")))
+        return(value)
+    show <- tryCatch(self$options$showGuides, error = function(e) NULL)
+    if (is.null(show) || isTRUE(show)) value else character(0)
+}
+
+.el_blank_na <- function(values) {
+    lapply(values, function(v)
+        if (is.numeric(v) && length(v) == 1 && is.na(v)) NA else v)
 }
 
 .el_clean_num <- function(x) {

@@ -401,6 +401,14 @@ msgid "Bridge centrality"
 msgstr ""
 
 #: R/texts-net.R
+msgid "Bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Bridge centrality is not computed."
+msgstr ""
+
+#: R/texts-net.R
 msgid "Bridge centrality is not shown because there are not two or more node groups."
 msgstr ""
 
@@ -592,6 +600,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Centrality: the difference in strength and expected influence of each item between the networks, with the chosen correction."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Centrality: the difference in strength and expected influence of each variable between the networks, with the chosen correction."
 msgstr ""
 
 #: R/texts.R
@@ -816,10 +828,6 @@ msgstr ""
 msgid "Declared node groups was chosen, but no variable was placed in a group. Bridge centrality needs at least two groups."
 msgstr ""
 
-#: R/texts-net.R
-msgid "Declared node groups: bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references)."
-msgstr ""
-
 #: netanalysis/results/netStats.columns.title
 msgid "Density"
 msgstr ""
@@ -845,10 +853,6 @@ msgstr ""
 #: R/netanalysis.b.R
 #: netanalysis/options/communities/detect.title
 msgid "Detected (Walktrap)"
-msgstr ""
-
-#: R/texts-net.R
-msgid "Detected groups: the Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret."
 msgstr ""
 
 #: ega/options/nodeShape/diamond.title
@@ -1485,8 +1489,16 @@ msgstr ""
 msgid "Global strength differs: %s in %s and %s in %s (%s). In one network the items are, overall, more strongly connected, which often goes with a more homogeneous or more severe presentation of the construct."
 msgstr ""
 
+#: R/texts-net.R
+msgid "Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected."
+msgstr ""
+
 #: R/texts.R
 msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance."
 msgstr ""
 
 #: R/texts-net.R
@@ -2536,10 +2548,6 @@ msgstr ""
 msgid "No network loading differs between groups beyond chance (Group comparison)."
 msgstr ""
 
-#: R/texts-net.R
-msgid "No node groups: bridge centrality is not computed."
-msgstr ""
-
 #: R/texts.R
 msgid "No pair of items reaches a wTO of %s, so there is no evidence of redundancy (local dependence) at the recommended cutoff. Each item contributes its own information to the network."
 msgstr ""
@@ -2554,6 +2562,10 @@ msgstr ""
 
 #: R/texts-net.R
 msgid "No result to summarize."
+msgstr ""
+
+#: R/texts-net.R
+msgid "No variable differs in centrality between the networks after the correction for multiple tests."
 msgstr ""
 
 #: netanalysis/ui[0][1].label
@@ -3547,6 +3559,10 @@ msgstr ""
 msgid "The Network Comparison Test (NCT) compares two whole networks: whether their connections differ, and whether the total strength of their connections differs (van Borkulo et al., 2023; see references)."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret."
+msgstr ""
+
 #: R/texts.R
 msgid "The agreement with the population (median ARI = %s) is lower because the population mixes the groups."
 msgstr ""
@@ -3771,6 +3787,10 @@ msgstr ""
 msgid "The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between items is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere."
 msgstr ""
 
+#: R/texts-net.R
+msgid "The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between variables is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere."
+msgstr ""
+
 #: R/texts.R
 msgid "The networks of %s differ in %s (Group comparison)."
 msgstr ""
@@ -3800,7 +3820,19 @@ msgid "The order of the items by %s is stable (CS = %s): it holds when up to %s 
 msgstr ""
 
 #: R/texts-net.R
+msgid "The order of the variables by %s is moderately stable (CS = %s): interpret only large differences between variables, and with care."
+msgstr ""
+
+#: R/texts-net.R
 msgid "The order of the variables by %s is not stable (CS = %s), so no variable is singled out as most central. Read the table as a description of this sample only."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The order of the variables by %s is not stable (CS = %s): it changes when only a few cases are dropped, so differences between variables should not be interpreted."
+msgstr ""
+
+#: R/texts-net.R
+msgid "The order of the variables by %s is stable (CS = %s): it holds when up to %s of the cases are dropped, so differences between variables can be interpreted."
 msgstr ""
 
 #: R/texts-net.R
@@ -3901,6 +3933,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "There is no established cutoff for a meaningful TEFI difference. Read the differences together with the bootstrap stability, the CFA fit and the content of the items that move, and report the TEFI of every structure compared."
+msgstr ""
+
+#: R/texts-net.R
+msgid "There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal: small differences can go undetected, more so when a group is small."
 msgstr ""
 
 #: R/texts.R

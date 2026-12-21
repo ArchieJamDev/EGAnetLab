@@ -48,18 +48,28 @@ Dynamic EGA are the same as in 1.0.8.
   answers) is explained in plain language, without R's own messages, and
   the structure row no longer shows NaN for the group values.
 * Fixed texts (those that do not change with the results) follow the
-  report options, as in EGA: the introduction of each section, its reading
-  guide and the "Next step" sentences appear only with *Reading guides*
-  ticked, and the description of the NCT estimator and permutations only
-  with *About your choices*. These texts come from one source
-  (`.el_net_help()`), ready for a future help panel.
+  report options: the introduction of each section, its reading guide, the
+  opening line of the summary and the "Next step" sentences appear only with
+  *Reading guides* ticked, and the description of the NCT estimator and
+  permutations only with *About your choices*. These texts come from one
+  source (`.el_net_help()`), ready for a future help panel.
+* Empty cells instead of NaN in the NCT tables; the reproducibility record
+  and the report paragraph show the real versions of EGAnetLab, bootnet,
+  networktools and NetworkComparisonTest (jamovi loads them from the
+  module's own library); the texts of the analysis speak of variables, not
+  items; the *About your choices* paragraph on bridge centrality no longer
+  repeats its heading.
 * The release workflow adds the ribbon icon declared under `menuIcons:` to
   the `.jmo`, which the jmvtools compiler leaves out, so a module installed
   from a GitHub release shows its icon too.
 
 ## Interface fixes (prepared as 1.0.9)
 
-
+* **Fixed texts follow Reading guides in every analysis.** In EGA, the
+  introduction of every optional section and the "Next step" sentences
+  now hide with *Reading guides*, as the reading guides already did.
+  *Dynamic EGA* gains the *Reading guides* option for its own fixed texts.
+  A section keeps its heading when its text is hidden.
 * Options panel: the groups of the Network Plot (EGA and Dynamic EGA) and of
   the Hierarchical Structure Plot are stacked in one column, so no control is
   clipped on the right in narrow panels or longer translations.

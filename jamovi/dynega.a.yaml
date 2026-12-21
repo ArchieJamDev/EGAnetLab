@@ -207,6 +207,15 @@ options:
     type: Bool
     default: true
 
+  # Fixed teaching texts (the individual-level introduction and the "Next
+  # step" sentences), as in EGA.
+  # ES: Textos didácticos fijos (introducción del nivel individual y frases
+  # de "Siguiente paso"), como en EGA.
+  - name: showGuides
+    title: Reading guides
+    type: Bool
+    default: true
+
   - name: showNetworkPlot
     title: Population network plot
     type: Bool

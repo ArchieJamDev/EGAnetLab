@@ -308,11 +308,11 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             stats$density <- stats$edges / stats$possible
             stats$strength <- sum(abs(upper))
             stats$meanWeight <- if (stats$edges > 0) mean(abs(upper[upper != 0])) else NA_real_
-            self$results$netStats$setRow(rowNo = 1, values = list(
+            self$results$netStats$setRow(rowNo = 1, values = .el_blank_na(list(
                 nodes = as.integer(stats$nodes), n = as.integer(stats$n),
                 edges = as.integer(stats$edges), possible = as.integer(stats$possible),
                 density = stats$density, strength = stats$strength,
-                meanWeight = .el_clean_num(stats$meanWeight)))
+                meanWeight = .el_clean_num(stats$meanWeight))))
             if (stats$edges == 0)
                 self$results$netStats$setNote("empty", .el_net_text(self, "net", "edges_none"))
             stats
@@ -327,7 +327,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             wc <- if (is.null(groups)) stats::setNames(rep(NA_character_, ncol(network)), colnames(network)) else groups
             edges <- .el_edge_list(network, wc)
             if (nrow(edges) == 0) {
-                .el_add_row(table, 1, list(item1 = txt("net", "edges_none"), item2 = "", weight = NA_real_, relation = ""))
+                .el_add_row(table, 1, list(item1 = txt("net", "edges_none"), item2 = "", weight = NA, relation = ""))
                 return()
             }
             for (i in seq_len(nrow(edges)))
@@ -423,7 +423,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     values$bstrength <- .el_clean_num(cen$bstrength[i])
                     values$bei <- .el_clean_num(cen$bei[i])
                 }
-                table$setRow(rowKey = cen$item[i], values = values)
+                table$setRow(rowKey = cen$item[i], values = .el_blank_na(values))
             }
             table$setNote("values", txt("cen", if (z) "guide_z" else "guide_raw"))
             if (!is.null(groups) && !bridge)
@@ -554,7 +554,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                                     sprintf(txt("key", "cs_line"), tolower(labels[[m]]), .el_fmt_num(value, 2)))
                     if (m %in% c("strength", "expectedInfluence")) {
                         key <- if (value >= 0.5) "interp_cs_good" else if (value >= 0.25) "interp_cs_mid" else "interp_cs_bad"
-                        args <- list(etxt("bn", key), tolower(labels[[m]]), .el_fmt_num(value, 2))
+                        args <- list(txt("bn", key), tolower(labels[[m]]), .el_fmt_num(value, 2))
                         if (key == "interp_cs_good") args <- c(args, paste0(round(100 * value), "%"))
                         paragraphs <- c(paragraphs, do.call(sprintf, args))
                     }
@@ -566,7 +566,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             # (menos de dos grupos) lo dicen.
             while (k < length(table$rowKeys)) {
                 k <- k + 1
-                table$setRow(rowNo = k, values = list(cs = NA_real_, reading = .("Not computable")))
+                table$setRow(rowNo = k, values = list(cs = NA, reading = .("Not computable")))
                 table$setNote("bridge", txt("cen", "bridge_none"))
             }
             table$setNote("cs", etxt("bn", "cs_note"))
@@ -780,8 +780,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 paragraphs <- c(paragraphs, private$.interpretNCT(cmp, v, counts, txt))
             }
             if (isTRUE(o$nctEdges) && ke == 0)
-                .el_add_row(edge_table, 1, list(pair = "", edge = etxt("nct", "no_edges_note"), w1 = "",
-                                                 w2 = "", diff = "", p = ""))
+                .el_add_row(edge_table, 1, list(pair = "", edge = etxt("nct", "no_edges_note"), w1 = NA,
+                                                 w2 = NA, diff = NA, p = NA))
             if (length(comps) == 1) {
                 for (t in list(global, edge_table, cen_table)) t$getColumn("pair")$setVisible(FALSE)
                 global$getColumn("value1")$setTitle(comps[[1]]$names[1])
@@ -802,7 +802,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             labels <- private$.measureLabels()
             k <- k + 1
             .el_add_row(global, k, list(pair = cmp$label, test = etxt("nct", "row_M"),
-                value1 = "", value2 = "", stat = .el_clean_num(v$M), p = .el_clean_num(v$M_p)))
+                value1 = NA, value2 = NA, stat = .el_clean_num(v$M), p = .el_clean_num(v$M_p)))
             k <- k + 1
             .el_add_row(global, k, list(pair = cmp$label, test = etxt("nct", "row_S"),
                 value1 = .el_clean_num(v$strength[1]), value2 = .el_clean_num(v$strength[2]),
@@ -841,8 +841,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             m_sig <- isTRUE(v$M_p <= 0.05)
             s_sig <- isTRUE(v$S_p <= 0.05)
             paragraphs <- c(paragraphs,
-                sprintf(etxt("nct", if (m_sig) "interp_M_sig" else "interp_M_ns"), .el_fmt_num(v$M, 3), .el_fmt_p(v$M_p)),
-                sprintf(etxt("nct", if (s_sig) "interp_S_sig" else "interp_S_ns"),
+                sprintf(txt("nct", if (m_sig) "interp_M_sig" else "interp_M_ns"), .el_fmt_num(v$M, 3), .el_fmt_p(v$M_p)),
+                sprintf(txt("nct", if (s_sig) "interp_S_sig" else "interp_S_ns"),
                         .el_fmt_num(v$strength[1], 2), cmp$names[1], .el_fmt_num(v$strength[2], 2), cmp$names[2],
                         .el_fmt_p(v$S_p)))
             pair_label <- paste(cmp$names, collapse = " / ")
@@ -853,7 +853,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 paragraphs <- c(paragraphs, if (counts$n_edges == 0) etxt("nct", "interp_edges_none") else
                     sprintf(etxt("nct", "interp_edges_some"), counts$n_edges))
             if (isTRUE(o$nctCentrality))
-                paragraphs <- c(paragraphs, if (counts$n_cen == 0) etxt("nct", "interp_cen_none") else
+                paragraphs <- c(paragraphs, if (counts$n_cen == 0) txt("nct", "interp_cen_none") else
                     sprintf(etxt("nct", "interp_cen_some"), counts$n_cen))
             paragraphs
         },
@@ -880,7 +880,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         # ---------------------------------------------------------------------
         .fillReport = function(prep, gamma, stats, groups, txt) {
             o <- self$options
-            version <- function(pkg) tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+            version <- .el_pkg_version
             paragraphs <- jmvcore::format(txt("report", "p_network"),
                 p = as.character(stats$nodes), n = as.character(stats$n),
                 gamma = formatC(gamma, format = "f", digits = 2),

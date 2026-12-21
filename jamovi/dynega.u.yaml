@@ -125,6 +125,8 @@ children:
           - type: CheckBox
             name: showChoicesGuide
           - type: CheckBox
+            name: showGuides
+          - type: CheckBox
             name: showNetworkPlot
           - type: CheckBox
             name: showIndPlot

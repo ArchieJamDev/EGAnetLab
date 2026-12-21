@@ -92,9 +92,9 @@
             gamma_g50 = .("Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation."),
             gamma_g25 = .("Gamma 0.25 penalizes extra edges less, so the network keeps more weak edges. It finds more true edges with moderate samples, at the cost of a few more false ones. Report it as a deliberate choice, ideally next to the 0.50 network."),
             gamma_g0 = .("Gamma 0 is the ordinary BIC: the densest network of the three, with the most sensitivity and the most false edges. Use it for exploration or as a sensitivity check, not as the main result."),
-            communities_none = .("No node groups: bridge centrality is not computed."),
-            communities_declared = .("Declared node groups: bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references)."),
-            communities_detect = .("Detected groups: the Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret."),
+            communities_none = .("Bridge centrality is not computed."),
+            communities_declared = .("Bridge centrality is computed for the groups you declared (for example, the symptoms of two disorders). Bridge strength sums the absolute weights of each variable's edges to other groups; bridge expected influence keeps their sign (Jones et al., 2021; see references)."),
+            communities_detect = .("The Walktrap algorithm groups densely connected variables of the estimated network, as in Exploratory Graph Analysis, and bridge centrality is computed for those groups. Detected groups describe this sample; declared groups based on theory are easier to interpret."),
             stability = .("Accuracy and stability use %d samples resampling cases and %d samples dropping cases, with seed %d, run in blocks of %d samples. About 1000 of each is the usual recommendation (Epskamp et al., 2018; see references). The same seed with the same data and options reproduces the same results."),
             NULL),
         cen = switch(key,
@@ -139,6 +139,9 @@
             interp_edge_diff = .("Of %d pairs of edges, %d differ in weight (bootstrap difference test)."),
             interp_next = .("Next step: report the number of samples, the seed and the CS coefficients together with the centrality results. If stability is low, a larger sample is the main remedy."),
             sd_zero = .("In some resamples or permutations a variable had no variation, so its correlations could not be computed in those samples. This happens with small samples and rare answers; read the stability results with more caution."),
+            interp_cs_good = .("The order of the variables by %s is stable (CS = %s): it holds when up to %s of the cases are dropped, so differences between variables can be interpreted."),
+            interp_cs_mid = .("The order of the variables by %s is moderately stable (CS = %s): interpret only large differences between variables, and with care."),
+            interp_cs_bad = .("The order of the variables by %s is not stable (CS = %s): it changes when only a few cases are dropped, so differences between variables should not be interpreted."),
             NULL),
         nct = switch(key,
             estimator_pearson = .("Each network is estimated with the graphical lasso (EBIC, gamma {gamma}) on Pearson correlations, the fast choice. With ordinal variables Pearson slightly underestimates the associations, but both networks are estimated the same way."),
@@ -150,6 +153,16 @@
             interp_next = .("Next step: report the estimator, the number of permutations, the seed, the correction and the size of each group. A non-significant test does not show that the networks are equal."),
             plot_note = .("Every group is drawn with the same node positions, so edges can be compared directly."),
             failed = .("EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."),
+            guide = c(
+                .("Network structure (M): the largest difference in a single edge between the two networks. A small p means at least one connection differs."),
+                .("Global strength (S): the difference in the sum of the absolute edge weights of each network. A small p means one network is, overall, more strongly connected."),
+                .("Edges: every connection whose weight differs between the networks (p of .05 or less after the chosen correction)."),
+                .("Centrality: the difference in strength and expected influence of each variable between the networks, with the chosen correction.")),
+            interp_M_sig = .("The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between variables is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere."),
+            interp_M_ns = .("There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal: small differences can go undetected, more so when a group is small."),
+            interp_S_sig = .("Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected."),
+            interp_S_ns = .("Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance."),
+            interp_cen_none = .("No variable differs in centrality between the networks after the correction for multiple tests."),
             NULL),
         key = switch(key,
             intro = .("This summary gathers the main results of the sections below, what remains uncertain and what needs attention. Each line points to the section that explains it."),
@@ -182,7 +195,7 @@
         NULL)
     if (is.null(value))
         value <- paste0("[missing text: ", section, ".", key, "]")
-    value
+    .el_fixed_text(self, section, key, value)
 }
 
 # -----------------------------------------------------------------------------
@@ -199,8 +212,8 @@
         net = c("intro", "guide", "row_vars", "row_cases", "row_corr", "row_estimator", "row_groups", "estimator_value", "cases_value", "groups_none", "groups_declared", "groups_detected", "binary", "ratio", "group_none", "group_unassigned", "group_repeated", "group_one", "not_assigned", "isolated", "group_n", "within", "between", "edges_none", "edges_note", "interp_edges", "interp_strongest", "interp_negative", "interp_empty", "interp_causal", "interp_next"),
         choices = c("h_gamma", "h_communities", "gamma_g50", "gamma_g25", "gamma_g0", "communities_none", "communities_declared", "communities_detect", "stability"),
         cen = c("intro", "guide", "guide_z", "guide_raw", "empty", "failed", "no_order", "order_bad", "order_mid", "order_good", "ei_diff", "ei_same", "bridge_top", "bridge_none"),
-        bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero"),
-        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed"),
+        bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero", "interp_cs_good", "interp_cs_mid", "interp_cs_bad"),
+        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none"),
         key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
         report = c("p_network", "p_stability", "p_nct", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
@@ -222,6 +235,11 @@
 #   única de un futuro panel de ayuda.
 # -----------------------------------------------------------------------------
 .el_net_help <- function(self) {
+    # The help shows every fixed text, whatever Reading guides says.
+    # ES: La ayuda muestra todos los textos fijos, diga lo que diga Reading
+    # guides.
+    old <- options(eganetlab.all_texts = TRUE)
+    on.exit(options(old), add = TRUE)
     list(
         network = list(title = .("Estimated network"), text = character(0),
                        items = .el_net_text(self, "net", "guide")),
@@ -230,5 +248,5 @@
         stability = list(title = .("Accuracy and stability"), text = .el_net_text(self, "bn", "intro"),
                          items = .el_net_text(self, "bn", "guide")),
         nct = list(title = .("Network Comparison Test"), text = .el_text(self, "nct", "intro"),
-                   items = .el_text(self, "nct", "guide")))
+                   items = .el_net_text(self, "nct", "guide")))
 }

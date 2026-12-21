@@ -609,7 +609,7 @@
         NULL)
     if (is.null(value))
         value <- paste0("[missing text: ", section, ".", key, "]")
-    value
+    .el_fixed_text(self, section, key, value)
 }
 
 # -----------------------------------------------------------------------------
