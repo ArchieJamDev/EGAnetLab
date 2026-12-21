@@ -794,7 +794,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$add(jmvcore::Image$new(
                 options=options,
                 name="cenPlot",
-                title="Centrality of each variable",
+                title="Centrality profile",
                 visible="(length(vars) > 0 && runCentrality && showCenPlot)",
                 width=600,
                 height=450,
@@ -946,7 +946,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$add(jmvcore::Image$new(
                 options=options,
                 name="bnEdgePlot",
-                title="Edge weights with bootstrap intervals",
+                title="Bootstrap intervals of the edges",
                 visible="(length(vars) > 0 && runStability && showEdgeCIPlot)",
                 width=600,
                 height=500,
@@ -1009,7 +1009,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 name="groupSizes",
                 title="Size of each group",
                 rows=0,
-                visible="(length(vars) > 0 && runNCT)",
+                visible="(length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))",
                 clearWith=list(
                     "vars",
                     "corr",
@@ -1037,7 +1037,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 name="nctGlobal",
                 title="Global network comparison",
                 rows=0,
-                visible="(length(vars) > 0 && runNCT)",
+                visible="(length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))",
                 refs=list(
                     "van_borkulo_2023"),
                 clearWith=list(
@@ -1087,7 +1087,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 name="nctEdgeTable",
                 title="Edges that differ",
                 rows=0,
-                visible="(length(vars) > 0 && runNCT && nctEdges)",
+                visible="(length(vars) > 0 && runNCT && nctEdges && (length(group) > 0 || length(pairedVars) > 0))",
                 clearWith=list(
                     "vars",
                     "corr",
@@ -1135,7 +1135,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 name="nctCentralityTable",
                 title="Strength and expected influence",
                 rows=0,
-                visible="(length(vars) > 0 && runNCT && nctCentrality)",
+                visible="(length(vars) > 0 && runNCT && nctCentrality && (length(group) > 0 || length(pairedVars) > 0))",
                 clearWith=list(
                     "vars",
                     "corr",
@@ -1176,7 +1176,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 options=options,
                 name="nctPlots",
                 title="Network of each group",
-                visible="(length(vars) > 0 && runNCT && showNctPlot)",
+                visible="(length(vars) > 0 && runNCT && showNctPlot && (length(group) > 0 || length(pairedVars) > 0))",
                 template=jmvcore::Image$new(
                     options=options,
                     title="($key)",
@@ -1220,7 +1220,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 options=options,
                 name="nctInterpretation",
                 title="Interpretation",
-                visible="(length(vars) > 0 && runNCT)"))
+                visible="(length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="report",

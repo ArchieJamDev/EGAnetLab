@@ -215,3 +215,33 @@ test_that("init works with the header only, as jamovi calls it", {
     expect_equal(a$results$cenTable$rowCount, 12)
     expect_equal(a$results$bnCS$rowCount, 5)
 })
+
+test_that("without a grouping variable the NCT tables stay hidden", {
+
+    opts <- EGAnetLab:::netanalysisOptions$new(vars = c("a", "b", "c"), runNCT = TRUE,
+                                               nctEdges = TRUE, nctCentrality = TRUE)
+    results <- EGAnetLab:::netanalysisResults$new(options = opts)
+    for (name in c("groupSizes", "nctGlobal", "nctEdgeTable", "nctCentralityTable",
+                   "nctInterpretation")) {
+        results[[name]]$.update()
+        expect_false(results[[name]]$visible, info = name)
+    }
+    results$nctStatus$.update()
+    expect_true(results$nctStatus$visible)
+})
+
+test_that("a failed NCT comparison is explained without R's own messages", {
+
+    data <- edgeLikertData(categories = 3)
+    data$g <- factor(c(rep("a", 140), rep("b", 140), rep("c", 20)))
+    res <- runNet12(data, runCentrality = FALSE, runNCT = TRUE, group = "g", nctIter = 100,
+                    nctEdges = TRUE)
+    text <- paste(res$nctInterpretation$content, noticeText(res))
+    expect_false(grepl("missing value where", text, fixed = TRUE))
+    expect_false(grepl("standard deviation is zero", text, fixed = TRUE))
+    # The structure row has no group values, and no cell shows NaN.
+    # ES: La fila de estructura no tiene valores por grupo y ninguna celda muestra NaN.
+    global <- res$nctGlobal$asDF
+    expect_false(any(vapply(global, function(col) any(is.nan(suppressWarnings(as.numeric(col)))),
+                            logical(1))))
+})

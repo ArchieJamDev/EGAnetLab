@@ -42,6 +42,11 @@ Dynamic EGA are the same as in 1.0.8.
   `docs/network-analysis-manual.md`.
 * The centrality plot colors each group as the network plot does, and its
   panel titles wrap instead of being cut.
+* Network Comparison Test: without a grouping variable or a second
+  measurement, its tables stay hidden and a notice says what to add. A
+  comparison that cannot run (for example, a very small group with rare
+  answers) is explained in plain language, without R's own messages, and
+  the structure row no longer shows NaN for the group values.
 
 ## Interface fixes (prepared as 1.0.9)
 

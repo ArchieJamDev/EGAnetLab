@@ -255,7 +255,7 @@
         `publisher`="Advances in Neural Information Processing Systems", 
         `volume`="23", 
         `pages`="604-612", 
-        `url`="https://arxiv.org/abs/1011.6640"), 
+        `url`="https://proceedings.neurips.cc/paper_files/paper/2010/hash/072b030ba126b2f4b2374f342be9ed44-Abstract.html"), 
     `jones_2021`=list(
         `type`="article", 
         `author`="Jones, P. J., Ma, R., & McNally, R. J.", 

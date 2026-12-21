@@ -260,6 +260,9 @@
             "Bootstrap complete: %d samples (%s), seed %d. Changing only the stability cutoff or the plot options reuses these results without running the bootstrap again.": [
                 "Bootstrap completado: %d muestras (%s), semilla %d. Si cambia solo el punto de corte de estabilidad o las opciones de gráfico, se reutilizan estos resultados sin volver a ejecutar el bootstrap."
             ],
+            "Bootstrap intervals of the edges": [
+                "Intervalos bootstrap de las aristas"
+            ],
             "Bootstrap samples": [
                 "Muestras bootstrap"
             ],
@@ -403,6 +406,9 @@
             ],
             "Centrality plot": [
                 "Gráfico de centralidad"
+            ],
+            "Centrality profile": [
+                "Perfil de centralidad"
             ],
             "Centrality stability (CS coefficient)": [
                 "Estabilidad de la centralidad (coeficiente CS)"
@@ -754,6 +760,9 @@
             ],
             "EGAnetLab could not estimate this structure: %s.": [
                 "EGAnetLab no pudo estimar esta estructura: %s."
+            ],
+            "EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables.": [
+                "EGAnetLab no pudo ejecutar el NCT para %s. En algunas permutaciones una variable no tuvo variación dentro de un grupo, así que sus correlaciones no pudieron calcularse. Esto ocurre con grupos pequeños y respuestas poco frecuentes: una o elimine el grupo pequeño, compruebe que las etiquetas de los grupos estén escritas siempre igual o use menos variables."
             ],
             "EGAnetLab could not run the NCT for %s: %s. Check that both groups have enough complete cases and that no item is constant within a group.": [
                 "EGAnetLab no pudo ejecutar el NCT para %s: %s. Revise que ambos grupos tengan suficientes casos completos y que ningún ítem sea constante dentro de un grupo."
@@ -1129,6 +1138,9 @@
             ],
             "In cross-sectional data an edge does not show which variable influences which, or whether either does: it describes a conditional association.": [
                 "En datos transversales una arista no muestra qué variable influye en cuál, ni si alguna lo hace: describe una asociación condicional."
+            ],
+            "In some resamples or permutations a variable had no variation, so its correlations could not be computed in those samples. This happens with small samples and rare answers; read the stability results with more caution.": [
+                "En algunos remuestreos o permutaciones una variable no tuvo variación, así que sus correlaciones no pudieron calcularse en esas muestras. Esto ocurre con muestras pequeñas y respuestas poco frecuentes; lea los resultados de estabilidad con más cautela."
             ],
             "In the data, these items are": [
                 "En los datos, estos ítems están"

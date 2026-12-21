@@ -239,7 +239,7 @@ items:
         visible: (communities:declared || communities:detect)
 
   - name: cenPlot
-    title: Centrality of each variable
+    title: Centrality profile
     type: Image
     visible: (length(vars) > 0 && runCentrality && showCenPlot)
     width: 600
@@ -383,7 +383,7 @@ items:
         type: integer
 
   - name: bnEdgePlot
-    title: Edge weights with bootstrap intervals
+    title: Bootstrap intervals of the edges
     type: Image
     visible: (length(vars) > 0 && runStability && showEdgeCIPlot)
     width: 600
@@ -451,7 +451,7 @@ items:
     title: Size of each group
     type: Table
     rows: 0
-    visible: (length(vars) > 0 && runNCT)
+    visible: (length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))
     clearWith:
       - vars
       - corr
@@ -477,7 +477,7 @@ items:
     title: Global network comparison
     type: Table
     rows: 0
-    visible: (length(vars) > 0 && runNCT)
+    visible: (length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))
     refs:
       - van_borkulo_2023
     clearWith:
@@ -521,7 +521,7 @@ items:
     title: Edges that differ
     type: Table
     rows: 0
-    visible: (length(vars) > 0 && runNCT && nctEdges)
+    visible: (length(vars) > 0 && runNCT && nctEdges && (length(group) > 0 || length(pairedVars) > 0))
     clearWith:
       - vars
       - corr
@@ -563,7 +563,7 @@ items:
     title: Strength and expected influence
     type: Table
     rows: 0
-    visible: (length(vars) > 0 && runNCT && nctCentrality)
+    visible: (length(vars) > 0 && runNCT && nctCentrality && (length(group) > 0 || length(pairedVars) > 0))
     clearWith:
       - vars
       - corr
@@ -599,7 +599,7 @@ items:
   - name: nctPlots
     title: Network of each group
     type: Array
-    visible: (length(vars) > 0 && runNCT && showNctPlot)
+    visible: (length(vars) > 0 && runNCT && showNctPlot && (length(group) > 0 || length(pairedVars) > 0))
     template:
       title: ($key)
       type: Image
@@ -643,7 +643,7 @@ items:
   - name: nctInterpretation
     title: Interpretation
     type: Html
-    visible: (length(vars) > 0 && runNCT)
+    visible: (length(vars) > 0 && runNCT && (length(group) > 0 || length(pairedVars) > 0))
 
   # ---------------------------------------------------------------------------
   # Report.

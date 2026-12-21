@@ -162,7 +162,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             if (isTRUE(o$showReport))
                 private$.fillReport(prep, gamma, stats, groups, txt)
 
-            private$.reportNotices(c(notes, .el_drop_notices(unique(warnings))), txt)
+            private$.reportNotices(c(notes, private$.plainWarnings(unique(warnings), txt)), txt)
         },
 
         # ---------------------------------------------------------------------
@@ -749,12 +749,15 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     cache[[key]] <- fit
                     self$results$nctStatus$setState(cache)
                 }
-                warnings <- c(warnings, fit$warnings)
                 if (is.null(fit$value)) {
-                    paragraphs <- c(paragraphs, sprintf(etxt("nct", "failed"), cmp$label,
-                                                        if (is.null(fit$error)) "—" else fit$error))
+                    # A plain explanation replaces R's error and the warnings
+                    # of the failed comparison (both come from the same cause).
+                    # ES: Una explicación llana sustituye al error de R y a los
+                    # avisos de la comparación fallida (vienen de la misma causa).
+                    paragraphs <- c(paragraphs, sprintf(txt("nct", "failed"), cmp$label))
                     next
                 }
+                warnings <- c(warnings, fit$warnings)
                 v <- fit$value
                 networks[[cmp$names[1]]] <- v$nw1
                 networks[[cmp$names[2]]] <- v$nw2
@@ -763,8 +766,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 paragraphs <- c(paragraphs, private$.interpretNCT(cmp, v, counts, txt))
             }
             if (isTRUE(o$nctEdges) && ke == 0)
-                .el_add_row(edge_table, 1, list(edge = etxt("nct", "no_edges_note"), w1 = NA_real_,
-                                                 w2 = NA_real_, diff = NA_real_, p = NA_real_))
+                .el_add_row(edge_table, 1, list(pair = "", edge = etxt("nct", "no_edges_note"), w1 = "",
+                                                 w2 = "", diff = "", p = ""))
             if (length(comps) == 1) {
                 for (t in list(global, edge_table, cen_table)) t$getColumn("pair")$setVisible(FALSE)
                 global$getColumn("value1")$setTitle(comps[[1]]$names[1])
@@ -784,7 +787,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             labels <- private$.measureLabels()
             k <- k + 1
             .el_add_row(global, k, list(pair = cmp$label, test = etxt("nct", "row_M"),
-                value1 = NA_real_, value2 = NA_real_, stat = .el_clean_num(v$M), p = .el_clean_num(v$M_p)))
+                value1 = "", value2 = "", stat = .el_clean_num(v$M), p = .el_clean_num(v$M_p)))
             k <- k + 1
             .el_add_row(global, k, list(pair = cmp$label, test = etxt("nct", "row_S"),
                 value1 = .el_clean_num(v$strength[1]), value2 = .el_clean_num(v$strength[2]),
@@ -908,6 +911,16 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         # Key findings and notices.
         # ES: Hallazgos clave y avisos.
         # ---------------------------------------------------------------------
+        # R warnings in plain language: known causes get their explanation;
+        # the report shows no raw R message.
+        # ES: Avisos de R en lenguaje llano: las causas conocidas reciben su
+        # explicación; el informe no muestra mensajes crudos de R.
+        .plainWarnings = function(warnings, txt) {
+            warnings <- .el_drop_notices(warnings)
+            sd_zero <- grepl("standard deviation is zero", warnings, fixed = TRUE)
+            unique(c(if (any(sd_zero)) txt("bn", "sd_zero"), warnings[!sd_zero]))
+        },
+
         .reportNotices = function(notes, txt) {
             notes <- unique(notes[nzchar(notes)])
             if (isTRUE(self$options$showKeySummary)) {

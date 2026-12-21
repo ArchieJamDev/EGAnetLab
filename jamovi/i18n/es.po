@@ -365,6 +365,10 @@ msgstr "Bootstrap"
 msgid "Bootstrap complete: %d samples (%s), seed %d. Changing only the stability cutoff or the plot options reuses these results without running the bootstrap again."
 msgstr "Bootstrap completado: %d muestras (%s), semilla %d. Si cambia solo el punto de corte de estabilidad o las opciones de gráfico, se reutilizan estos resultados sin volver a ejecutar el bootstrap."
 
+#: netanalysis/results/bnEdgePlot.title
+msgid "Bootstrap intervals of the edges"
+msgstr "Intervalos bootstrap de las aristas"
+
 #: ega/options/iter.title
 msgid "Bootstrap samples"
 msgstr "Muestras bootstrap"
@@ -569,6 +573,10 @@ msgstr "Centralidad de cada variable"
 #: ega/options/showCenPlot.title
 msgid "Centrality plot"
 msgstr "Gráfico de centralidad"
+
+#: netanalysis/results/cenPlot.title
+msgid "Centrality profile"
+msgstr "Perfil de centralidad"
 
 #: ega/results/bnCS.title
 msgid "Centrality stability (CS coefficient)"
@@ -1096,6 +1104,10 @@ msgstr "EGAnetLab no pudo estimar el EGA con intercepto aleatorio: %s. Los resul
 #: R/texts.R
 msgid "EGAnetLab could not estimate this structure: %s."
 msgstr "EGAnetLab no pudo estimar esta estructura: %s."
+
+#: R/texts-net.R
+msgid "EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."
+msgstr "EGAnetLab no pudo ejecutar el NCT para %s. En algunas permutaciones una variable no tuvo variación dentro de un grupo, así que sus correlaciones no pudieron calcularse. Esto ocurre con grupos pequeños y respuestas poco frecuentes: una o elimine el grupo pequeño, compruebe que las etiquetas de los grupos estén escritas siempre igual o use menos variables."
 
 #: R/texts.R
 msgid "EGAnetLab could not run the NCT for %s: %s. Check that both groups have enough complete cases and that no item is constant within a group."
@@ -1633,6 +1645,10 @@ msgstr "En una red de ítems, un ítem central comparte mucha varianza única co
 #: R/texts-net.R
 msgid "In cross-sectional data an edge does not show which variable influences which, or whether either does: it describes a conditional association."
 msgstr "En datos transversales una arista no muestra qué variable influye en cuál, ni si alguna lo hace: describe una asociación condicional."
+
+#: R/texts-net.R
+msgid "In some resamples or permutations a variable had no variation, so its correlations could not be computed in those samples. This happens with small samples and rare answers; read the stability results with more caution."
+msgstr "En algunos remuestreos o permutaciones una variable no tuvo variación, así que sus correlaciones no pudieron calcularse en esas muestras. Esto ocurre con muestras pequeñas y respuestas poco frecuentes; lea los resultados de estabilidad con más cautela."
 
 #: ega/options/negCoding.title
 msgid "In the data, these items are"

@@ -138,6 +138,7 @@
             interp_diff = .("By strength, %d of %d pairs of variables differ (bootstrap difference test). Use the differences only for variables whose order is stable (CS of .25 or more)."),
             interp_edge_diff = .("Of %d pairs of edges, %d differ in weight (bootstrap difference test)."),
             interp_next = .("Next step: report the number of samples, the seed and the CS coefficients together with the centrality results. If stability is low, a larger sample is the main remedy."),
+            sd_zero = .("In some resamples or permutations a variable had no variation, so its correlations could not be computed in those samples. This happens with small samples and rare answers; read the stability results with more caution."),
             NULL),
         nct = switch(key,
             estimator_pearson = .("Each network is estimated with the graphical lasso (EBIC, gamma {gamma}) on Pearson correlations, the fast choice. With ordinal variables Pearson slightly underestimates the associations, but both networks are estimated the same way."),
@@ -148,6 +149,7 @@
             complete_cases = .("The NCT needs complete data, so each comparison uses only the cases with every variable answered."),
             interp_next = .("Next step: report the estimator, the number of permutations, the seed, the correction and the size of each group. A non-significant test does not show that the networks are equal."),
             plot_note = .("Every group is drawn with the same node positions, so edges can be compared directly."),
+            failed = .("EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."),
             NULL),
         key = switch(key,
             intro = .("This summary gathers the main results of the sections below, what remains uncertain and what needs attention. Each line points to the section that explains it."),
@@ -197,8 +199,8 @@
         net = c("intro", "guide", "row_vars", "row_cases", "row_corr", "row_estimator", "row_groups", "estimator_value", "cases_value", "groups_none", "groups_declared", "groups_detected", "binary", "ratio", "group_none", "group_unassigned", "group_repeated", "group_one", "not_assigned", "isolated", "group_n", "within", "between", "edges_none", "edges_note", "interp_edges", "interp_strongest", "interp_negative", "interp_empty", "interp_causal", "interp_next"),
         choices = c("h_gamma", "h_communities", "gamma_g50", "gamma_g25", "gamma_g0", "communities_none", "communities_declared", "communities_detect", "stability"),
         cen = c("intro", "guide", "guide_z", "guide_raw", "empty", "failed", "no_order", "order_bad", "order_mid", "order_good", "ei_diff", "ei_same", "bridge_top", "bridge_none"),
-        bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next"),
-        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note"),
+        bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero"),
+        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed"),
         key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
         report = c("p_network", "p_stability", "p_nct", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
