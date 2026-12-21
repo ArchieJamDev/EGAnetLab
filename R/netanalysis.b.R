@@ -988,12 +988,17 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 return(FALSE)
             items <- unique(state$data$item)
             df$item <- factor(df$item, levels = rev(items))
-            df$group <- factor(df$group, levels = unique(state$data$group))
+            # Groups in the same (sorted) order as the network plot, so each
+            # group keeps its color in both plots.
+            # ES: Grupos en el mismo orden (ordenado) que el gráfico de red,
+            # para que cada grupo conserve su color en ambos gráficos.
+            df$group <- factor(df$group, levels = sort(unique(stats::na.omit(state$data$group))))
             df$measure <- factor(df$measure, levels = state$measures)
             plot <- ggplot2::ggplot(df, ggplot2::aes(x = value, y = item)) +
                 ggplot2::geom_path(ggplot2::aes(group = measure), colour = "grey65", linewidth = 0.6) +
                 ggplot2::geom_point(ggplot2::aes(colour = group), size = 3) +
-                ggplot2::facet_grid(. ~ measure, scales = "free_x") +
+                ggplot2::facet_grid(. ~ measure, scales = "free_x",
+                                    labeller = ggplot2::label_wrap_gen(width = 14)) +
                 ggplot2::labs(x = state$labels$x, y = NULL, colour = state$labels$group) +
                 ggtheme
             palette <- .el_plot_series_palette(nlevels(df$group), theme)

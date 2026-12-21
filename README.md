@@ -167,7 +167,8 @@ explanation.
 
 Own analysis: **EGAnet Lab › Network Analysis › Psychological Network
 Analysis**. It is for any set of variables (symptoms, attitudes, items),
-not only for the items of one scale.
+not only for the items of one scale. Step-by-step manual with the CES-D
+example data: [`docs/network-analysis-manual.md`](docs/network-analysis-manual.md).
 
 | Analysis | Question it answers | Available since |
 |---|---|---|

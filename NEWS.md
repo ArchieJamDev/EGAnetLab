@@ -38,6 +38,10 @@ Dynamic EGA are the same as in 1.0.8.
   11 CES-D symptoms of 515 older adults from Fried et al. (2015), via the mgm
   package (GPL ≥ 2), declared in `data/README.md` with suggested symptom
   groups for bridge centrality.
+* Manual with a worked example on those data, in English and Spanish:
+  `docs/network-analysis-manual.md`.
+* The centrality plot colors each group as the network plot does, and its
+  panel titles wrap instead of being cut.
 
 ## Interface fixes (prepared as 1.0.9)
 
