@@ -53,6 +53,9 @@ Dynamic EGA are the same as in 1.0.8.
   ticked, and the description of the NCT estimator and permutations only
   with *About your choices*. These texts come from one source
   (`.el_net_help()`), ready for a future help panel.
+* The release workflow adds the ribbon icon declared under `menuIcons:` to
+  the `.jmo`, which the jmvtools compiler leaves out, so a module installed
+  from a GitHub release shows its icon too.
 
 ## Interface fixes (prepared as 1.0.9)
 
