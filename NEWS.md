@@ -1,4 +1,4 @@
-# EGAnetLab 1.1.0 (in preparation)
+# EGAnetLab 1.1.0 (released 2026-12-21)
 
 A new analysis, **Psychological Network Analysis**, in the new
 **Network Analysis** submenu of EGAnet Lab, plus the interface fixes
