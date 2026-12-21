@@ -34,6 +34,10 @@ Dynamic EGA are the same as in 1.0.8.
   adapt, and a record of the versions and the equivalent R code. Everything
   in English and Spanish.
 * `networktools` is now imported (expected influence and bridge centrality).
+* New example dataset, **Depressive symptoms, CES-D** (`eganetlab_cesd.csv`):
+  11 CES-D symptoms of 515 older adults from Fried et al. (2015), via the mgm
+  package (GPL ≥ 2), declared in `data/README.md` with suggested symptom
+  groups for bridge centrality.
 
 ## Interface fixes (prepared as 1.0.9)
 

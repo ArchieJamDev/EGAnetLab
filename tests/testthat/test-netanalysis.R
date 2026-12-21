@@ -247,3 +247,23 @@ test_that("the report names EGAnetLab, never EGAnet alone, and no R functions", 
     expect_false(grepl("EGAnet[^L]", text))
     expect_false(grepl("[a-zA-Z]\\(\\)", text))
 })
+
+test_that("the bundled CES-D symptoms run with declared symptom groups", {
+
+    data <- bundledData("eganetlab_cesd.csv")
+    skip_if(is.null(data))
+    expect_equal(dim(data), c(515L, 11L))
+    groups <- list(list(label = "Depressed affect", vars = c("depr", "lonely", "sad")),
+                   list(label = "Positive affect", vars = c("happy", "enjoy")),
+                   list(label = "Somatic", vars = c("effort", "sleep", "appet", "getgo")),
+                   list(label = "Interpersonal", vars = c("unfr", "dislike")))
+    res <- do.call(EGAnetLab::netanalysis,
+                   list(data = data, vars = names(data), communities = "declared",
+                        nodeGroups = groups, showNetworkPlot = FALSE))
+    table <- res$cenTable$asDF
+    expect_equal(nrow(table), 11)
+    expect_true(all(is.finite(table$bstrength)))
+    # The positively worded items give negative edges.
+    # ES: Los ítems redactados en positivo dan aristas negativas.
+    expect_true(any(table$ei < table$strength))
+})

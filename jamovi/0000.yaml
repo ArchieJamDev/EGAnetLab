@@ -76,5 +76,11 @@ datasets:
       Twenty-four items measured 50 times in 100 simulated persons in two groups
       (long format, with ID, Group and Time), from the EGAnet package - see
       data/README.md
+  - name: Depressive symptoms, CES-D (n=515)
+    path: eganetlab_cesd.csv
+    description: >-
+      Eleven CES-D depressive symptoms (3-point scale) of 515 older adults, for
+      the Psychological Network Analysis, from the mgm package - see
+      data/README.md
 
 ...

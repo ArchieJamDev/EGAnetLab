@@ -820,6 +820,10 @@ msgstr ""
 msgid "Density: the share of the possible edges that are not zero. Global strength: the sum of the absolute weights of all edges."
 msgstr ""
 
+#: package/datasets/Depressivesymptoms,CES-D(n=515).name
+msgid "Depressive symptoms, CES-D (n=515)"
+msgstr ""
+
 #: dynega/options/derivative.title
 #: R/texts.R
 msgid "Derivative analyzed"
@@ -1237,6 +1241,10 @@ msgstr ""
 #: ega/results/bootSummary.columns.title
 #: dynega/results/summary.columns.title
 msgid "Element"
+msgstr ""
+
+#: package/datasets.description
+msgid "Eleven CES-D depressive symptoms (3-point scale) of 515 older adults, for the Psychological Network Analysis, from the mgm package - see data/README.md"
 msgstr ""
 
 #: R/texts.R

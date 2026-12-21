@@ -274,7 +274,7 @@ jmvtools::install()   # from the repository root, with jamovi installed
 
 ## Example Datasets
 
-EGAnetLab ships three public datasets, each declared with its source and
+EGAnetLab ships four public datasets, each declared with its source and
 licence in [`data/README.md`](data/README.md). Open them from jamovi's
 **⋮** → **Open** → **Data Library** → **EGAnet Lab**.
 
@@ -283,6 +283,7 @@ licence in [`data/README.md`](data/README.md). Open them from jamovi's
 | **WMT-2 Matrices Test** (n = 1185, EGAnet) | 18 dichotomous reasoning items: EGA with tetrachoric correlations, bootstrap, groups by sex or age |
 | **Big Five personality items** (n = 2800, psychTools) | 25 Likert items with real missing data and 7 negatively worded items: pairwise vs. listwise, riEGA, CFA, groups by gender |
 | **Simulated intensive longitudinal data** (100 persons × 50 time points, EGAnet) | Dynamic EGA in long format |
+| **Depressive symptoms, CES-D** (n = 515, mgm) | 11 symptoms for the Psychological Network Analysis: a symptom network, centrality, bridge centrality with four symptom groups, stability |
 
 ---
 
@@ -418,9 +419,9 @@ EGAnetLab está en la Biblioteca oficial de jamovi (**⋮** → **Modules** →
 [Releases](https://github.com/ArchieJamDev/EGAnetLab/releases) y, en jamovi,
 use **⋮** → **Modules** → **Install from file**.
 
-El módulo incluye tres conjuntos de datos públicos para practicar (ítems
+El módulo incluye cuatro conjuntos de datos públicos para practicar (ítems
 dicotómicos del WMT-2, ítems Likert de los Cinco Grandes con datos ausentes
-reales e ítems redactados en negativo, y datos longitudinales intensivos
-simulados), con su fuente y licencia declaradas en
+reales e ítems redactados en negativo, datos longitudinales intensivos
+simulados y 11 síntomas depresivos de la CES-D para el análisis de redes), con su fuente y licencia declaradas en
 [`data/README.md`](data/README.md). Cada cambio pasa por pruebas automáticas
 que incluyen datos ausentes, muestras pequeñas e ítems categóricos.

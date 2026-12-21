@@ -113,3 +113,29 @@ big5$education <- factor(big5$education, levels = 1:5,
                                     "College graduate", "Graduate degree"))
 
 utils::write.csv(big5, file.path("data", "eganetlab_bfi.csv"), row.names = FALSE, na = "")
+
+# -----------------------------------------------------------------------------
+# Depressive symptoms (CES-D) for the Psychological Network Analysis.
+#
+# Source: the `Fried2015` data set of the mgm R package (GPL >= 2; Haslbeck
+# & Waldorp, 2020), taken from Fried et al. (2015): 515 older adults
+# answering 11 symptoms of the Center for Epidemiologic Studies Depression
+# Scale (CES-D) on a 3-point frequency scale (1 to 3; higher = more often),
+# with no missing values. It is the symptom network the analysis is built
+# for: few variables, ordinal responses, two positively worded items (happy,
+# enjoy) that produce negative edges, and theory-based symptom groups for
+# bridge centrality. Responses are kept as published.
+# ES: Origen: el conjunto `Fried2015` del paquete de R mgm (GPL >= 2;
+# Haslbeck y Waldorp, 2020), tomado de Fried et al. (2015): 515 adultos
+# mayores que respondieron 11 síntomas de la Escala de Depresión del Centro
+# de Estudios Epidemiológicos (CES-D) en una escala de frecuencia de 3
+# puntos (1 a 3; más alto = más a menudo), sin valores perdidos. Es la red
+# de síntomas para la que está hecho el análisis: pocas variables,
+# respuestas ordinales, dos ítems redactados en positivo (happy, enjoy) que
+# producen aristas negativas y grupos de síntomas teóricos para la
+# centralidad puente. Las respuestas se conservan tal cual.
+# -----------------------------------------------------------------------------
+cesd <- get(utils::data("Fried2015", package = "mgm", envir = environment()))$data
+cesd <- as.data.frame(lapply(cesd, as.integer))
+
+utils::write.csv(cesd, file.path("data", "eganetlab_cesd.csv"), row.names = FALSE, na = "")

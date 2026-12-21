@@ -820,6 +820,10 @@ msgstr "Densidad"
 msgid "Density: the share of the possible edges that are not zero. Global strength: the sum of the absolute weights of all edges."
 msgstr "Densidad: la proporción de las aristas posibles que no son cero. Fuerza global: la suma de los pesos absolutos de todas las aristas."
 
+#: package/datasets/Depressivesymptoms,CES-D(n=515).name
+msgid "Depressive symptoms, CES-D (n=515)"
+msgstr "Síntomas depresivos, CES-D (n=515)"
+
 #: dynega/options/derivative.title
 #: R/texts.R
 msgid "Derivative analyzed"
@@ -1238,6 +1242,10 @@ msgstr "Dieciocho ítems dicotómicos del Wiener Matrizen-Test 2 más variables 
 #: dynega/results/summary.columns.title
 msgid "Element"
 msgstr "Elemento"
+
+#: package/datasets.description
+msgid "Eleven CES-D depressive symptoms (3-point scale) of 515 older adults, for the Psychological Network Analysis, from the mgm package - see data/README.md"
+msgstr "Once síntomas depresivos de la CES-D (escala de 3 puntos) de 515 adultos mayores, para el Análisis de redes psicológicas, del paquete mgm; ver data/README.md"
 
 #: R/texts.R
 msgid "Embedding dimension %d: each derivative is estimated from a window of %d consecutive time points. Larger windows smooth out measurement noise but need more time points per person and hide fast changes; 5 is the usual value. Lag tau = %d: with tau = 1 the window uses consecutive time points; larger values skip time points and smooth the series further. Delta = %s is the time between measurements; it only rescales the derivatives."
