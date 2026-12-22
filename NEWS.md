@@ -5,6 +5,9 @@ A new analysis, **Psychological Network Analysis**, in the new
 prepared for 1.0.9 (never released on its own). The results of EGA and
 Dynamic EGA are the same as in 1.0.8.
 
+* Archived in Zenodo: version DOI
+  [10.5281/zenodo.25507080](https://doi.org/10.5281/zenodo.25507080).
+
 ## New analysis: Psychological Network Analysis
 
 * **Network.** A regularized partial correlation network (Gaussian graphical
