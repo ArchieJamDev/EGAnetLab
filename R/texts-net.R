@@ -89,7 +89,7 @@
         choices = switch(key,
             h_gamma = .("EBIC gamma"),
             h_communities = .("Bridge centrality"),
-            gamma_g50 = .("Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation."),
+            gamma_g50 = .("Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references). A higher gamma favors sparser networks; it does not guarantee that the edges kept are true, and some weak edges may be missed. It is the conservative choice for interpretation."),
             gamma_g25 = .("Gamma 0.25 penalizes extra edges less, so the network keeps more weak edges. It finds more true edges with moderate samples, at the cost of a few more false ones. Report it as a deliberate choice, ideally next to the 0.50 network."),
             gamma_g0 = .("Gamma 0 is the ordinary BIC: the densest network of the three, with the most sensitivity and the most false edges. Use it for exploration or as a sensitivity check, not as the main result."),
             communities_none = .("Bridge centrality is not computed."),
@@ -151,7 +151,7 @@
             paired_count = .("Variables in the second measurement: %d. However, the analysis uses %d variables. Add one variable for each variable, in the same order, to compare the two measurements."),
             complete_cases = .("The NCT needs complete data, so each comparison uses only the cases with every variable answered."),
             interp_next = .("Next step: report the estimator, the number of permutations, the seed, the correction and the size of each group. A non-significant test does not show that the networks are equal."),
-            plot_note = .("Every group is drawn with the same node positions, so edges can be compared directly."),
+            plot_note = .("Every group is drawn with the same node positions and the same scale of edge width and color, so edges can be compared directly."),
             failed = .("EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."),
             guide = c(
                 .("Network structure (M): the largest difference in a single edge between the two networks. A small p means at least one connection differs."),
@@ -161,7 +161,7 @@
             interp_M_sig = .("The network structure differs: the largest difference in a single connection (M = %s) is larger than expected by chance (%s). At least one relation between variables is not the same in the two networks. The edge test (Test every edge) looks for which ones; after its correction for many tests, a single edge may not reach significance even when M does, so read M as evidence that the networks differ somewhere."),
             interp_M_ns = .("There is no evidence that the network structure differs: the largest difference in a single connection (M = %s) is within what is expected by chance (%s). This does not prove the networks are equal: small differences can go undetected, more so when a group is small."),
             interp_S_sig = .("Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected."),
-            interp_S_ns = .("Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance."),
+            interp_S_ns = .("No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."),
             interp_cen_none = .("No variable differs in centrality between the networks after the correction for multiple tests."),
             NULL),
         key = switch(key,
@@ -172,6 +172,8 @@
             cen_no_cs = .("The order of centrality has not been checked for stability (Centrality)."),
             cen_top = .("Most central by %s: %s (Centrality)."),
             cs_line = .("CS of %s = %s (Accuracy and stability)."),
+            cs_bad_line = .("CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability)."),
+            groups_left_out = .("Cases left out of the group comparison: %d (Size of each group)."),
             nct_same = .("No evidence that the networks of %s differ (Network Comparison Test)."),
             nct_diff = .("The networks of %s differ in %s (Network Comparison Test)."),
             nct_structure = .("structure"),
@@ -214,7 +216,7 @@
         cen = c("intro", "guide", "guide_z", "guide_raw", "empty", "failed", "no_order", "order_bad", "order_mid", "order_good", "ei_diff", "ei_same", "bridge_top", "bridge_none"),
         bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero", "interp_cs_good", "interp_cs_mid", "interp_cs_bad"),
         nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none"),
-        key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
+        key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "cs_bad_line", "groups_left_out", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
         report = c("p_network", "p_stability", "p_nct", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
 }

@@ -540,6 +540,18 @@
         suppressWarnings(suppressMessages(requireNamespace(pkg, quietly = TRUE)))
     v <- tryCatch(getNamespaceVersion(pkg), error = function(e) NULL)
     if (is.null(v))
-        v <- tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) "?")
+        v <- tryCatch(as.character(utils::packageVersion(pkg)), error = function(e) NULL)
+    # jamovi may load the module's own code under another name, so its
+    # version falls back to the constant below instead of "?".
+    # ES: jamovi puede cargar el código del módulo con otro nombre, así que
+    # su versión recurre a la constante de abajo en lugar de "?".
+    if (is.null(v) && identical(pkg, "EGAnetLab"))
+        v <- .el_module_version
+    if (is.null(v))
+        v <- "?"
     unname(as.character(v))
 }
+
+# Version of EGAnetLab; a test keeps it equal to DESCRIPTION.
+# ES: Versión de EGAnetLab; una prueba la mantiene igual a DESCRIPTION.
+.el_module_version <- "1.1.0"

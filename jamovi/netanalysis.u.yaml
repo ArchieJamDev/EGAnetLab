@@ -279,6 +279,10 @@ children:
                 name: edgeLabelDigits
                 format: number
                 enable: (showEdgeLabels)
+              - type: TextBox
+                name: edgeLabelMin
+                format: number
+                enable: (showEdgeLabels)
       - type: LayoutBox
         margin: large
         stretchFactor: 1

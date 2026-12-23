@@ -141,6 +141,7 @@ items:
       - showEdgeLabels
       - edgeLabelSize
       - edgeLabelDigits
+      - edgeLabelMin
       - showLegend
       - legendPosition
       - legendTitle
@@ -636,6 +637,7 @@ items:
         - showEdgeLabels
         - edgeLabelSize
         - edgeLabelDigits
+        - edgeLabelMin
         - showLegend
         - legendPosition
         - legendTitle

@@ -65,7 +65,7 @@
 
     small <- names(counts)[counts < 10]
     if (length(small) == 0)
-        return(list(small = character(0), notes = character(0)))
+        return(list(small = character(0), sizes = integer(0), notes = character(0)))
     kept <- setdiff(names(counts), small)
     sizes <- vapply(small, function(s) sprintf("%s (n = %d)", s, as.integer(counts[[s]])), "")
     notes <- sprintf(text("small_dropped"), paste(sizes, collapse = ", "))
@@ -75,7 +75,34 @@
         if (length(twin) > 0)
             notes <- c(notes, sprintf(text("typo_hint"), s, twin[1]))
     }
-    list(small = small, notes = notes)
+    list(small = small, sizes = stats::setNames(as.integer(counts[small]), small), notes = notes)
+}
+
+# -----------------------------------------------------------------------------
+# .el_group_flow()
+#
+# Input: table - the group sizes table; counts - cases per kept group;
+#   dropped - .el_small_groups() result; missing - cases with no group;
+#   total - cases in the analysis; text - function(key) for "groups" texts.
+# Output: none. Fills one row per kept group, one per group left out, one
+#   for the cases with no group and, when any case was left out, the total,
+#   so the rows add up to the cases of the analysis.
+# ES: Salida: ninguna. Llena una fila por grupo conservado, una por grupo
+#   excluido, una para los casos sin grupo y, si se excluyó algún caso, el
+#   total, para que las filas sumen los casos del análisis.
+# -----------------------------------------------------------------------------
+.el_group_flow <- function(table, counts, dropped, missing, total, text) {
+
+    rows <- lapply(seq_along(counts), function(i)
+        list(group = names(counts)[i], n = as.integer(counts[[i]])))
+    for (s in names(dropped$sizes))
+        rows[[length(rows) + 1]] <- list(group = sprintf(text("row_small"), s), n = dropped$sizes[[s]])
+    if (missing > 0)
+        rows[[length(rows) + 1]] <- list(group = text("row_missing"), n = as.integer(missing))
+    if (length(dropped$sizes) > 0 || missing > 0)
+        rows[[length(rows) + 1]] <- list(group = text("row_total"), n = as.integer(total))
+    for (i in seq_along(rows))
+        .el_add_row(table, i, rows[[i]])
 }
 
 # -----------------------------------------------------------------------------

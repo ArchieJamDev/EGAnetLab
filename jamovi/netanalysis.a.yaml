@@ -472,6 +472,17 @@ options:
     max: 3
     default: 2
 
+  # Only edges at least this strong get a weight label; weaker edges stay
+  # in the plot and in the edge table.
+  # ES: Solo las aristas al menos así de fuertes llevan etiqueta de peso;
+  # las más débiles siguen en el gráfico y en la tabla de aristas.
+  - name: edgeLabelMin
+    title: Label weights from
+    type: Number
+    min: 0
+    max: 1
+    default: 0.1
+
   - name: showLegend
     title: Legend
     type: Bool

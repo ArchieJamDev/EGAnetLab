@@ -76,6 +76,12 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         # de la centralidad y el informe.
         .cs = NULL,
 
+        # Reproducibility lines of the Network Comparison Test of this run,
+        # built from the same settings the test used (NULL without it).
+        # ES: Líneas de reproducibilidad del NCT de esta ejecución, hechas
+        # con los mismos ajustes que usó la prueba (NULL sin ella).
+        .nctRecord = NULL,
+
         # ---------------------------------------------------------------------
         # Rows whose labels are known before anything is computed.
         # ES: Filas cuyas etiquetas se conocen antes de calcular nada.
@@ -124,6 +130,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             }
             private$.key <- list(findings = character(0), uncertain = character(0), warnings = character(0))
             private$.cs <- NULL
+            private$.nctRecord <- NULL
 
             prep <- private$.prepare(txt)
             gamma <- .el_net_gamma(o$gamma)
@@ -550,8 +557,13 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                            else if (value >= 0.25) etxt("bn", "cs_mid") else etxt("bn", "cs_bad")
                 .el_add_row(table, k, list(measure = labels[[m]], cs = value, reading = reading))
                 if (!is.na(value)) {
-                    private$.addKey(if (value >= 0.5) "findings" else "uncertain",
-                                    sprintf(txt("key", "cs_line"), tolower(labels[[m]]), .el_fmt_num(value, 2)))
+                    # A CS below .25 changes the reading, so it is a warning.
+                    # ES: Un CS menor de .25 cambia la lectura: es una advertencia.
+                    if (value < 0.25)
+                        private$.addKey("warnings", sprintf(txt("key", "cs_bad_line"), tolower(labels[[m]]), .el_fmt_num(value, 2)))
+                    else
+                        private$.addKey(if (value >= 0.5) "findings" else "uncertain",
+                                        sprintf(txt("key", "cs_line"), tolower(labels[[m]]), .el_fmt_num(value, 2)))
                     if (m %in% c("strength", "expectedInfluence")) {
                         key <- if (value >= 0.5) "interp_cs_good" else if (value >= 0.25) "interp_cs_mid" else "interp_cs_bad"
                         args <- list(txt("bn", key), tolower(labels[[m]]), .el_fmt_num(value, 2))
@@ -643,18 +655,27 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             sizes <- self$results$groupSizes
             notes <- character(0)
             g <- NULL
+            dropped_sizes <- integer(0)
             if (length(o$group) == 1 && nzchar(o$group)) {
                 g <- .el_group_vector(self$data, rownames(prep$data), o$group)
                 order_counts <- function(x) table(factor(x[!is.na(x)], levels = unique(x[!is.na(x)])))
                 counts <- order_counts(g)
+                # Cases with no group are counted before the small groups
+                # are left out, so neither count includes the other.
+                # ES: Los casos sin grupo se cuentan antes de excluir los
+                # grupos pequeños, para que ningún recuento incluya al otro.
+                missing <- sum(is.na(g))
                 dropped <- .el_small_groups(counts, function(key) etxt("groups", key))
+                dropped_sizes <- dropped$sizes
                 notes <- c(notes, dropped$notes)
                 g[g %in% dropped$small] <- NA
-                if (sum(is.na(g)) > 0)
-                    notes <- c(notes, sprintf(etxt("groups", "missing_group"), sum(is.na(g))))
+                if (missing > 0)
+                    notes <- c(notes, sprintf(etxt("groups", "missing_group"), missing))
+                if (length(dropped$small) > 0 || missing > 0)
+                    private$.addKey("warnings", sprintf(txt("key", "groups_left_out"),
+                                                        as.integer(missing + sum(dropped$sizes))))
                 counts <- order_counts(g)
-                for (i in seq_along(counts))
-                    .el_add_row(sizes, i, list(group = names(counts)[i], n = as.integer(counts[[i]])))
+                .el_group_flow(sizes, counts, dropped, missing, length(g), function(key) etxt("groups", key))
                 if (length(counts) < 2) {
                     notes <- c(notes, etxt("groups", "need_two"))
                     g <- NULL
@@ -677,7 +698,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                                                                  n = as.integer(sum(both))))
                 }
             }
-            list(g = g, d2 = d2, notes = notes)
+            list(g = g, d2 = d2, notes = notes, dropped = dropped_sizes)
         },
 
         .ncComparisons = function(prep, g, d2) {
@@ -742,6 +763,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             corr <- if (identical(o$nctCorr, "same")) o$corr else "pearson"
             estimator <- .el_net_estimator(corr, "pairwise", gamma)
+            private$.nctRecord <- private$.nctRecordLines(comps, corr, gamma, gr$dropped)
             cache <- self$results$nctStatus$state
             if (is.null(cache)) cache <- list()
             warnings <- character(0)
@@ -797,6 +819,53 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             self$results$nctInterpretation$setContent(.el_html_block(NULL, paragraphs))
             private$.setGroupPlots(networks, txt)
             unique(warnings)
+        },
+
+        # Runnable R code for the NCT, from the settings the test used: the
+        # estimator (correlation, missing values, gamma), the data of each
+        # comparison, the groups left out, permutations, seed and correction.
+        # ES: Código R ejecutable para el NCT, con los ajustes que usó la
+        # prueba: el estimador, los datos de cada comparación, los grupos
+        # excluidos, permutaciones, semilla y corrección.
+        .nctRecordLines = function(comps, corr, gamma, dropped) {
+            o <- self$options
+            q <- function(x) deparse(as.character(x))
+            iter <- as.integer(o$nctIter)
+            seed <- as.integer(o$groupSeed)
+            lines <- c("",
+                "# Network Comparison Test",
+                sprintf("est_nct <- function(x, ...) EGAnet::network.estimation(x, corr = %s, na.data = \"pairwise\", model = \"glasso\", gamma = %s)",
+                        q(corr), format(gamma)))
+            if (length(o$group) == 1 && nzchar(o$group))
+                lines <- c(lines, sprintf("grp <- as.character(data[[%s]])", q(o$group)))
+            if (length(dropped) > 0)
+                lines <- c(lines, sprintf("# Groups left out (fewer than 10 cases): %s",
+                    paste(sprintf("%s (n = %d)", names(dropped), as.integer(dropped)), collapse = ", ")))
+            call <- function(a, b, paired) sprintf(
+                "NetworkComparisonTest::NCT(%s, %s, it = %d, paired = %s, test.edges = %s, edges = \"all\", test.centrality = %s, centrality = c(\"strength\", \"expectedInfluence\"), p.adjust.methods = %s, estimator = est_nct)",
+                a, b, iter, if (paired) "TRUE" else "FALSE", if (isTRUE(o$nctEdges)) "TRUE" else "FALSE",
+                if (isTRUE(o$nctCentrality)) "TRUE" else "FALSE", q(o$nctAdjust))
+            for (ci in seq_along(comps)) {
+                cmp <- comps[[ci]]
+                lines <- c(lines, sprintf("# %s: n = %d and %d", cmp$label, nrow(cmp$d1), nrow(cmp$d2)))
+                if (cmp$paired) {
+                    paired <- paste0("\"", as.character(unlist(o$pairedVars)), "\"", collapse = ", ")
+                    lines <- c(lines,
+                        sprintf("t2 <- data[, c(%s)]; names(t2) <- vars", paired),
+                        "both <- stats::complete.cases(data[, vars]) & stats::complete.cases(t2)",
+                        sprintf("set.seed(%d)", seed),
+                        sprintf("nct%d <- %s", ci, call("data[both, vars]", "t2[both, ]", TRUE)))
+                } else {
+                    lines <- c(lines,
+                        sprintf("set.seed(%d)", seed),
+                        sprintf("nct%d <- %s", ci, call(
+                            sprintf("na.omit(data[!is.na(grp) & grp == %s, vars])", q(cmp$names[1])),
+                            sprintf("na.omit(data[!is.na(grp) & grp == %s, vars])", q(cmp$names[2])), FALSE)))
+                }
+            }
+            c(lines, sprintf(
+                "# EGAnetLab runs the %d permutations in blocks of %d (seed %d + block - 1), pools them and applies the correction once; a single call as above gives the same test with other random permutations, so its p values can differ slightly.",
+                iter, .el_net_block(), seed))
         },
 
         .fillNCT = function(cmp, v, global, edge_table, cen_table, k, ke, kc, txt) {
@@ -906,22 +975,21 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             vars <- paste0("\"", names(prep$data), "\"", collapse = ", ")
             lines <- c(
-                sprintf("EGAnetLab %s; R %s; EGAnet %s; bootnet %s; qgraph %s; networktools %s; NetworkComparisonTest %s",
+                sprintf("# EGAnetLab %s; R %s; EGAnet %s; bootnet %s; qgraph %s; networktools %s; NetworkComparisonTest %s",
                         version("EGAnetLab"), paste(R.version$major, R.version$minor, sep = "."), version("EGAnet"),
                         version("bootnet"), version("qgraph"), version("networktools"),
                         version("NetworkComparisonTest")),
                 "",
                 sprintf("est <- function(x, ...) EGAnet::network.estimation(x, corr = \"%s\", na.data = \"%s\", model = \"glasso\", gamma = %s)",
                         o$corr, o$naData, format(gamma)),
-                sprintf("network <- est(data[, c(%s)])", vars))
+                sprintf("vars <- c(%s)", vars),
+                "network <- est(data[, vars])")
             if (isTRUE(o$runStability))
                 lines <- c(lines, sprintf(
                     "# bootnet::bootnet(estimateNetwork(..., fun = est), nBoots = %d / %d, type = \"nonparametric\" / \"case\"), blocks of %d, seed %d + block - 1",
                     as.integer(o$bnIter), as.integer(o$bnCaseIter), .el_net_block(), as.integer(o$bnSeed)))
             if (isTRUE(o$runNCT))
-                lines <- c(lines, sprintf(
-                    "# NetworkComparisonTest::NCT(..., it = %d, estimator = est), blocks of %d, seed %d + block - 1, p.adjust = \"%s\"",
-                    as.integer(o$nctIter), .el_net_block(), as.integer(o$groupSeed), o$nctAdjust))
+                lines <- c(lines, private$.nctRecord)
             self$results$record$setContent(paste(lines, collapse = "\n"))
         },
 
@@ -972,7 +1040,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         .plotOptions = function(legend = TRUE) {
             names <- c("layout", "plotTitle", "nodeSize", "nodeShape", "nodeAlpha", "labelSize",
                        "labelColor", "edgeSize", "edgePosColor", "edgeNegColor", "edgeNegLty", "edgeMin",
-                       "showEdgeLabels", "edgeLabelSize", "edgeLabelDigits", "showLegend",
+                       "showEdgeLabels", "edgeLabelSize", "edgeLabelDigits", "edgeLabelMin", "showLegend",
                        "legendPosition", "legendTitle")
             opts <- lapply(names, function(n) self$options[[n]])
             names(opts) <- names

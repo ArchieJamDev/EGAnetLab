@@ -1330,8 +1330,8 @@ msgid "Every dimension reappears with exactly the same items in at least %s of s
 msgstr "Cada dimensión reaparece con exactamente los mismos ítems en al menos %s de las muestras."
 
 #: R/texts-net.R
-msgid "Every group is drawn with the same node positions, so edges can be compared directly."
-msgstr "Cada grupo se dibuja con las mismas posiciones de los nodos, así que las aristas se pueden comparar directamente."
+msgid "Every group is drawn with the same node positions and the same scale of edge width and color, so edges can be compared directly."
+msgstr "Cada grupo se dibuja con las mismas posiciones de los nodos y la misma escala de grosor y color de las aristas, así que las aristas se pueden comparar directamente."
 
 #: R/texts.R
 msgid "Every group shows the same item membership as the population (Structure of each group)."
@@ -1458,8 +1458,8 @@ msgid "Gamma 0.25 penalizes extra edges less, so the network keeps more weak edg
 msgstr "Gamma 0.25 penaliza menos las aristas adicionales, así que la red conserva más aristas débiles. Encuentra más aristas verdaderas con muestras moderadas, a costa de algunas falsas más. Infórmela como una elección deliberada, idealmente junto a la red con 0.50."
 
 #: R/texts-net.R
-msgid "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation."
-msgstr "Gamma 0.50 es el valor habitual por defecto (Epskamp y Fried, 2018; ver referencias): el EBIC prefiere con fuerza las redes dispersas, así que casi todas las aristas que conserva son reales, a costa de perder algunas aristas débiles. Es la opción conservadora para interpretar."
+msgid "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references). A higher gamma favors sparser networks; it does not guarantee that the edges kept are true, and some weak edges may be missed. It is the conservative choice for interpretation."
+msgstr "Gamma 0.50 es el valor habitual por defecto (Epskamp y Fried, 2018; ver referencias). Un gamma mayor favorece redes más dispersas; no garantiza que las aristas retenidas sean verdaderas, y algunas aristas débiles pueden perderse. Es la opción conservadora para interpretar."
 
 #: ega/results/cfaBifactorLoadings.columns.title
 msgid "General"
@@ -1494,12 +1494,8 @@ msgid "Global strength differs: %s in %s and %s in %s (%s). In one network the v
 msgstr "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes las variables están, en conjunto, más fuertemente conectadas."
 
 #: R/texts.R
-msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance."
-msgstr "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre los ítems no difiere más allá del azar."
-
-#: R/texts-net.R
-msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance."
-msgstr "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre las variables no difiere más allá del azar."
+msgid "No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."
+msgstr "No se detectó una diferencia en la fuerza global: %s en %s y %s en %s (%s). No detectar una diferencia no demuestra que el nivel general de conexión sea el mismo."
 
 #: R/texts-net.R
 msgid "Graphical lasso, EBIC (gamma = {gamma})"
@@ -4549,3 +4545,27 @@ msgstr "El grupo %s solo se diferencia de %s en mayúsculas o espacios. Si son e
 #: R/texts.R
 msgid "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be)."
 msgstr "Tamaño de la diferencia: S = %s, es decir, el %s%% de la fuerza global más alta. El valor p solo indica si una diferencia así de grande podría aparecer por azar; valore si una diferencia de este tamaño importa en su contexto (con grupos grandes una diferencia pequeña puede ser significativa, y con grupos pequeños una grande puede no serlo)."
+
+#: R/texts.R
+msgid "Left out: %s (fewer than 10 cases)"
+msgstr "Excluido: %s (menos de 10 casos)"
+
+#: R/texts.R
+msgid "Left out: no value in the grouping variable"
+msgstr "Excluidos: sin valor en la variable de agrupación"
+
+#: R/texts.R
+msgid "Total in the analysis"
+msgstr "Total en el análisis"
+
+#: R/texts-net.R
+msgid "CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability)."
+msgstr "CS de %s = %s, menor de .25: el orden de esta medida no es interpretable (Precisión y estabilidad)."
+
+#: R/texts-net.R
+msgid "Cases left out of the group comparison: %d (Size of each group)."
+msgstr "Casos excluidos de la comparación entre grupos: %d (Tamaño de cada grupo)."
+
+#: netanalysis/options/edgeLabelMin.title
+msgid "Label weights from"
+msgstr "Rotular pesos desde"

@@ -199,6 +199,7 @@ test_that("NCT compares the networks of two groups", {
         expect_false(anyNA(edges$asDF$p))
     }
     expect_match(res$nctInterpretation$content, "Size of the difference: S =", fixed = TRUE)
+    expect_match(res$nctInterpretation$content, "No difference in global strength was detected|Global strength differs")
     expect_gt(nrow(res$nctCentralityTable$asDF), 0)
     expect_match(res$nctInterpretation$content, "F", fixed = TRUE)
 })
@@ -316,4 +317,42 @@ test_that("the help source lists every section with its reading guide", {
         expect_true(nzchar(s$title))
         expect_gt(length(s$items), 0)
     }
+})
+
+test_that("the NCT record is runnable code built from the settings the test used", {
+
+    data <- edgeStructureData()
+    data$sex <- rep(c("F", "M"), length.out = nrow(data))
+    data$sex[1:3] <- "f"
+    data$sex <- factor(data$sex)
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, showReport = TRUE)
+
+    record <- res$record$content
+    # Pearson, as the NCT text says, not the correlation of the main network.
+    expect_match(record, "est_nct <- function(x, ...) EGAnet::network.estimation(x, corr = \"pearson\", na.data = \"pairwise\"", fixed = TRUE)
+    expect_match(record, "estimator = est_nct)", fixed = TRUE)
+    expect_match(record, "p.adjust.methods = \"holm\"", fixed = TRUE)
+    expect_match(record, "set.seed(", fixed = TRUE)
+    expect_match(record, "# Groups left out (fewer than 10 cases): f (n = 3)", fixed = TRUE)
+    expect_false(grepl("EGAnetLab ?", record, fixed = TRUE))
+    # The code parses as R.
+    expect_silent(parse(text = record))
+
+    # Rows add up: kept groups, the group left out, the total.
+    sizes <- res$groupSizes$asDF
+    expect_equal(sizes$n[nrow(sizes)], nrow(data))
+    expect_equal(sum(sizes$n[-nrow(sizes)]), nrow(data))
+    # The exclusion reaches the warnings of the key summary.
+    expect_match(res$keySummary$content, "Cases left out of the group comparison: 3", fixed = TRUE)
+})
+
+test_that("edge weight labels skip edges below the threshold", {
+
+    net <- matrix(c(0, 0.30, 0.05, 0.30, 0, 0.20, 0.05, 0.20, 0), 3,
+                  dimnames = list(c("a", "b", "c"), c("a", "b", "c")))
+    plot <- ggplot2::ggplot(data.frame(label = c("a", "b", "c"), x = 1:3, y = 1:3))
+    labelled <- EGAnetLab:::.el_add_edge_labels(plot, net, min = 0.10)
+    layer <- labelled$layers[[length(labelled$layers)]]
+    expect_equal(sort(layer$data$text), c("0.20", "0.30"))
 })

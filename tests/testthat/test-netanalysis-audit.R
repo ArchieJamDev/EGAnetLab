@@ -66,6 +66,7 @@ test_that("the version is the same in DESCRIPTION, 0000.yaml and every analysis"
     version <- unname(read.dcf(repoFile("DESCRIPTION"), fields = "Version")[1, 1])
     module <- yaml::read_yaml(repoFile("jamovi", "0000.yaml"))
     expect_equal(as.character(module$version), version)
+    expect_equal(EGAnetLab:::.el_module_version, version)
     for (a in c("ega", "dynega", "netanalysis")) {
         y <- yaml::read_yaml(repoFile("jamovi", paste0(a, ".a.yaml")))
         expect_equal(as.character(y$version), version, info = a)

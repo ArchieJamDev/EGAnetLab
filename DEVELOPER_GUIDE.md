@@ -847,7 +847,8 @@ Before publishing a new version verify
 
 □ README updated.
 
-□ Version updated.
+□ Version updated (also `.el_module_version` in `R/net-helpers.R`; a test
+  checks it).
 
 □ Tests completed.
 

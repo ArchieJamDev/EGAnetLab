@@ -1312,14 +1312,18 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # invarianza.
                 group_order <- function(x) table(factor(x[!is.na(x)], levels = unique(x[!is.na(x)])))
                 counts <- group_order(g)
+                # Cases with no group are counted before the small groups
+                # are left out, so neither count includes the other.
+                # ES: Los casos sin grupo se cuentan antes de excluir los
+                # grupos pequeños, para que ningún recuento incluya al otro.
+                missing <- sum(is.na(g))
                 dropped <- .el_small_groups(counts, function(key) txt("groups", key))
                 notes <- c(notes, dropped$notes)
                 g[g %in% dropped$small] <- NA
-                if (sum(is.na(g)) > 0)
-                    notes <- c(notes, sprintf(txt("groups", "missing_group"), sum(is.na(g))))
+                if (missing > 0)
+                    notes <- c(notes, sprintf(txt("groups", "missing_group"), missing))
                 counts <- group_order(g)
-                for (i in seq_along(counts))
-                    .el_add_row(sizes, i, list(group = names(counts)[i], n = as.integer(counts[[i]])))
+                .el_group_flow(sizes, counts, dropped, missing, length(g), function(key) txt("groups", key))
                 if (length(counts) < 2) {
                     notes <- c(notes, txt("groups", "need_two"))
                     g <- NULL

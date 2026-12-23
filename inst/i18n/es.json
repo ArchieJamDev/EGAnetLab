@@ -356,6 +356,9 @@
             "CS of %s = %s (Accuracy and stability).": [
                 "CS de %s = %s (Precisión y estabilidad)."
             ],
+            "CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability).": [
+                "CS de %s = %s, menor de .25: el orden de esta medida no es interpretable (Precisión y estabilidad)."
+            ],
             "Case-dropping plot": [
                 "Gráfico de eliminación de casos"
             ],
@@ -364,6 +367,9 @@
             ],
             "Cases dropped": [
                 "Casos eliminados"
+            ],
+            "Cases left out of the group comparison: %d (Size of each group).": [
+                "Casos excluidos de la comparación entre grupos: %d (Tamaño de cada grupo)."
             ],
             "Cases used": [
                 "Casos usados"
@@ -917,8 +923,8 @@
             "Every dimension reappears with exactly the same items in at least %s of samples.": [
                 "Cada dimensión reaparece con exactamente los mismos ítems en al menos %s de las muestras."
             ],
-            "Every group is drawn with the same node positions, so edges can be compared directly.": [
-                "Cada grupo se dibuja con las mismas posiciones de los nodos, así que las aristas se pueden comparar directamente."
+            "Every group is drawn with the same node positions and the same scale of edge width and color, so edges can be compared directly.": [
+                "Cada grupo se dibuja con las mismas posiciones de los nodos y la misma escala de grosor y color de las aristas, así que las aristas se pueden comparar directamente."
             ],
             "Every group shows the same item membership as the population (Structure of each group).": [
                 "Todos los grupos muestran la misma pertenencia de ítems que la población (Estructura de cada grupo)."
@@ -1007,8 +1013,8 @@
             "Gamma 0.25 penalizes extra edges less, so the network keeps more weak edges. It finds more true edges with moderate samples, at the cost of a few more false ones. Report it as a deliberate choice, ideally next to the 0.50 network.": [
                 "Gamma 0.25 penaliza menos las aristas adicionales, así que la red conserva más aristas débiles. Encuentra más aristas verdaderas con muestras moderadas, a costa de algunas falsas más. Infórmela como una elección deliberada, idealmente junto a la red con 0.50."
             ],
-            "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation.": [
-                "Gamma 0.50 es el valor habitual por defecto (Epskamp y Fried, 2018; ver referencias): el EBIC prefiere con fuerza las redes dispersas, así que casi todas las aristas que conserva son reales, a costa de perder algunas aristas débiles. Es la opción conservadora para interpretar."
+            "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references). A higher gamma favors sparser networks; it does not guarantee that the edges kept are true, and some weak edges may be missed. It is the conservative choice for interpretation.": [
+                "Gamma 0.50 es el valor habitual por defecto (Epskamp y Fried, 2018; ver referencias). Un gamma mayor favorece redes más dispersas; no garantiza que las aristas retenidas sean verdaderas, y algunas aristas débiles pueden perderse. Es la opción conservadora para interpretar."
             ],
             "General": [
                 "General"
@@ -1033,12 +1039,6 @@
             ],
             "Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected.": [
                 "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes las variables están, en conjunto, más fuertemente conectadas."
-            ],
-            "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance.": [
-                "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre los ítems no difiere más allá del azar."
-            ],
-            "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance.": [
-                "La fuerza global es similar: %s en %s y %s en %s (%s). El nivel general de conexión entre las variables no difiere más allá del azar."
             ],
             "Graphical lasso, EBIC (gamma = {gamma})": [
                 "Lazo gráfico, EBIC (gamma = {gamma})"
@@ -1358,6 +1358,9 @@
             "Label size": [
                 "Tamaño de etiqueta"
             ],
+            "Label weights from": [
+                "Rotular pesos desde"
+            ],
             "Lag between time points (tau)": [
                 "Retardo entre momentos (tau)"
             ],
@@ -1372,6 +1375,12 @@
             ],
             "Left": [
                 "Izquierda"
+            ],
+            "Left out: %s (fewer than 10 cases)": [
+                "Excluido: %s (menos de 10 casos)"
+            ],
+            "Left out: no value in the grouping variable": [
+                "Excluidos: sin valor en la variable de agrupación"
             ],
             "Legend": [
                 "Leyenda"
@@ -1714,6 +1723,9 @@
             ],
             "No data are available.": [
                 "No hay datos disponibles."
+            ],
+            "No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same.": [
+                "No se detectó una diferencia en la fuerza global: %s en %s y %s en %s (%s). No detectar una diferencia no demuestra que el nivel general de conexión sea el mismo."
             ],
             "No edge differs between the networks at p of .05 or less after the correction.": [
                 "Ninguna arista difiere entre las redes con p de .05 o menor tras la corrección."
@@ -2833,6 +2845,9 @@
             ],
             "Top": [
                 "Arriba"
+            ],
+            "Total in the analysis": [
+                "Total en el análisis"
             ],
             "Total sample": [
                 "Muestra total"

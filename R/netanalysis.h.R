@@ -54,6 +54,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             showEdgeLabels = FALSE,
             edgeLabelSize = 3,
             edgeLabelDigits = 2,
+            edgeLabelMin = 0.1,
             showLegend = TRUE,
             legendPosition = "right",
             legendTitle = "", ...) {
@@ -355,6 +356,12 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 min=1,
                 max=3,
                 default=2)
+            private$..edgeLabelMin <- jmvcore::OptionNumber$new(
+                "edgeLabelMin",
+                edgeLabelMin,
+                min=0,
+                max=1,
+                default=0.1)
             private$..showLegend <- jmvcore::OptionBool$new(
                 "showLegend",
                 showLegend,
@@ -420,6 +427,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
             self$.addOption(private$..showEdgeLabels)
             self$.addOption(private$..edgeLabelSize)
             self$.addOption(private$..edgeLabelDigits)
+            self$.addOption(private$..edgeLabelMin)
             self$.addOption(private$..showLegend)
             self$.addOption(private$..legendPosition)
             self$.addOption(private$..legendTitle)
@@ -472,6 +480,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         showEdgeLabels = function() private$..showEdgeLabels$value,
         edgeLabelSize = function() private$..edgeLabelSize$value,
         edgeLabelDigits = function() private$..edgeLabelDigits$value,
+        edgeLabelMin = function() private$..edgeLabelMin$value,
         showLegend = function() private$..showLegend$value,
         legendPosition = function() private$..legendPosition$value,
         legendTitle = function() private$..legendTitle$value),
@@ -523,6 +532,7 @@ netanalysisOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
         ..showEdgeLabels = NA,
         ..edgeLabelSize = NA,
         ..edgeLabelDigits = NA,
+        ..edgeLabelMin = NA,
         ..showLegend = NA,
         ..legendPosition = NA,
         ..legendTitle = NA)
@@ -688,6 +698,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "showEdgeLabels",
                     "edgeLabelSize",
                     "edgeLabelDigits",
+                    "edgeLabelMin",
                     "showLegend",
                     "legendPosition",
                     "legendTitle")))
@@ -1213,6 +1224,7 @@ netanalysisResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         "showEdgeLabels",
                         "edgeLabelSize",
                         "edgeLabelDigits",
+                        "edgeLabelMin",
                         "showLegend",
                         "legendPosition",
                         "legendTitle"))))
@@ -1309,6 +1321,7 @@ netanalysisBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showEdgeLabels .
 #' @param edgeLabelSize .
 #' @param edgeLabelDigits .
+#' @param edgeLabelMin .
 #' @param showLegend .
 #' @param legendPosition .
 #' @param legendTitle .
@@ -1402,6 +1415,7 @@ netanalysis <- function(
     showEdgeLabels = FALSE,
     edgeLabelSize = 3,
     edgeLabelDigits = 2,
+    edgeLabelMin = 0.1,
     showLegend = TRUE,
     legendPosition = "right",
     legendTitle = "") {
@@ -1469,6 +1483,7 @@ netanalysis <- function(
         showEdgeLabels = showEdgeLabels,
         edgeLabelSize = edgeLabelSize,
         edgeLabelDigits = edgeLabelDigits,
+        edgeLabelMin = edgeLabelMin,
         showLegend = showLegend,
         legendPosition = legendPosition,
         legendTitle = legendTitle)

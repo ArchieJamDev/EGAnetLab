@@ -111,7 +111,13 @@ test_that("small groups are left out with a note", {
 
     expect_match(res$groupStatus$content, "fewer than 10 cases", fixed = TRUE)
     expect_match(res$groupStatus$content, "C (n = 5)", fixed = TRUE)
-    expect_equal(nrow(res$groupSizes$asDF), 2)
+    # Kept groups, the group left out and the total, which add up.
+    sizes <- res$groupSizes$asDF
+    expect_equal(nrow(sizes), 4)
+    expect_match(sizes$group[3], "Left out: C", fixed = TRUE)
+    expect_equal(sizes$n[4], sum(sizes$n[1:3]))
+    # The cases of the group left out are not counted as cases with no group.
+    expect_false(grepl("no value in the grouping variable", res$groupStatus$content, fixed = TRUE))
 })
 
 test_that("a small group that differs from another only in capitals is flagged as a likely typo", {

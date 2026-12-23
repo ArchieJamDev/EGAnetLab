@@ -1330,7 +1330,7 @@ msgid "Every dimension reappears with exactly the same items in at least %s of s
 msgstr ""
 
 #: R/texts-net.R
-msgid "Every group is drawn with the same node positions, so edges can be compared directly."
+msgid "Every group is drawn with the same node positions and the same scale of edge width and color, so edges can be compared directly."
 msgstr ""
 
 #: R/texts.R
@@ -1458,7 +1458,7 @@ msgid "Gamma 0.25 penalizes extra edges less, so the network keeps more weak edg
 msgstr ""
 
 #: R/texts-net.R
-msgid "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references): EBIC strongly prefers sparse networks, so almost every edge it keeps is real, at the cost of missing some weak edges. It is the conservative choice for interpretation."
+msgid "Gamma 0.50 is the usual default (Epskamp & Fried, 2018; see references). A higher gamma favors sparser networks; it does not guarantee that the edges kept are true, and some weak edges may be missed. It is the conservative choice for interpretation."
 msgstr ""
 
 #: ega/results/cfaBifactorLoadings.columns.title
@@ -1494,11 +1494,7 @@ msgid "Global strength differs: %s in %s and %s in %s (%s). In one network the v
 msgstr ""
 
 #: R/texts.R
-msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the items does not differ beyond chance."
-msgstr ""
-
-#: R/texts-net.R
-msgid "Global strength is similar: %s in %s and %s in %s (%s). The overall level of connection among the variables does not differ beyond chance."
+msgid "No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."
 msgstr ""
 
 #: R/texts-net.R
@@ -4548,4 +4544,28 @@ msgstr ""
 
 #: R/texts.R
 msgid "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be)."
+msgstr ""
+
+#: R/texts.R
+msgid "Left out: %s (fewer than 10 cases)"
+msgstr ""
+
+#: R/texts.R
+msgid "Left out: no value in the grouping variable"
+msgstr ""
+
+#: R/texts.R
+msgid "Total in the analysis"
+msgstr ""
+
+#: R/texts-net.R
+msgid "CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability)."
+msgstr ""
+
+#: R/texts-net.R
+msgid "Cases left out of the group comparison: %d (Size of each group)."
+msgstr ""
+
+#: netanalysis/options/edgeLabelMin.title
+msgid "Label weights from"
 msgstr ""

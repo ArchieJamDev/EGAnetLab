@@ -1,7 +1,8 @@
 # EGAnetLab (development version)
 
 Fixes to the report of the **Network Comparison Test** (EGA and
-Psychological Network Analysis). No result changes.
+Psychological Network Analysis) and to Psychological Network Analysis.
+No estimated result changes.
 
 * The notice on groups left out for having fewer than 10 cases now gives
   the size of each one, and flags a group whose label differs from another
@@ -13,6 +14,27 @@ Psychological Network Analysis). No result changes.
 * The interpretation of global strength now gives the size of the
   difference (S, and S as a percentage of the higher global strength), so
   the result is not read from the p value alone.
+* **Network Comparison Test record.** The reproducibility record of
+  Psychological Network Analysis now holds runnable code for the test,
+  built from the settings it used: its own estimator (Pearson unless "Same
+  as the network" is chosen; the record used to show the network's
+  correlation), the data of each comparison, the groups left out,
+  permutations, seed and correction. The version of EGAnetLab no longer
+  shows as "?" in jamovi.
+* **Case count.** The cases of a group left out for having fewer than 10
+  cases were also counted as cases with no group. Fixed; the group sizes
+  table now lists the groups left out, the cases with no group and the
+  total, so the rows add up to the cases of the analysis.
+* **Key findings.** A CS coefficient below .25 and cases left out of the
+  group comparison now appear under Warnings.
+* **Wording.** A global strength difference that is not significant now
+  reads "No difference in global strength was detected" instead of
+  "Global strength is similar"; the explanation of EBIC gamma 0.50 no
+  longer says that almost every edge kept is real.
+* **Plots.** New option *Label weights from* (default 0.10): with edge
+  weights shown, weaker edges keep their line but get no label. The note
+  of the group networks says that they share node positions and the scale
+  of edge width and color.
 
 # EGAnetLab 1.1.0 (released 2026-12-21)
 

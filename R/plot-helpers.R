@@ -143,7 +143,8 @@
     if (isTRUE(opt("showEdgeLabels", FALSE)))
         plot <- .el_add_edge_labels(plot, network,
                                     size = as.numeric(opt("edgeLabelSize", 3)),
-                                    digits = as.integer(opt("edgeLabelDigits", 2)))
+                                    digits = as.integer(opt("edgeLabelDigits", 2)),
+                                    min = suppressWarnings(as.numeric(opt("edgeLabelMin", 0))))
 
     if (isTRUE(opt("showLegend", TRUE))) {
         plot <- plot + ggplot2::theme(legend.position = opt("legendPosition", "right"))
@@ -159,7 +160,8 @@
 #
 # Input: plot - a ggnet2-based ggplot whose $data holds one row per node
 #   with columns label, x and y; network - the plotted weight matrix (with
-#   dimnames); size, digits - label size and decimals.
+#   dimnames); size, digits - label size and decimals; min - smallest
+#   absolute weight that gets a label.
 # Output: the plot with one label per non-zero edge at the edge's midpoint.
 #
 # Nodes are matched by name, so the row order EGAnet uses internally (it
@@ -167,7 +169,7 @@
 # ES: Los nodos se emparejan por nombre, así que el orden interno de filas
 # que usa EGAnet (ordena los nodos por comunidad) no importa.
 # -----------------------------------------------------------------------------
-.el_add_edge_labels <- function(plot, network, size = 3, digits = 2) {
+.el_add_edge_labels <- function(plot, network, size = 3, digits = 2, min = 0) {
 
     nodes <- plot$data
     if (is.null(nodes) || !all(c("label", "x", "y") %in% names(nodes)))
@@ -177,7 +179,10 @@
     if (is.null(names))
         return(plot)
 
-    upper <- which(upper.tri(network) & network != 0, arr.ind = TRUE)
+    # Edges weaker than min keep their line but get no label.
+    # ES: Las aristas más débiles que min conservan su línea sin etiqueta.
+    if (is.na(min)) min <- 0
+    upper <- which(upper.tri(network) & network != 0 & abs(network) >= min, arr.ind = TRUE)
     if (nrow(upper) == 0)
         return(plot)
 
