@@ -2231,6 +2231,9 @@
             "Size of each group": [
                 "Tamaño de cada grupo"
             ],
+            "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be).": [
+                "Tamaño de la diferencia: S = %s, es decir, el %s%% de la fuerza global más alta. El valor p solo indica si una diferencia así de grande podría aparecer por azar; valore si una diferencia de este tamaño importa en su contexto (con grupos grandes una diferencia pequeña puede ser significativa, y con grupos pequeños una grande puede no serlo)."
+            ],
             "Small to moderate": [
                 "Pequeña a moderada"
             ],
@@ -2530,6 +2533,9 @@
             ],
             "The graphical lasso shrinks weak partial correlations to exactly zero, and the extended Bayesian information criterion (EBIC) chooses how much to shrink, so only the edges supported by the data remain.": [
                 "El lazo gráfico reduce a exactamente cero las correlaciones parciales débiles, y el criterio de información bayesiano extendido (EBIC) elige cuánto reducir, así que solo quedan las aristas que los datos respaldan."
+            ],
+            "The group %s differs from %s only in capital letters or spaces. If they are the same group, correct the label in the data so that its cases join that group.": [
+                "El grupo %s solo se diferencia de %s en mayúsculas o espacios. Si son el mismo grupo, corrija la etiqueta en los datos para que sus casos se sumen a ese grupo."
             ],
             "The grouping variable has %d groups, so every pair of groups is compared separately. With many pairs, some differences will appear by chance: focus on differences that repeat across pairs or that survive the correction for multiple tests.": [
                 "La variable de agrupación tiene %d grupos, así que cada par de grupos se compara por separado. Con muchos pares, algunas diferencias aparecerán por azar: céntrese en las diferencias que se repiten entre pares o que se mantienen tras la corrección por pruebas múltiples."

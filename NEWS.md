@@ -1,3 +1,19 @@
+# EGAnetLab (development version)
+
+Fixes to the report of the **Network Comparison Test** (EGA and
+Psychological Network Analysis). No result changes.
+
+* The notice on groups left out for having fewer than 10 cases now gives
+  the size of each one, and flags a group whose label differs from another
+  only in capitals or spaces (for example, "MUjer" next to "Mujer"), which
+  is usually a typo in the data.
+* When no edge differs after the correction, the **Edges that differ**
+  table no longer shows a row of empty cells (NaN): it stays empty, with a
+  note that says no edge differs.
+* The interpretation of global strength now gives the size of the
+  difference (S, and S as a percentage of the higher global strength), so
+  the result is not read from the p value alone.
+
 # EGAnetLab 1.1.0 (released 2026-12-21)
 
 A new analysis, **Psychological Network Analysis**, in the new

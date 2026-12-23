@@ -1312,11 +1312,9 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # invarianza.
                 group_order <- function(x) table(factor(x[!is.na(x)], levels = unique(x[!is.na(x)])))
                 counts <- group_order(g)
-                small <- names(counts)[counts < 10]
-                if (length(small) > 0) {
-                    notes <- c(notes, sprintf(txt("groups", "small_dropped"), paste(small, collapse = ", ")))
-                    g[g %in% small] <- NA
-                }
+                dropped <- .el_small_groups(counts, function(key) txt("groups", key))
+                notes <- c(notes, dropped$notes)
+                g[g %in% dropped$small] <- NA
                 if (sum(is.na(g)) > 0)
                     notes <- c(notes, sprintf(txt("groups", "missing_group"), sum(is.na(g))))
                 counts <- group_order(g)
@@ -1649,7 +1647,8 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             paragraphs <- c(paragraphs, sprintf(
                 txt("nct", if (isTRUE(v$S_p <= 0.05)) "interp_S_sig" else "interp_S_ns"),
                 .el_fmt_num(v$strength[1], 2), cmp$names[1], .el_fmt_num(v$strength[2], 2), cmp$names[2],
-                .el_fmt_p(v$S_p)))
+                .el_fmt_p(v$S_p)),
+                .el_nct_s_size(v, txt("nct", "S_size")))
             m_sig <- isTRUE(v$M_p <= 0.05)
             s_sig <- isTRUE(v$S_p <= 0.05)
             pair_label <- paste(cmp$names, collapse = " / ")
@@ -1729,9 +1728,13 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 k <- counts$k; ke <- counts$ke; kc <- counts$kc
                 paragraphs <- c(paragraphs, private$.interpretNCTComparison(cmp, v, counts$n_edges, counts$n_cen, txt))
             }
+            # With no edge left after the correction, the table stays empty
+            # and a note says why (a row of blank number cells shows NaN).
+            # ES: Si ninguna arista queda tras la corrección, la tabla queda
+            # vacía y una nota dice por qué (una fila de celdas numéricas en
+            # blanco se ve como NaN).
             if (isTRUE(o$nctEdges) && ke == 0)
-                .el_add_row(edge_table, 1, list(edge = txt("nct", "no_edges_note"),
-                                                 w1 = "", w2 = "", diff = "", p = ""))
+                edge_table$setNote("none", txt("nct", "no_edges_note"))
             if (length(comps) == 1) {
                 global$getColumn("pair")$setVisible(FALSE)
                 edge_table$getColumn("pair")$setVisible(FALSE)

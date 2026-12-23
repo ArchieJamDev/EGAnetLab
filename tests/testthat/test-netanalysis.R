@@ -190,7 +190,15 @@ test_that("NCT compares the networks of two groups", {
     expect_equal(nrow(global), 2)
     expect_true(is.numeric(global$p))
     expect_true(all(global$p > 0 & global$p <= 1))
-    expect_gt(nrow(res$nctEdgeTable$asDF), 0)
+    # Edge rows only for edges that differ; with none, a note says so
+    # instead of a row of empty cells (NaN).
+    edges <- res$nctEdgeTable
+    if (edges$rowCount == 0) {
+        expect_match(edges$notes$none$note, "No edge differs", fixed = TRUE)
+    } else {
+        expect_false(anyNA(edges$asDF$p))
+    }
+    expect_match(res$nctInterpretation$content, "Size of the difference: S =", fixed = TRUE)
     expect_gt(nrow(res$nctCentralityTable$asDF), 0)
     expect_match(res$nctInterpretation$content, "F", fixed = TRUE)
 })

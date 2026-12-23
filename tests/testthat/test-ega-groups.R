@@ -110,7 +110,33 @@ test_that("small groups are left out with a note", {
                           runInvariance = TRUE, invIter = 100)
 
     expect_match(res$groupStatus$content, "fewer than 10 cases", fixed = TRUE)
+    expect_match(res$groupStatus$content, "C (n = 5)", fixed = TRUE)
     expect_equal(nrow(res$groupSizes$asDF), 2)
+})
+
+test_that("a small group that differs from another only in capitals is flagged as a likely typo", {
+
+    counts <- table(factor(c(rep("Mujer", 257), rep("MUjer", 3), rep("Hombre", 200)),
+                           levels = c("Mujer", "MUjer", "Hombre")))
+    texts <- list(small_dropped = "Left out: %s.", typo_hint = "%s differs from %s only in capital letters.")
+    out <- EGAnetLab:::.el_small_groups(counts, function(key) texts[[key]])
+    expect_equal(out$small, "MUjer")
+    expect_match(out$notes[1], "MUjer (n = 3)", fixed = TRUE)
+    expect_length(out$notes, 2)
+    expect_match(out$notes[2], "MUjer differs from Mujer only in capital letters", fixed = TRUE)
+
+    none <- EGAnetLab:::.el_small_groups(table(c(rep("a", 20), rep("b", 20))),
+                                         function(key) texts[[key]])
+    expect_length(none$small, 0)
+    expect_length(none$notes, 0)
+})
+
+test_that("the size of the global strength difference is reported", {
+
+    v <- list(strength = c(4, 5), S = 1)
+    out <- EGAnetLab:::.el_nct_s_size(v, "S = %s, that is, %s%% of the higher global strength.")
+    expect_equal(out, "S = 1.00, that is, 20% of the higher global strength.")
+    expect_null(EGAnetLab:::.el_nct_s_size(list(strength = c(0, 0), S = 0), "%s %s"))
 })
 
 test_that("NCT compares two independent groups", {
@@ -126,6 +152,14 @@ test_that("NCT compares two independent groups", {
     expect_equal(nrow(res$nctCentralityTable$asDF), 24)
     expect_match(res$nctStatus$content, "van Borkulo", fixed = TRUE)
     expect_match(res$nctInterpretation$content, "n = 150", fixed = TRUE)
+    expect_match(res$nctInterpretation$content, "Size of the difference: S =", fixed = TRUE)
+    # Edge rows only for edges that differ; with none, a note says so.
+    edges <- res$nctEdgeTable
+    if (edges$rowCount == 0) {
+        expect_match(edges$notes$none$note, "No edge differs", fixed = TRUE)
+    } else {
+        expect_false(anyNA(edges$asDF$p))
+    }
 })
 
 test_that("NCT compares the same people measured twice", {

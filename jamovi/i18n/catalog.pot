@@ -4541,3 +4541,11 @@ msgstr ""
 #: ega/results/cfaCompareMore.columns.title
 msgid "χ²/df"
 msgstr ""
+
+#: R/texts.R
+msgid "The group %s differs from %s only in capital letters or spaces. If they are the same group, correct the label in the data so that its cases join that group."
+msgstr ""
+
+#: R/texts.R
+msgid "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be)."
+msgstr ""

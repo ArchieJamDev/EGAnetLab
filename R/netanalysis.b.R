@@ -647,11 +647,9 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 g <- .el_group_vector(self$data, rownames(prep$data), o$group)
                 order_counts <- function(x) table(factor(x[!is.na(x)], levels = unique(x[!is.na(x)])))
                 counts <- order_counts(g)
-                small <- names(counts)[counts < 10]
-                if (length(small) > 0) {
-                    notes <- c(notes, sprintf(etxt("groups", "small_dropped"), paste(small, collapse = ", ")))
-                    g[g %in% small] <- NA
-                }
+                dropped <- .el_small_groups(counts, function(key) etxt("groups", key))
+                notes <- c(notes, dropped$notes)
+                g[g %in% dropped$small] <- NA
                 if (sum(is.na(g)) > 0)
                     notes <- c(notes, sprintf(etxt("groups", "missing_group"), sum(is.na(g))))
                 counts <- order_counts(g)
@@ -779,9 +777,13 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 k <- counts$k; ke <- counts$ke; kc <- counts$kc
                 paragraphs <- c(paragraphs, private$.interpretNCT(cmp, v, counts, txt))
             }
+            # With no edge left after the correction, the table stays empty
+            # and a note says why (a row of blank number cells shows NaN).
+            # ES: Si ninguna arista queda tras la corrección, la tabla queda
+            # vacía y una nota dice por qué (una fila de celdas numéricas en
+            # blanco se ve como NaN).
             if (isTRUE(o$nctEdges) && ke == 0)
-                .el_add_row(edge_table, 1, list(pair = "", edge = etxt("nct", "no_edges_note"), w1 = NA,
-                                                 w2 = NA, diff = NA, p = NA))
+                edge_table$setNote("none", etxt("nct", "no_edges_note"))
             if (length(comps) == 1) {
                 for (t in list(global, edge_table, cen_table)) t$getColumn("pair")$setVisible(FALSE)
                 global$getColumn("value1")$setTitle(comps[[1]]$names[1])
@@ -844,7 +846,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 sprintf(txt("nct", if (m_sig) "interp_M_sig" else "interp_M_ns"), .el_fmt_num(v$M, 3), .el_fmt_p(v$M_p)),
                 sprintf(txt("nct", if (s_sig) "interp_S_sig" else "interp_S_ns"),
                         .el_fmt_num(v$strength[1], 2), cmp$names[1], .el_fmt_num(v$strength[2], 2), cmp$names[2],
-                        .el_fmt_p(v$S_p)))
+                        .el_fmt_p(v$S_p)),
+                .el_nct_s_size(v, etxt("nct", "S_size")))
             pair_label <- paste(cmp$names, collapse = " / ")
             private$.addKey("findings", if (!m_sig && !s_sig) sprintf(txt("key", "nct_same"), pair_label)
                 else sprintf(txt("key", "nct_diff"), pair_label,

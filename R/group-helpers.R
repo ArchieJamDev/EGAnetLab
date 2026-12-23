@@ -47,6 +47,57 @@
 }
 
 # -----------------------------------------------------------------------------
+# .el_small_groups()
+#
+# Input: counts - table of cases per group; text - function(key) returning
+#   the "groups" text for that key.
+# Output: list(small = labels of the groups with fewer than 10 cases, notes =
+#   the notice, with the size of each dropped group, plus a hint for each
+#   dropped label that equals a kept one but for capitals or spaces (often a
+#   typo in the data, such as "MUjer" next to "Mujer").
+# ES: Salida: list(small = etiquetas de los grupos con menos de 10 casos,
+#   notes = el aviso, con el tamaño de cada grupo excluido, más una pista
+#   por cada etiqueta excluida que coincide con una conservada salvo por
+#   mayúsculas o espacios (a menudo una errata en los datos, como "MUjer"
+#   junto a "Mujer").
+# -----------------------------------------------------------------------------
+.el_small_groups <- function(counts, text) {
+
+    small <- names(counts)[counts < 10]
+    if (length(small) == 0)
+        return(list(small = character(0), notes = character(0)))
+    kept <- setdiff(names(counts), small)
+    sizes <- vapply(small, function(s) sprintf("%s (n = %d)", s, as.integer(counts[[s]])), "")
+    notes <- sprintf(text("small_dropped"), paste(sizes, collapse = ", "))
+    simplify <- function(x) tolower(gsub("[[:space:]]+", "", x))
+    for (s in small) {
+        twin <- kept[simplify(kept) == simplify(s)]
+        if (length(twin) > 0)
+            notes <- c(notes, sprintf(text("typo_hint"), s, twin[1]))
+    }
+    list(small = small, notes = notes)
+}
+
+# -----------------------------------------------------------------------------
+# .el_nct_s_size()
+#
+# Input: v - the summary of one NCT comparison (strength, S); template - the
+#   "S_size" text.
+# Output: a sentence with S and its size relative to the higher global
+#   strength, or NULL when it cannot be computed.
+# ES: Salida: una frase con S y su tamaño relativo a la fuerza global más
+#   alta, o NULL cuando no se puede calcular.
+# -----------------------------------------------------------------------------
+.el_nct_s_size <- function(v, template) {
+
+    top <- suppressWarnings(max(abs(as.numeric(v$strength))))
+    S <- abs(as.numeric(v$S)[1])
+    if (length(S) == 0 || !is.finite(S) || !is.finite(top) || top <= 0)
+        return(NULL)
+    sprintf(template, .el_fmt_num(S, 2), formatC(100 * S / top, format = "f", digits = 0))
+}
+
+# -----------------------------------------------------------------------------
 # .el_nct()
 #
 # Input: d1, d2 - item data frames of the two groups (same columns); paired -
