@@ -278,7 +278,7 @@ file.
 ### From a release (recommended)
 
 1. Download the latest `EGAnetLab_x.y.z.jmo` (currently
-   [v1.1.0](https://github.com/ArchieJamDev/EGAnetLab/releases/tag/v1.1.0)) from
+   [v1.1.1](https://github.com/ArchieJamDev/EGAnetLab/releases/tag/v1.1.1)) from
    [Releases](https://github.com/ArchieJamDev/EGAnetLab/releases).
 2. In jamovi, open the **⋮** menu (top right) → **Modules** →
    **Install from file**, and choose the `.jmo` file.
@@ -442,7 +442,7 @@ aristas y leyenda) y usan paletas aptas para daltonismo.
 EGAnetLab está en la Biblioteca oficial de jamovi (**⋮** → **Modules** →
 **jamovi library**). La Biblioteca puede tener una versión anterior a la
 última publicada; para tener la última versión, descargue el archivo
-`.jmo` (actualmente la v1.1.0) desde
+`.jmo` (actualmente la v1.1.1) desde
 [Releases](https://github.com/ArchieJamDev/EGAnetLab/releases) y, en jamovi,
 use **⋮** → **Modules** → **Install from file**.
 
