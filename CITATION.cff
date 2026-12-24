@@ -48,6 +48,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25507080"
     description: "Version 1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25601522"
+    description: "Version 1.1.1"
 repository-code: "https://github.com/ArchieJamDev/EGAnetLab"
 license: "GPL-3.0-only"
 version: "1.1.1"

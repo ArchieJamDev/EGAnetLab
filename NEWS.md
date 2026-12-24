@@ -4,6 +4,9 @@ Fixes to the report of the **Network Comparison Test** (EGA and
 Psychological Network Analysis) and to Psychological Network Analysis.
 No estimated result changes.
 
+* Archived in Zenodo: version DOI
+  [10.5281/zenodo.25601522](https://doi.org/10.5281/zenodo.25601522).
+
 **jamovi's audit of 1.1.0 (2026-12-22).**
 
 * **Report paragraph.** The NCT sentence appears only when at least one
