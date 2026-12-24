@@ -50,8 +50,8 @@ identifiers:
     description: "Version 1.1.0"
 repository-code: "https://github.com/ArchieJamDev/EGAnetLab"
 license: "GPL-3.0-only"
-version: "1.1.0"
-date-released: "2026-12-21"
+version: "1.1.1"
+date-released: "2026-12-24"
 abstract: >
   EGAnetLab is an open-source jamovi module that brings the network
   psychometrics methods of the EGAnet R package to jamovi, pairing every

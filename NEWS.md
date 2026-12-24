@@ -1,4 +1,4 @@
-# EGAnetLab (development version)
+# EGAnetLab 1.1.1 (released 2026-12-24)
 
 Fixes to the report of the **Network Comparison Test** (EGA and
 Psychological Network Analysis) and to Psychological Network Analysis.

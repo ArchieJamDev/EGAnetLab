@@ -559,4 +559,4 @@
 
 # Version of EGAnetLab; a test keeps it equal to DESCRIPTION.
 # ES: Versión de EGAnetLab; una prueba la mantiene igual a DESCRIPTION.
-.el_module_version <- "1.1.0"
+.el_module_version <- "1.1.1"
