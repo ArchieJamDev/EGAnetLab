@@ -92,13 +92,14 @@ Open **⋮ › Open › Data Library › EGAnet Lab › Depressive symptoms, CES
 2. Move the 11 symptoms to **Variables**. The network, the centrality table
    and the report appear at once with the defaults (automatic correlation,
    pairwise missing values, EBIC gamma 0.50).
-3. In **Node Groups**, add four groups and drag the symptoms into them:
+3. Under **Bridge centrality**, below *Centrality of each variable* at the
+   top, choose **Declared node groups**. This enables the **Node Groups**
+   box.
+4. In **Node Groups**, add four groups and drag the symptoms into them:
    *Depressed affect* (`depr`, `lonely`, `sad`), *Positive affect*
    (`happy`, `enjoy`), *Somatic* (`effort`, `sleep`, `appet`, `getgo`) and
    *Interpersonal* (`unfr`, `dislike`). These are the four classic CES-D
    factors.
-4. Under **Estimation › Bridge centrality**, choose **Declared node
-   groups**.
 5. Tick **Accuracy and stability (bootstrap)** at the top. Leave 1000 samples of each
    kind and seed 2026. With 11 variables and 515 cases this takes about a
    minute.
@@ -261,11 +262,11 @@ table.
 
 | Box | Option | Default | When to change it |
 |---|---|---|---|
+| Top of the panel | Bridge centrality | None | Declared node groups (theory-based; enables Node Groups) or Detected (Walktrap, as in EGA) |
 | Variables | Node Groups | none | To declare groups of variables (for example, symptoms of two disorders) for bridge centrality |
 | Estimation | Correlation | Automatic | Pearson for continuous data and speed; Spearman for skewed continuous data |
 | Estimation | Missing values | Pairwise | Listwise when cases with missing values differ systematically and enough complete cases remain |
 | Estimation | EBIC gamma | 0.50 | 0.25 keeps more weak edges (moderate samples, exploratory aims); 0 (BIC) gives the densest network |
-| Estimation | Bridge centrality | None | Declared node groups (theory-based) or Detected (Walktrap, as in EGA) |
 | Centrality | Standardized values (z) | On | Off to report raw sums |
 | Accuracy and Stability | Samples resampling / dropping cases | 1000 / 1000 | More for publication-grade CS near the .25 / .50 cut-offs; fewer only to try the analysis |
 | Accuracy and Stability | Difference tests | Off | On to test which variables or edges differ (exploratory) |
@@ -283,6 +284,7 @@ table.
 | Variables with only two values | Read the network as approximate; an Ising model is the dedicated model for binary data |
 | Fewer than about 10 cases per variable | Run Accuracy and stability before reading centrality; consider fewer variables |
 | Bridge centrality needs at least two groups | Declare a second group or choose Detected |
+| Variables in a node group but not in Variables | Add them to Variables, or remove them from the group |
 | Variables not placed in any declared group | They form the group "Not assigned"; place them if they belong to a declared group |
 | No groups to compare (NCT) | Add a grouping variable with two groups of 10 or more cases, or a second measurement |
 | A constant variable, or one with fewer than two observed values | The analysis stops and names it: remove it from Variables |
@@ -372,12 +374,14 @@ marcha).
 2. Pase los 11 síntomas a **Variables**. La red, la tabla de centralidad y
    el informe aparecen enseguida con los valores por defecto (correlación
    automática, perdidos por pares, gamma del EBIC 0.50).
-3. En **Node Groups**, añada cuatro grupos y arrastre los síntomas:
+3. En **Bridge centrality**, debajo de *Centrality of each variable* en la
+   parte superior, elija **Declared node groups**. Así se activa la caja
+   **Node Groups**.
+4. En **Node Groups**, añada cuatro grupos y arrastre los síntomas:
    *Depressed affect* (`depr`, `lonely`, `sad`), *Positive affect*
    (`happy`, `enjoy`), *Somatic* (`effort`, `sleep`, `appet`, `getgo`) e
    *Interpersonal* (`unfr`, `dislike`), los cuatro factores clásicos de la
    CES-D.
-4. En **Estimation › Bridge centrality**, elija **Declared node groups**.
 5. Marque **Accuracy and stability (bootstrap)** arriba. Deje 1000 muestras de cada
    tipo y la semilla 2026. Con 11 variables y 515 casos tarda alrededor de
    un minuto.

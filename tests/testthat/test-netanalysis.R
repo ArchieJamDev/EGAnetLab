@@ -332,7 +332,13 @@ test_that("the NCT record is runnable code built from the settings the test used
     # Pearson, as the NCT text says, not the correlation of the main network.
     expect_match(record, "est_nct <- function(x, ...) EGAnet::network.estimation(x, corr = \"pearson\", na.data = \"pairwise\"", fixed = TRUE)
     expect_match(record, "estimator = est_nct)", fixed = TRUE)
-    expect_match(record, "p.adjust.methods = \"holm\"", fixed = TRUE)
+    # NCT() runs without correction; the record says the correction is
+    # applied once to the pooled p values.
+    # ES: NCT() se ejecuta sin corrección; el registro dice que la corrección
+    # se aplica una vez a los valores p reunidos.
+    expect_match(record, "p.adjust.methods = \"none\"", fixed = TRUE)
+    expect_match(record, "stats::p.adjust(p, method = \"holm\")", fixed = TRUE)
+    expect_match(record, "complete cases only", fixed = TRUE)
     expect_match(record, "set.seed(", fixed = TRUE)
     expect_match(record, "# Groups left out (fewer than 10 cases): f (n = 3)", fixed = TRUE)
     expect_false(grepl("EGAnetLab ?", record, fixed = TRUE))
@@ -355,4 +361,77 @@ test_that("edge weight labels skip edges below the threshold", {
     labelled <- EGAnetLab:::.el_add_edge_labels(plot, net, min = 0.10)
     layer <- labelled$layers[[length(labelled$layers)]]
     expect_equal(sort(layer$data$text), c("0.20", "0.30"))
+})
+
+test_that("the report mentions the NCT only when a comparison ran", {
+
+    data <- edgeStructureData()
+    # Ticked, but no grouping variable: nothing is compared.
+    # ES: Marcada, pero sin variable de agrupación: no se compara nada.
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, showReport = TRUE)
+    expect_false(grepl("Network Comparison Test", res$report$content, fixed = TRUE))
+    expect_false(grepl("NCT", res$record$content, fixed = TRUE))
+})
+
+test_that("the report gives the NCT's own estimator, complete cases, group sizes and correction", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, showReport = TRUE)
+    report <- res$report$content
+    n <- table(data$sex)
+    expect_match(report, "on Pearson correlations, using only the cases with complete data", fixed = TRUE)
+    expect_match(report, sprintf("F (n = %d) and M (n = %d)", n[["F"]], n[["M"]]), fixed = TRUE)
+    expect_match(report, "single edges were tested with the Holm correction", fixed = TRUE)
+
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  showReport = TRUE)
+    expect_false(grepl("correction for multiple tests", res$report$content, fixed = TRUE))
+})
+
+test_that("a failed NCT shows its own error unless it is a variable with no variation", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    local_mocked_bindings(.el_net_nct = function(...)
+        list(value = NULL, error = "a made-up failure", warnings = character(0)),
+        .package = "EGAnetLab")
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  showReport = TRUE)
+    text <- res$nctInterpretation$content
+    expect_match(text, "a made-up failure", fixed = TRUE)
+    expect_false(grepl("no variation", text, fixed = TRUE))
+    # No comparison ran: neither the report nor the record mention the NCT.
+    # ES: No se ejecutó ninguna comparación: ni el informe ni el registro
+    # mencionan el NCT.
+    expect_false(grepl("Network Comparison Test", res$report$content, fixed = TRUE))
+    expect_false(grepl("NCT", res$record$content, fixed = TRUE))
+})
+
+test_that("variables in a node group but not in Variables are named", {
+
+    data <- edgeStructureData()
+    data$extra <- data$item1
+    groups <- list(list(label = "A", vars = c("item1", "item2", "extra")),
+                   list(label = "B", vars = c("item3", "item4")))
+    res <- runNet(data, communities = "declared", nodeGroups = groups)
+    expect_match(noticeText(res), "not in Variables, so they are not used: extra", fixed = TRUE)
+
+    res <- runNet(data, communities = "declared",
+                  nodeGroups = list(list(label = "A", vars = c("extra"))))
+    text <- noticeText(res)
+    expect_match(text, "not used: extra", fixed = TRUE)
+    expect_false(grepl("no variable was placed in a group", text, fixed = TRUE))
+})
+
+test_that("the binary-variables notice mentions tetrachoric correlations only for the automatic choice", {
+
+    data <- edgeStructureData()
+    data$item1 <- as.numeric(data$item1 > stats::median(data$item1))
+    auto <- noticeText(runNet(data, runCentrality = FALSE))
+    expect_match(auto, "tetrachoric", fixed = TRUE)
+    pearson <- noticeText(runNet(data, runCentrality = FALSE, corr = "pearson"))
+    expect_match(pearson, "Variables with only two values (item1)", fixed = TRUE)
+    expect_false(grepl("tetrachoric", pearson, fixed = TRUE))
 })

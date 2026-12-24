@@ -82,6 +82,15 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
         # con los mismos ajustes que usó la prueba (NULL sin ella).
         .nctRecord = NULL,
 
+        # Comparisons of the Network Comparison Test that ran in this run,
+        # with the correlation the test used; the report paragraph describes
+        # only these (empty list when none ran).
+        # ES: Comparaciones del NCT que se ejecutaron en esta ejecución, con
+        # la correlación que usó la prueba; el párrafo del informe describe
+        # solo estas (lista vacía si no se ejecutó ninguna).
+        .nctDone = list(),
+        .nctCorr = NULL,
+
         # ---------------------------------------------------------------------
         # Rows whose labels are known before anything is computed.
         # ES: Filas cuyas etiquetas se conocen antes de calcular nada.
@@ -131,6 +140,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             private$.key <- list(findings = character(0), uncertain = character(0), warnings = character(0))
             private$.cs <- NULL
             private$.nctRecord <- NULL
+            private$.nctDone <- list()
+            private$.nctCorr <- NULL
 
             prep <- private$.prepare(txt)
             gamma <- .el_net_gamma(o$gamma)
@@ -202,8 +213,14 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             if (is.null(g))
                 return(list(groups = NULL, n = 0L, notes = notes))
             if (identical(o$communities, "declared")) {
+                # Variables dragged into a group but not into Variables are
+                # not analyzed; the notice names them.
+                # ES: Las variables arrastradas a un grupo pero no a Variables
+                # no se analizan; el aviso las nombra.
+                if (length(g$unknown) > 0)
+                    notes <- c(notes, sprintf(txt("net", "group_unknown"), paste(g$unknown, collapse = ", ")))
                 if (length(g$unassigned) == length(items)) {
-                    notes <- c(notes, txt("net", "group_none"))
+                    notes <- c(notes, txt("net", if (length(g$unknown) > 0) "group_none_vars" else "group_none"))
                     return(list(groups = NULL, n = 0L, notes = notes))
                 }
                 if (length(g$unassigned) > 0)
@@ -226,7 +243,12 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             categories <- vapply(prep$data, function(x) length(unique(x[!is.na(x)])), numeric(1))
             binary <- names(categories)[categories == 2]
             if (length(binary) > 0) {
-                notes <- c(notes, sprintf(txt("net", "binary"), paste(binary, collapse = ", ")))
+                # The tetrachoric sentence applies only to the automatic
+                # correlation.
+                # ES: La frase de las tetracóricas solo vale para la
+                # correlación automática.
+                key <- if (identical(self$options$corr, "auto")) "binary" else "binary_other"
+                notes <- c(notes, sprintf(txt("net", key), paste(binary, collapse = ", ")))
                 private$.addKey("warnings", txt("key", "binary"))
             }
             p <- ncol(prep$data)
@@ -763,7 +785,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             corr <- if (identical(o$nctCorr, "same")) o$corr else "pearson"
             estimator <- .el_net_estimator(corr, "pairwise", gamma)
-            private$.nctRecord <- private$.nctRecordLines(comps, corr, gamma, gr$dropped)
+            done <- list()
             cache <- self$results$nctStatus$state
             if (is.null(cache)) cache <- list()
             warnings <- character(0)
@@ -784,13 +806,21 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     self$results$nctStatus$setState(cache)
                 }
                 if (is.null(fit$value)) {
-                    # A plain explanation replaces R's error and the warnings
-                    # of the failed comparison (both come from the same cause).
-                    # ES: Una explicación llana sustituye al error de R y a los
-                    # avisos de la comparación fallida (vienen de la misma causa).
-                    paragraphs <- c(paragraphs, sprintf(txt("nct", "failed"), cmp$label))
+                    # A variable with no variation in a permutation shows up
+                    # as R's "missing value where TRUE/FALSE needed" error or
+                    # a "standard deviation is zero" warning; only then is
+                    # that cause explained. Any other failure shows its error.
+                    # ES: Una variable sin variación en una permutación aparece
+                    # como el error "missing value where TRUE/FALSE needed" de
+                    # R o el aviso "standard deviation is zero"; solo entonces
+                    # se explica esa causa. Cualquier otro fallo muestra su error.
+                    no_variation <- any(grepl("missing value where|standard deviation is zero",
+                                              c(fit$error, fit$warnings)))
+                    paragraphs <- c(paragraphs, if (no_variation) sprintf(txt("nct", "failed"), cmp$label)
+                                    else sprintf(txt("nct", "failed_other"), cmp$label, fit$error))
                     next
                 }
+                done[[length(done) + 1]] <- cmp
                 warnings <- c(warnings, fit$warnings)
                 v <- fit$value
                 networks[[cmp$names[1]]] <- v$nw1
@@ -813,6 +843,15 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 edge_table$getColumn("w1")$setTitle(sprintf(.("Weight, %s"), comps[[1]]$names[1]))
                 edge_table$getColumn("w2")$setTitle(sprintf(.("Weight, %s"), comps[[1]]$names[2]))
             }
+            # The record and the report paragraph describe only the
+            # comparisons that ran.
+            # ES: El registro y el párrafo del informe describen solo las
+            # comparaciones que se ejecutaron.
+            if (length(done) > 0) {
+                private$.nctDone <- done
+                private$.nctCorr <- corr
+                private$.nctRecord <- private$.nctRecordLines(done, corr, gamma, gr$dropped)
+            }
             global$setNote("M", etxt("nct", "note_table"))
             if (isTRUE(o$showGuides))
                 paragraphs <- c(paragraphs, txt("nct", "interp_next"))
@@ -833,7 +872,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             iter <- as.integer(o$nctIter)
             seed <- as.integer(o$groupSeed)
             lines <- c("",
-                "# Network Comparison Test",
+                "# Network Comparison Test (complete cases only: na.omit / complete.cases below)",
                 sprintf("est_nct <- function(x, ...) EGAnet::network.estimation(x, corr = %s, na.data = \"pairwise\", model = \"glasso\", gamma = %s)",
                         q(corr), format(gamma)))
             if (length(o$group) == 1 && nzchar(o$group))
@@ -842,9 +881,9 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 lines <- c(lines, sprintf("# Groups left out (fewer than 10 cases): %s",
                     paste(sprintf("%s (n = %d)", names(dropped), as.integer(dropped)), collapse = ", ")))
             call <- function(a, b, paired) sprintf(
-                "NetworkComparisonTest::NCT(%s, %s, it = %d, paired = %s, test.edges = %s, edges = \"all\", test.centrality = %s, centrality = c(\"strength\", \"expectedInfluence\"), p.adjust.methods = %s, estimator = est_nct)",
+                "NetworkComparisonTest::NCT(%s, %s, it = %d, paired = %s, test.edges = %s, edges = \"all\", test.centrality = %s, centrality = c(\"strength\", \"expectedInfluence\"), p.adjust.methods = \"none\", estimator = est_nct)",
                 a, b, iter, if (paired) "TRUE" else "FALSE", if (isTRUE(o$nctEdges)) "TRUE" else "FALSE",
-                if (isTRUE(o$nctCentrality)) "TRUE" else "FALSE", q(o$nctAdjust))
+                if (isTRUE(o$nctCentrality)) "TRUE" else "FALSE")
             for (ci in seq_along(comps)) {
                 cmp <- comps[[ci]]
                 lines <- c(lines, sprintf("# %s: n = %d and %d", cmp$label, nrow(cmp$d1), nrow(cmp$d2)))
@@ -863,8 +902,12 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                             sprintf("na.omit(data[!is.na(grp) & grp == %s, vars])", q(cmp$names[2])), FALSE)))
                 }
             }
+            if (isTRUE(o$nctEdges) || isTRUE(o$nctCentrality))
+                lines <- c(lines, sprintf(
+                    "# p values of edges and centrality: NCT() is called with p.adjust.methods = \"none\"; EGAnetLab pools the permutations of all blocks and then applies stats::p.adjust(p, method = %s) once, over all edges and, separately, over all variables and measures.",
+                    q(o$nctAdjust)))
             c(lines, sprintf(
-                "# EGAnetLab runs the %d permutations in blocks of %d (seed %d + block - 1), pools them and applies the correction once; a single call as above gives the same test with other random permutations, so its p values can differ slightly.",
+                "# EGAnetLab runs the %d permutations in blocks of %d (seed %d + block - 1) and pools them; a single call as above gives the same test with other random permutations, so its p values can differ slightly.",
                 iter, .el_net_block(), seed))
         },
 
@@ -946,6 +989,36 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             }
         },
 
+        # The NCT sentences of the report: permutations, seed, the estimator
+        # the test really used (its own correlation, complete cases), the
+        # size of each group compared and, when edges or centrality were
+        # tested, the correction.
+        # ES: Las frases del NCT en el informe: permutaciones, semilla, el
+        # estimador que usó de verdad la prueba (su propia correlación, casos
+        # completos), el tamaño de cada grupo comparado y, si se contrastaron
+        # aristas o centralidad, la corrección.
+        .nctReport = function(gamma, txt) {
+            o <- self$options
+            pairs <- vapply(private$.nctDone, function(cmp) jmvcore::format(
+                txt("report", if (cmp$paired) "nct_pair_paired" else "nct_pair"),
+                a = cmp$names[1], na = as.character(nrow(cmp$d1)),
+                b = cmp$names[2], nb = as.character(nrow(cmp$d2))), "")
+            text <- jmvcore::format(txt("report", "p_nct"),
+                iter = as.character(o$nctIter), seed = as.character(o$groupSeed),
+                gamma = formatC(gamma, format = "f", digits = 2),
+                corr = txt("report", paste0("corr_", private$.nctCorr)),
+                groups = paste(pairs, collapse = "; "))
+            edges <- isTRUE(o$nctEdges)
+            cen <- isTRUE(o$nctCentrality)
+            if (edges || cen) {
+                tests <- txt("report", if (edges && cen) "nct_t_both" else if (edges) "nct_t_edges" else "nct_t_cen")
+                adjust <- c(holm = "Holm", BH = "Benjamini-Hochberg", bonferroni = "Bonferroni")[o$nctAdjust]
+                text <- c(text, if (is.na(adjust)) jmvcore::format(txt("report", "p_nct_tests_none"), tests = tests)
+                                else jmvcore::format(txt("report", "p_nct_tests"), tests = tests, adjust = unname(adjust)))
+            }
+            text
+        },
+
         # ---------------------------------------------------------------------
         # Report paragraph (APA 7) and reproducibility record.
         # ES: Párrafo de informe (APA 7) y registro de reproducibilidad.
@@ -967,9 +1040,8 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                     iter = as.character(o$bnIter), caseIter = as.character(o$bnCaseIter),
                     seed = as.character(o$bnSeed), cs = cs))
             }
-            if (isTRUE(o$runNCT))
-                paragraphs <- c(paragraphs, jmvcore::format(txt("report", "p_nct"),
-                    iter = as.character(o$nctIter), seed = as.character(o$groupSeed)))
+            if (isTRUE(o$runNCT) && length(private$.nctDone) > 0)
+                paragraphs <- c(paragraphs, private$.nctReport(gamma, txt))
             paragraphs <- c(paragraphs, txt("report", "p_causal"))
             self$results$report$setContent(.el_html_block(.("Report"), paste(paragraphs, collapse = " ")))
 
@@ -988,7 +1060,7 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 lines <- c(lines, sprintf(
                     "# bootnet::bootnet(estimateNetwork(..., fun = est), nBoots = %d / %d, type = \"nonparametric\" / \"case\"), blocks of %d, seed %d + block - 1",
                     as.integer(o$bnIter), as.integer(o$bnCaseIter), .el_net_block(), as.integer(o$bnSeed)))
-            if (isTRUE(o$runNCT))
+            if (isTRUE(o$runNCT) && !is.null(private$.nctRecord))
                 lines <- c(lines, private$.nctRecord)
             self$results$record$setContent(paste(lines, collapse = "\n"))
         },

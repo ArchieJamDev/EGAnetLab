@@ -623,6 +623,12 @@
             "Difference: loading in the first group minus loading in the second group.": [
                 "Diferencia: carga en el primer grupo menos carga en el segundo grupo."
             ],
+            "Differences in {tests} were tested with the {adjust} correction for multiple tests.": [
+                "Las diferencias en {tests} se contrastaron con la corrección de {adjust} para comparaciones múltiples."
+            ],
+            "Differences in {tests} were tested without correction for multiple tests.": [
+                "Las diferencias en {tests} se contrastaron sin corrección para comparaciones múltiples."
+            ],
             "Dimension": [
                 "Dimensión"
             ],
@@ -772,6 +778,9 @@
             ],
             "EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables.": [
                 "EGAnetLab no pudo ejecutar el NCT para %s. En algunas permutaciones una variable no tuvo variación dentro de un grupo, así que sus correlaciones no pudieron calcularse. Esto ocurre con grupos pequeños y respuestas poco frecuentes: una o elimine el grupo pequeño, compruebe que las etiquetas de los grupos estén escritas siempre igual o use menos variables."
+            ],
+            "EGAnetLab could not run the NCT for %s: %s.": [
+                "EGAnetLab no pudo ejecutar el NCT para %s: %s."
             ],
             "EGAnetLab could not run the NCT for %s: %s. Check that both groups have enough complete cases and that no item is constant within a group.": [
                 "EGAnetLab no pudo ejecutar el NCT para %s: %s. Revise que ambos grupos tengan suficientes casos completos y que ningún ítem sea constante dentro de un grupo."
@@ -1670,8 +1679,8 @@
             "Network structure (M): the largest difference in a single edge between the two networks. A small p means at least one connection differs.": [
                 "Estructura de la red (M): la mayor diferencia en una sola arista entre las dos redes. Un p pequeño indica que al menos una conexión difiere."
             ],
-            "Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023).": [
-                "Las redes se compararon con el Network Comparison Test ({iter} permutaciones, semilla {seed}; van Borkulo et al., 2023)."
+            "Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023). Each network was estimated with the graphical lasso (EBIC, gamma = {gamma}) on {corr} correlations, using only the cases with complete data: {groups}.": [
+                "Las redes se compararon con el Network Comparison Test ({iter} permutaciones, semilla {seed}; van Borkulo et al., 2023). Cada red se estimó con el lazo gráfico (EBIC, gamma = {gamma}) sobre correlaciones {corr}, solo con los casos con datos completos: {groups}."
             ],
             "Next step: if a specific factor collapses or has very few items, fit the model without it or keep the correlated-factors model. Do not add parameters suggested by modification indices to rescue an inadmissible bifactor: that tends to fit the noise of this sample.": [
                 "Siguiente paso: si un factor específico colapsa o tiene muy pocos ítems, ajuste el modelo sin él o conserve el modelo de factores correlacionados. No agregue parámetros sugeridos por índices de modificación para rescatar un bifactor inadmisible: eso tiende a ajustar el ruido de esta muestra."
@@ -1807,6 +1816,9 @@
             ],
             "None flagged by the analyses that were run.": [
                 "Ninguna señalada por los análisis ejecutados."
+            ],
+            "None of the variables in Variables is in a node group, so bridge centrality is not computed. Bridge centrality needs at least two groups.": [
+                "Ninguna de las variables de Variables está en un grupo de nodos, así que la centralidad puente no se calcula. La centralidad puente necesita al menos dos grupos."
             ],
             "None of these differences remains significant after the Benjamini-Hochberg correction for the number of items tested. Treat them as tentative: they may be chance findings, and they need replication in another sample.": [
                 "Ninguna de estas diferencias sigue siendo significativa tras la corrección de Benjamini-Hochberg por el número de ítems evaluados. Considérelas tentativas: pueden ser hallazgos por azar y necesitan replicarse en otra muestra."
@@ -2783,6 +2795,9 @@
             "These models are fitted on the same data that produced the EGA and hierEGA solutions, so their fit is optimistic. Report them as a comparison, and confirm the chosen model in a new sample.": [
                 "Estos modelos se ajustan con los mismos datos que produjeron las soluciones de EGA y hierEGA, así que su ajuste es optimista. Infórmelos como comparación y confirme el modelo elegido en una muestra nueva."
             ],
+            "These variables are in a node group but not in Variables, so they are not used: %s. Add them to Variables to include them in the network.": [
+                "Estas variables están en un grupo de nodos pero no en Variables, así que no se usan: %s. Añádalas a Variables para incluirlas en la red."
+            ],
             "These variables look like measurement schedule variables rather than responses, because nearly every person has the same value at the same measurement number: %s. Examples are the day or the beep number. Time variables change together by design, so they form a dimension of their own. Remove them from Items, and use one of them as Time if it orders the measurements.": [
                 "Estas variables parecen variables del calendario de mediciones y no respuestas, porque casi todas las personas tienen el mismo valor en el mismo número de medición: %s. Ejemplos son el día o el número de aviso. Las variables de tiempo cambian juntas por diseño, así que forman una dimensión propia. Quítelas de Ítems, y use una de ellas como Tiempo si ordena las mediciones."
             ],
@@ -2923,6 +2938,9 @@
             ],
             "Variables with negative edges, whose expected influence is lower than their strength (%d): %s.": [
                 "Variables con aristas negativas, cuya influencia esperada es menor que su fuerza (%d): %s."
+            ],
+            "Variables with only two values (%s). A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data.": [
+                "Variables con solo dos valores (%s). Una red gaussiana de variables binarias es una aproximación; el modelo de Ising es el modelo específico para datos binarios."
             ],
             "Variables with only two values (%s): the automatic correlation uses tetrachoric correlations for them. A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data.": [
                 "Variables con solo dos valores (%s): la correlación automática usa correlaciones tetracóricas para ellas. Una red gaussiana de variables binarias es una aproximación; el modelo de Ising es el modelo específico para datos binarios."
@@ -3134,6 +3152,12 @@
             "riEGA first fits a random-intercept factor with the same loading for every item, which captures that wording effect, removes it, and then runs EGA on what is left.": [
                 "riEGA primero ajusta un factor de intercepto aleatorio con la misma carga para todos los ítems, que capta ese efecto de redacción, lo quita y luego aplica EGA a lo que queda."
             ],
+            "single edges": [
+                "aristas individuales"
+            ],
+            "single edges and in the strength and expected influence of each variable": [
+                "aristas individuales y en la fuerza y la influencia esperada de cada variable"
+            ],
             "standardized loading above 1": [
                 "carga estandarizada mayor que 1"
             ],
@@ -3164,6 +3188,9 @@
             "the residual covariance matrix of the items is not positive definite": [
                 "la matriz de covarianzas de los residuos de los ítems no es definida positiva"
             ],
+            "the strength and expected influence of each variable": [
+                "la fuerza y la influencia esperada de cada variable"
+            ],
             "the total sample": [
                 "la muestra total"
             ],
@@ -3175,6 +3202,12 @@
             ],
             "z value": [
                 "Valor z"
+            ],
+            "{a} (n = {na}) and {b} (n = {nb})": [
+                "{a} (n = {na}) y {b} (n = {nb})"
+            ],
+            "{a} and {b} of the same {na} people (paired test)": [
+                "{a} y {b} de las mismas {na} personas (prueba pareada)"
             ],
             "{a} vs. {b}": [
                 "{a} vs. {b}"

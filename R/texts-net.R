@@ -68,6 +68,9 @@
             groups_detected = .("{n} detected (Walktrap)"),
             binary = .("Variables with only two values (%s): the automatic correlation uses tetrachoric correlations for them. A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data."),
             ratio = .("There are %d cases for %d variables (%d possible edges). With fewer than about ten cases per variable, weak edges are easily missed and the network is less accurate; tick Accuracy and stability before interpreting it."),
+            binary_other = .("Variables with only two values (%s). A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data."),
+            group_unknown = .("These variables are in a node group but not in Variables, so they are not used: %s. Add them to Variables to include them in the network."),
+            group_none_vars = .("None of the variables in Variables is in a node group, so bridge centrality is not computed. Bridge centrality needs at least two groups."),
             group_none = .("Declared node groups was chosen, but no variable was placed in a group. Bridge centrality needs at least two groups."),
             group_unassigned = .("Variables not placed in any declared group form their own group (Not assigned): %s."),
             group_repeated = .("Variables placed in more than one group keep the first one: %s."),
@@ -153,6 +156,7 @@
             interp_next = .("Next step: report the estimator, the number of permutations, the seed, the correction and the size of each group. A non-significant test does not show that the networks are equal."),
             plot_note = .("Every group is drawn with the same node positions and the same scale of edge width and color, so edges can be compared directly."),
             failed = .("EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."),
+            failed_other = .("EGAnetLab could not run the NCT for %s: %s."),
             guide = c(
                 .("Network structure (M): the largest difference in a single edge between the two networks. A small p means at least one connection differs."),
                 .("Global strength (S): the difference in the sum of the absolute edge weights of each network. A small p means one network is, overall, more strongly connected."),
@@ -186,7 +190,14 @@
         report = switch(key,
             p_network = .("A regularized partial correlation network (Gaussian graphical model) was estimated for {p} variables (n = {n}) with the graphical lasso and EBIC model selection (gamma = {gamma}; Epskamp & Fried, 2018), on {corr} correlations with {na} handling of missing values, using EGAnetLab {version} in jamovi. The network had {edges} of {possible} possible edges (density = {density})."),
             p_stability = .("Accuracy was assessed with {iter} bootstrap samples resampling cases and {caseIter} samples dropping cases (seed {seed}; Epskamp et al., 2018). Centrality stability: {cs}."),
-            p_nct = .("Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023)."),
+            p_nct = .("Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023). Each network was estimated with the graphical lasso (EBIC, gamma = {gamma}) on {corr} correlations, using only the cases with complete data: {groups}."),
+            nct_pair = .("{a} (n = {na}) and {b} (n = {nb})"),
+            nct_pair_paired = .("{a} and {b} of the same {na} people (paired test)"),
+            p_nct_tests = .("Differences in {tests} were tested with the {adjust} correction for multiple tests."),
+            p_nct_tests_none = .("Differences in {tests} were tested without correction for multiple tests."),
+            nct_t_edges = .("single edges"),
+            nct_t_cen = .("the strength and expected influence of each variable"),
+            nct_t_both = .("single edges and in the strength and expected influence of each variable"),
             p_causal = .("Edges are partial associations in cross-sectional data and do not indicate causal direction."),
             corr_auto = .("Pearson and polychoric"),
             corr_pearson = .("Pearson"),
@@ -211,13 +222,13 @@
 .el_net_text_keys <- function() {
     list(
         common = c("no_data", "too_few_items", "empty_item", "constant_item", "too_few_cases", "estimation_failed"),
-        net = c("intro", "guide", "row_vars", "row_cases", "row_corr", "row_estimator", "row_groups", "estimator_value", "cases_value", "groups_none", "groups_declared", "groups_detected", "binary", "ratio", "group_none", "group_unassigned", "group_repeated", "group_one", "not_assigned", "isolated", "group_n", "within", "between", "edges_none", "edges_note", "interp_edges", "interp_strongest", "interp_negative", "interp_empty", "interp_causal", "interp_next"),
+        net = c("intro", "guide", "row_vars", "row_cases", "row_corr", "row_estimator", "row_groups", "estimator_value", "cases_value", "groups_none", "groups_declared", "groups_detected", "binary", "binary_other", "ratio", "group_unknown", "group_none_vars", "group_none", "group_unassigned", "group_repeated", "group_one", "not_assigned", "isolated", "group_n", "within", "between", "edges_none", "edges_note", "interp_edges", "interp_strongest", "interp_negative", "interp_empty", "interp_causal", "interp_next"),
         choices = c("h_gamma", "h_communities", "gamma_g50", "gamma_g25", "gamma_g0", "communities_none", "communities_declared", "communities_detect", "stability"),
         cen = c("intro", "guide", "guide_z", "guide_raw", "empty", "failed", "no_order", "order_bad", "order_mid", "order_good", "ei_diff", "ei_same", "bridge_top", "bridge_none"),
         bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero", "interp_cs_good", "interp_cs_mid", "interp_cs_bad"),
-        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none"),
+        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "failed_other", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none"),
         key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "cs_bad_line", "groups_left_out", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
-        report = c("p_network", "p_stability", "p_nct", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
+        report = c("p_network", "p_stability", "p_nct", "nct_pair", "nct_pair_paired", "p_nct_tests", "p_nct_tests_none", "nct_t_edges", "nct_t_cen", "nct_t_both", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
 }
 

@@ -97,13 +97,15 @@
 #   estimated network (for "detect").
 # Output: NULL for "none"; otherwise a list with groups (named character
 #   vector, one label per item), unassigned (items left out of the declared
-#   groups), repeated (items declared in more than one group) and n (number
-#   of distinct groups). Unassigned items form their own group, labeled with
+#   groups), repeated (items declared in more than one group), unknown
+#   (variables declared in a group but not among items, so not used) and n
+#   (number of distinct groups). Unassigned items form their own group, labeled with
 #   other_label, so bridge centrality is defined for every item. Detection
 #   uses Walktrap on the estimated network, as EGA does; isolated items form
 #   the group isolated_label.
 # ES: Salida: NULL para "none"; si no, una lista con groups (un rótulo por
-#   ítem), unassigned, repeated y n. Los ítems sin grupo forman su propio
+#   ítem), unassigned, repeated, unknown (variables declaradas en un grupo
+#   pero ausentes de items, que no se usan) y n. Los ítems sin grupo forman su propio
 #   grupo, para que la centralidad puente esté definida para todos. La
 #   detección usa Walktrap sobre la red estimada, como EGA; los ítems
 #   aislados forman el grupo isolated_label.
@@ -117,7 +119,10 @@
 
     groups <- stats::setNames(rep(NA_character_, length(items)), items)
     repeated <- character(0)
+    unknown <- character(0)
     if (identical(mode, "declared")) {
+        listed <- unique(as.character(unlist(lapply(declared, function(g) g$vars))))
+        unknown <- setdiff(listed, items)
         for (g in declared) {
             label <- trimws(as.character(g$label))
             vars <- intersect(as.character(unlist(g$vars)), items)
@@ -145,7 +150,7 @@
     }
 
     list(groups = groups, unassigned = unassigned, repeated = unique(repeated),
-         n = length(unique(groups)))
+         unknown = unknown, n = length(unique(groups)))
 }
 
 # -----------------------------------------------------------------------------

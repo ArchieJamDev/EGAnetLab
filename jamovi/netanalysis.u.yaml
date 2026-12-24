@@ -91,6 +91,8 @@ children:
     children:
       - type: CheckBox
         name: runCentrality
+      - type: ComboBox
+        name: communities
       - type: CheckBox
         name: runStability
       - type: CheckBox
@@ -109,8 +111,6 @@ children:
             name: naData
           - type: ComboBox
             name: gamma
-          - type: ComboBox
-            name: communities
   - type: CollapseBox
     label: Centrality
     collapsed: true

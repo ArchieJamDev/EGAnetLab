@@ -4,6 +4,32 @@ Fixes to the report of the **Network Comparison Test** (EGA and
 Psychological Network Analysis) and to Psychological Network Analysis.
 No estimated result changes.
 
+**jamovi's audit of 1.1.0 (2026-12-22).**
+
+* **Report paragraph.** The NCT sentence appears only when at least one
+  comparison ran (it used to depend on the checkbox alone, so it could
+  describe a test that never ran). It now gives the estimator the NCT
+  really used (its own correlation, complete cases only), the size of each
+  group compared and, when edges or centrality are tested, the p-value
+  correction.
+* **Reproducibility record.** The NCT lines appear only when a comparison
+  ran. They say that the data were restricted to complete cases, that
+  `NCT()` is called with `p.adjust.methods = "none"` and that EGAnetLab
+  applies `stats::p.adjust()` once to the pooled p values.
+* **Failed NCT.** The explanation about a variable with no variation in a
+  group is given only when the error or warnings point to it; any other
+  failure shows its own error.
+* **Node groups.** Variables placed in a node group but not in Variables
+  are now named in a notice instead of being dropped silently.
+* **Interface.** *Bridge centrality* moved from the Estimation box to the
+  top of the panel, under *Centrality of each variable*, next to the Node
+  Groups box it enables (saved analyses are not affected). Manual steps
+  updated.
+* **Binary variables.** The notice mentions tetrachoric correlations only
+  when the automatic correlation is chosen.
+
+**Earlier fixes in this version.**
+
 * The notice on groups left out for having fewer than 10 cases now gives
   the size of each one, and flags a group whose label differs from another
   only in capitals or spaces (for example, "MUjer" next to "Mujer"), which

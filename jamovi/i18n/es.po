@@ -500,6 +500,10 @@ msgstr "Coeficiente CS: la mayor proporción de casos que se puede eliminar sin 
 msgid "CS of %s = %s (Accuracy and stability)."
 msgstr "CS de %s = %s (Precisión y estabilidad)."
 
+#: R/texts-net.R
+msgid "CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability)."
+msgstr "CS de %s = %s, menor de .25: el orden de esta medida no es interpretable (Precisión y estabilidad)."
+
 #: ega/options/showCasePlot.title
 msgid "Case-dropping plot"
 msgstr "Gráfico de eliminación de casos"
@@ -511,6 +515,10 @@ msgstr "Casos"
 #: R/ega.b.R
 msgid "Cases dropped"
 msgstr "Casos eliminados"
+
+#: R/texts-net.R
+msgid "Cases left out of the group comparison: %d (Size of each group)."
+msgstr "Casos excluidos de la comparación entre grupos: %d (Tamaño de cada grupo)."
 
 #: R/ega.b.R
 msgid "Cases used"
@@ -886,6 +894,14 @@ msgstr "Pruebas de diferencias (opcionales): una variable se cuenta como mayor q
 msgid "Difference: loading in the first group minus loading in the second group."
 msgstr "Diferencia: carga en el primer grupo menos carga en el segundo grupo."
 
+#: R/texts-net.R
+msgid "Differences in {tests} were tested with the {adjust} correction for multiple tests."
+msgstr "Las diferencias en {tests} se contrastaron con la corrección de {adjust} para comparaciones múltiples."
+
+#: R/texts-net.R
+msgid "Differences in {tests} were tested without correction for multiple tests."
+msgstr "Las diferencias en {tests} se contrastaron sin corrección para comparaciones múltiples."
+
 #: ega/results/membership.columns.title
 #: ega/results/scores.columns.title
 #: ega/results/bootDimStability.columns.title
@@ -1112,6 +1128,10 @@ msgstr "EGAnetLab no pudo estimar esta estructura: %s."
 #: R/texts-net.R
 msgid "EGAnetLab could not run the NCT for %s. In some permutations a variable had no variation within a group, so its correlations could not be computed. This happens with small groups and rare answers: merge or remove the small group, check that the group labels are spelled consistently, or use fewer variables."
 msgstr "EGAnetLab no pudo ejecutar el NCT para %s. En algunas permutaciones una variable no tuvo variación dentro de un grupo, así que sus correlaciones no pudieron calcularse. Esto ocurre con grupos pequeños y respuestas poco frecuentes: una o elimine el grupo pequeño, compruebe que las etiquetas de los grupos estén escritas siempre igual o use menos variables."
+
+#: R/texts-net.R
+msgid "EGAnetLab could not run the NCT for %s: %s."
+msgstr "EGAnetLab no pudo ejecutar el NCT para %s: %s."
 
 #: R/texts.R
 msgid "EGAnetLab could not run the NCT for %s: %s. Check that both groups have enough complete cases and that no item is constant within a group."
@@ -1492,10 +1512,6 @@ msgstr "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes 
 #: R/texts-net.R
 msgid "Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected."
 msgstr "La fuerza global difiere: %s en %s y %s en %s (%s). En una de las redes las variables están, en conjunto, más fuertemente conectadas."
-
-#: R/texts.R
-msgid "No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."
-msgstr "No se detectó una diferencia en la fuerza global: %s en %s y %s en %s (%s). No detectar una diferencia no demuestra que el nivel general de conexión sea el mismo."
 
 #: R/texts-net.R
 msgid "Graphical lasso, EBIC (gamma = {gamma})"
@@ -1971,6 +1987,10 @@ msgstr "Color de etiqueta"
 msgid "Label size"
 msgstr "Tamaño de etiqueta"
 
+#: netanalysis/options/edgeLabelMin.title
+msgid "Label weights from"
+msgstr "Rotular pesos desde"
+
 #: dynega/options/tau.title
 msgid "Lag between time points (tau)"
 msgstr "Retardo entre momentos (tau)"
@@ -1996,6 +2016,14 @@ msgstr "Autovalor principal"
 #: dynega/options/legendPosition/left.title
 msgid "Left"
 msgstr "Izquierda"
+
+#: R/texts.R
+msgid "Left out: %s (fewer than 10 cases)"
+msgstr "Excluido: %s (menos de 10 casos)"
+
+#: R/texts.R
+msgid "Left out: no value in the grouping variable"
+msgstr "Excluidos: sin valor en la variable de agrupación"
 
 #: ega/options/showLegend.title
 #: ega/ui[11][3][0].label
@@ -2428,8 +2456,8 @@ msgid "Network structure (M): the largest difference in a single edge between th
 msgstr "Estructura de la red (M): la mayor diferencia en una sola arista entre las dos redes. Un p pequeño indica que al menos una conexión difiere."
 
 #: R/texts-net.R
-msgid "Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023)."
-msgstr "Las redes se compararon con el Network Comparison Test ({iter} permutaciones, semilla {seed}; van Borkulo et al., 2023)."
+msgid "Networks were compared with the Network Comparison Test ({iter} permutations, seed {seed}; van Borkulo et al., 2023). Each network was estimated with the graphical lasso (EBIC, gamma = {gamma}) on {corr} correlations, using only the cases with complete data: {groups}."
+msgstr "Las redes se compararon con el Network Comparison Test ({iter} permutaciones, semilla {seed}; van Borkulo et al., 2023). Cada red se estimó con el lazo gráfico (EBIC, gamma = {gamma}) sobre correlaciones {corr}, solo con los casos con datos completos: {groups}."
 
 #: R/texts.R
 msgid "Next step: if a specific factor collapses or has very few items, fit the model without it or keep the correlated-factors model. Do not add parameters suggested by modification indices to rescue an inadmissible bifactor: that tends to fit the noise of this sample."
@@ -2499,6 +2527,10 @@ msgstr "No aparece ningún caso Heywood ni cargas mayores que 1, así que la sol
 #: R/texts.R
 msgid "No data are available."
 msgstr "No hay datos disponibles."
+
+#: R/texts.R
+msgid "No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."
+msgstr "No se detectó una diferencia en la fuerza global: %s en %s y %s en %s (%s). No detectar una diferencia no demuestra que el nivel general de conexión sea el mismo."
 
 #: R/texts.R
 msgid "No edge differs between the networks at p of .05 or less after the correction."
@@ -2612,6 +2644,10 @@ msgstr "Ninguna"
 #: R/texts.R
 msgid "None flagged by the analyses that were run."
 msgstr "Ninguna señalada por los análisis ejecutados."
+
+#: R/texts-net.R
+msgid "None of the variables in Variables is in a node group, so bridge centrality is not computed. Bridge centrality needs at least two groups."
+msgstr "Ninguna de las variables de Variables está en un grupo de nodos, así que la centralidad puente no se calcula. La centralidad puente necesita al menos dos grupos."
 
 #: R/texts.R
 msgid "None of these differences remains significant after the Benjamini-Hochberg correction for the number of items tested. Treat them as tentative: they may be chance findings, and they need replication in another sample."
@@ -3228,6 +3264,10 @@ msgid "Size of each group"
 msgstr "Tamaño de cada grupo"
 
 #: R/texts.R
+msgid "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be)."
+msgstr "Tamaño de la diferencia: S = %s, es decir, el %s%% de la fuerza global más alta. El valor p solo indica si una diferencia así de grande podría aparecer por azar; valore si una diferencia de este tamaño importa en su contexto (con grupos grandes una diferencia pequeña puede ser significativa, y con grupos pequeños una grande puede no serlo)."
+
+#: R/texts.R
 msgid "Small to moderate"
 msgstr "Pequeña a moderada"
 
@@ -3644,6 +3684,10 @@ msgid "The graphical lasso shrinks weak partial correlations to exactly zero, an
 msgstr "El lazo gráfico reduce a exactamente cero las correlaciones parciales débiles, y el criterio de información bayesiano extendido (EBIC) elige cuánto reducir, así que solo quedan las aristas que los datos respaldan."
 
 #: R/texts.R
+msgid "The group %s differs from %s only in capital letters or spaces. If they are the same group, correct the label in the data so that its cases join that group."
+msgstr "El grupo %s solo se diferencia de %s en mayúsculas o espacios. Si son el mismo grupo, corrija la etiqueta en los datos para que sus casos se sumen a ese grupo."
+
+#: R/texts.R
 msgid "The grouping variable has %d groups, so every pair of groups is compared separately. With many pairs, some differences will appear by chance: focus on differences that repeat across pairs or that survive the correction for multiple tests."
 msgstr "La variable de agrupación tiene %d grupos, así que cada par de grupos se compara por separado. Con muchos pares, algunas diferencias aparecerán por azar: céntrese en las diferencias que se repiten entre pares o que se mantienen tras la corrección por pruebas múltiples."
 
@@ -3955,6 +3999,10 @@ msgstr "Estos ítems están en más de un factor de la estructura teórica: %s. 
 msgid "These models are fitted on the same data that produced the EGA and hierEGA solutions, so their fit is optimistic. Report them as a comparison, and confirm the chosen model in a new sample."
 msgstr "Estos modelos se ajustan con los mismos datos que produjeron las soluciones de EGA y hierEGA, así que su ajuste es optimista. Infórmelos como comparación y confirme el modelo elegido en una muestra nueva."
 
+#: R/texts-net.R
+msgid "These variables are in a node group but not in Variables, so they are not used: %s. Add them to Variables to include them in the network."
+msgstr "Estas variables están en un grupo de nodos pero no en Variables, así que no se usan: %s. Añádalas a Variables para incluirlas en la red."
+
 #: R/texts.R
 msgid "These variables look like measurement schedule variables rather than responses, because nearly every person has the same value at the same measurement number: %s. Examples are the day or the beep number. Time variables change together by design, so they form a dimension of their own. Remove them from Items, and use one of them as Time if it orders the measurements."
 msgstr "Estas variables parecen variables del calendario de mediciones y no respuestas, porque casi todas las personas tienen el mismo valor en el mismo número de medición: %s. Ejemplos son el día o el número de aviso. Las variables de tiempo cambian juntas por diseño, así que forman una dimensión propia. Quítelas de Ítems, y use una de ellas como Tiempo si ordena las mediciones."
@@ -4039,6 +4087,10 @@ msgstr "Para probar la jerarquía como modelo factorial, marque Confirmar con CF
 #: dynega/options/legendPosition/top.title
 msgid "Top"
 msgstr "Arriba"
+
+#: R/texts.R
+msgid "Total in the analysis"
+msgstr "Total en el análisis"
 
 #: ega/results/cfaMembership.columns.title
 #: R/ega.b.R
@@ -4153,6 +4205,10 @@ msgstr "Las variables colocadas en más de un grupo conservan el primero: %s."
 #: R/texts-net.R
 msgid "Variables with negative edges, whose expected influence is lower than their strength (%d): %s."
 msgstr "Variables con aristas negativas, cuya influencia esperada es menor que su fuerza (%d): %s."
+
+#: R/texts-net.R
+msgid "Variables with only two values (%s). A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data."
+msgstr "Variables con solo dos valores (%s). Una red gaussiana de variables binarias es una aproximación; el modelo de Ising es el modelo específico para datos binarios."
 
 #: R/texts-net.R
 msgid "Variables with only two values (%s): the automatic correlation uses tetrachoric correlations for them. A Gaussian network of binary variables is an approximation; an Ising model is the dedicated model for binary data."
@@ -4445,6 +4501,14 @@ msgstr "riEGA no funciona con el modelo de red BGGM; elija GLASSO o TMFG en Esti
 msgid "riEGA first fits a random-intercept factor with the same loading for every item, which captures that wording effect, removes it, and then runs EGA on what is left."
 msgstr "riEGA primero ajusta un factor de intercepto aleatorio con la misma carga para todos los ítems, que capta ese efecto de redacción, lo quita y luego aplica EGA a lo que queda."
 
+#: R/texts-net.R
+msgid "single edges"
+msgstr "aristas individuales"
+
+#: R/texts-net.R
+msgid "single edges and in the strength and expected influence of each variable"
+msgstr "aristas individuales y en la fuerza y la influencia esperada de cada variable"
+
 #: R/cfa-helpers.R
 msgid "standardized loading above 1"
 msgstr "carga estandarizada mayor que 1"
@@ -4485,6 +4549,10 @@ msgstr "el EGA principal"
 msgid "the residual covariance matrix of the items is not positive definite"
 msgstr "la matriz de covarianzas de los residuos de los ítems no es definida positiva"
 
+#: R/texts-net.R
+msgid "the strength and expected influence of each variable"
+msgstr "la fuerza y la influencia esperada de cada variable"
+
 #: R/texts.R
 msgid "the total sample"
 msgstr "la muestra total"
@@ -4500,6 +4568,14 @@ msgstr "wTO"
 #: R/ega.b.R
 msgid "z value"
 msgstr "Valor z"
+
+#: R/texts-net.R
+msgid "{a} (n = {na}) and {b} (n = {nb})"
+msgstr "{a} (n = {na}) y {b} (n = {nb})"
+
+#: R/texts-net.R
+msgid "{a} and {b} of the same {na} people (paired test)"
+msgstr "{a} y {b} de las mismas {na} personas (prueba pareada)"
 
 #: R/ega.b.R
 msgid "{a} vs. {b}"
@@ -4537,35 +4613,3 @@ msgstr "χ²"
 #: ega/results/cfaCompareMore.columns.title
 msgid "χ²/df"
 msgstr "χ²/gl"
-
-#: R/texts.R
-msgid "The group %s differs from %s only in capital letters or spaces. If they are the same group, correct the label in the data so that its cases join that group."
-msgstr "El grupo %s solo se diferencia de %s en mayúsculas o espacios. Si son el mismo grupo, corrija la etiqueta en los datos para que sus casos se sumen a ese grupo."
-
-#: R/texts.R
-msgid "Size of the difference: S = %s, that is, %s%% of the higher global strength. The p value only says whether a difference this large could appear by chance; judge whether a difference of this size matters in your context (with large groups a small difference can be significant, and with small groups a large one may not be)."
-msgstr "Tamaño de la diferencia: S = %s, es decir, el %s%% de la fuerza global más alta. El valor p solo indica si una diferencia así de grande podría aparecer por azar; valore si una diferencia de este tamaño importa en su contexto (con grupos grandes una diferencia pequeña puede ser significativa, y con grupos pequeños una grande puede no serlo)."
-
-#: R/texts.R
-msgid "Left out: %s (fewer than 10 cases)"
-msgstr "Excluido: %s (menos de 10 casos)"
-
-#: R/texts.R
-msgid "Left out: no value in the grouping variable"
-msgstr "Excluidos: sin valor en la variable de agrupación"
-
-#: R/texts.R
-msgid "Total in the analysis"
-msgstr "Total en el análisis"
-
-#: R/texts-net.R
-msgid "CS of %s = %s, below .25: the order of this measure cannot be interpreted (Accuracy and stability)."
-msgstr "CS de %s = %s, menor de .25: el orden de esta medida no es interpretable (Precisión y estabilidad)."
-
-#: R/texts-net.R
-msgid "Cases left out of the group comparison: %d (Size of each group)."
-msgstr "Casos excluidos de la comparación entre grupos: %d (Tamaño de cada grupo)."
-
-#: netanalysis/options/edgeLabelMin.title
-msgid "Label weights from"
-msgstr "Rotular pesos desde"
