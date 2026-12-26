@@ -1,3 +1,15 @@
+# EGAnetLab (development version)
+
+* **Report Content.** The *Output* box of every analysis (EGA, Dynamic
+  EGA and Psychological Network Analysis) is now called *Report Content*
+  (Spanish: *Contenido del reporte*).
+* **Help texts.** *Reading guides* is now *Help texts* (Spanish:
+  *Ayudas*). It still shows or hides, in one tick, every fixed text of the
+  report (section introductions, how to read each table, "Next step"
+  sentences), the texts that do not change with the data and that will
+  move to the future help panel. Still off by default. The option keeps
+  its internal name, so saved analyses open unchanged.
+
 # EGAnetLab 1.1.1 (released 2026-12-24)
 
 Fixes to the report of the **Network Comparison Test** (EGA and

@@ -1898,8 +1898,8 @@
             "Other indices (Schermelleh-Engel, Moosbrugger & Müller, 2003; see references): χ²/df of 2 or less is good and 3 or less acceptable; GFI and NFI of .95 or more are good and .90 acceptable; AGFI of .90 or more is good and .85 acceptable; IFI is read like CFI. GFI and AGFI depend on sample size and are reported mostly by tradition; CFI, TLI, RMSEA and SRMR are the most recommended. AIC and BIC only compare models fitted to the same data (lower is better) and are not available with WLSMV.": [
                 "Otros índices (Schermelleh-Engel, Moosbrugger y Müller, 2003; ver referencias): χ²/gl de 2 o menos es bueno y de 3 o menos aceptable; GFI y NFI de .95 o más son buenos y de .90 aceptables; AGFI de .90 o más es bueno y de .85 aceptable; IFI se lee como el CFI. GFI y AGFI dependen del tamaño de la muestra y se informan sobre todo por tradición; CFI, TLI, RMSEA y SRMR son los más recomendados. AIC y BIC solo comparan modelos ajustados a los mismos datos (más bajo es mejor) y no están disponibles con WLSMV."
             ],
-            "Output": [
-                "Salida"
+            "Report Content": [
+                "Contenido del reporte"
             ],
             "Pairs between .20 and the cutoff of %2$s (%1$d). They are not redundant by the recommended rule, but check their wording if they also stand out elsewhere (low stability or low loadings).": [
                 "Pares entre .20 y el punto de corte de %2$s (%1$d). No son redundantes según la regla recomendada, pero revise su redacción si además destacan en otros resultados (baja estabilidad o cargas bajas)."
@@ -2075,8 +2075,8 @@
             "Reading": [
                 "Lectura"
             ],
-            "Reading guides": [
-                "Guías de lectura"
+            "Help texts": [
+                "Ayudas"
             ],
             "Red": [
                 "Rojo"

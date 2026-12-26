@@ -2760,8 +2760,9 @@ msgstr "Otros índices (Schermelleh-Engel, Moosbrugger y Müller, 2003; ver refe
 
 #: ega/ui[10].label
 #: dynega/ui[4].label
-msgid "Output"
-msgstr "Salida"
+#: netanalysis/ui[6].label
+msgid "Report Content"
+msgstr "Contenido del reporte"
 
 #: R/texts.R
 msgid "Pairs between .20 and the cutoff of %2$s (%1$d). They are not redundant by the recommended rule, but check their wording if they also stand out elsewhere (low stability or low loadings)."
@@ -3010,8 +3011,8 @@ msgid "Reading"
 msgstr "Lectura"
 
 #: ega/options/showGuides.title
-msgid "Reading guides"
-msgstr "Guías de lectura"
+msgid "Help texts"
+msgstr "Ayudas"
 
 #: ega/options/edgeNegColor/red.title
 #: dynega/options/edgeNegColor/red.title

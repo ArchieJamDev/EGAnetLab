@@ -277,7 +277,7 @@ test_that("the bundled CES-D symptoms run with declared symptom groups", {
     expect_true(any(table$ei < table$strength))
 })
 
-test_that("fixed texts follow Reading guides and About your choices", {
+test_that("fixed texts follow Help texts and About your choices", {
 
     data <- edgeStructureData()
     data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))

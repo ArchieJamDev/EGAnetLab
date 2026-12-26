@@ -73,7 +73,7 @@
         # A section heading stays even when its text is hidden (Reading
         # guides unticked).
         # ES: El encabezado de una sección se mantiene aunque su texto esté
-        # oculto (Reading guides desmarcada).
+        # oculto (Help texts desmarcada).
         if (length(parts) == 0) {
             if (is.null(title) || !nzchar(title))
                 return("")
@@ -179,11 +179,11 @@
 # Input: self - the analysis; section, key - a text key; value - its text.
 # Output: the text, or nothing when it is a fixed teaching text (the same
 #   whatever the results: introductions, reading guides, "Next step"
-#   sentences) and Reading guides is unticked. The help for an empty
+#   sentences) and Help texts is unticked. The help for an empty
 #   analysis (ega.intro, dyn.intro) is always kept.
 # ES: Salida: el texto, o nada cuando es un texto didáctico fijo (igual sean
 #   cuales sean los resultados: introducciones, guías de lectura, frases de
-#   "Siguiente paso") y Reading guides está desmarcada. La ayuda del análisis
+#   "Siguiente paso") y Help texts está desmarcada. La ayuda del análisis
 #   vacío (ega.intro, dyn.intro) se conserva siempre.
 # -----------------------------------------------------------------------------
 .el_fixed_keys <- c("intro", "guide", "interp_next", "interp_with_bn", "ind_intro", "interp_causal")
