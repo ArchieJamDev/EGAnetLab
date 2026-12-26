@@ -234,7 +234,7 @@ test_that("Structure of each group is hidden by its schema without a grouping va
     expect_false(grepl("only one group", noticeText(res), fixed = TRUE))
 })
 
-test_that("Reading guides hides the fixed Next step sentence", {
+test_that("Help texts hides the fixed Next step sentence", {
 
     d <- dynData()
     nxt <- substr(EGAnetLab:::.el_text(textSelf(), "dyn", "interp_next"), 1, 40)

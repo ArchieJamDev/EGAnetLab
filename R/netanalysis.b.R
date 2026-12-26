@@ -390,9 +390,9 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
                 private$.addKey("findings", sprintf(txt("key", "network"), as.integer(stats$edges),
                     as.integer(stats$possible), .el_fmt_num(stats$density, 2)))
             }
-            # Fixed sentences (the same for every result) follow Reading guides.
+            # Fixed sentences (the same for every result) follow Help texts.
             # ES: Las oraciones fijas (iguales para todo resultado) siguen a
-            # Reading guides.
+            # Help texts.
             if (isTRUE(self$options$showGuides)) {
                 paragraphs <- c(paragraphs, txt("net", "interp_causal"))
                 if (!isTRUE(self$options$runStability))
@@ -759,9 +759,9 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
 
             gr <- private$.ncGroups(prep, txt)
             gamma_text <- formatC(gamma, format = "f", digits = 2)
-            # Fixed introduction with Reading guides; the description of the
+            # Fixed introduction with Help texts; the description of the
             # chosen estimator and permutations with About your choices.
-            # ES: Introducción fija con Reading guides; la descripción del
+            # ES: Introducción fija con Help texts; la descripción del
             # estimador y las permutaciones elegidas con About your choices.
             help <- .el_net_help(self)$nct
             status <- c(if (isTRUE(o$showGuides)) help$text,

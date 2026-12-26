@@ -239,16 +239,16 @@
 # Output: the fixed explanatory texts of the analysis, the ones that do not
 #   change with the results, as an ordered list of sections. Each section
 #   has a title, the paragraphs that introduce it (text) and its reading
-#   guide (items). The report shows them only with Reading guides ticked;
+#   guide (items). The report shows them only with Help texts ticked;
 #   the same list is the single source for a future help panel.
 # ES: Salida: los textos explicativos fijos del análisis, los que no cambian
 #   con los resultados, como una lista ordenada de secciones con título,
 #   párrafos de introducción (text) y guía de lectura (items). El informe
-#   los muestra solo con Reading guides marcada; la misma lista es la fuente
+#   los muestra solo con Help texts marcada; la misma lista es la fuente
 #   única de un futuro panel de ayuda.
 # -----------------------------------------------------------------------------
 .el_net_help <- function(self) {
-    # The help shows every fixed text, whatever Reading guides says.
+    # The help shows every fixed text, whatever Help texts says.
     # ES: La ayuda muestra todos los textos fijos, diga lo que diga Reading
     # guides.
     old <- options(eganetlab.all_texts = TRUE)
