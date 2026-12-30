@@ -1,4 +1,7 @@
-# EGAnetLab (development version)
+# EGAnetLab 1.1.2 (released 2026-12-30)
+
+Interface names in the Report Content box and fixes from jamovi's audit of
+1.1.1 to the Network Comparison Test texts. No estimated result changes.
 
 **Interface.**
 
