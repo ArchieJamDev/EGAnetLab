@@ -834,8 +834,14 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             # ES: Si ninguna arista queda tras la corrección, la tabla queda
             # vacía y una nota dice por qué (una fila de celdas numéricas en
             # blanco se ve como NaN).
-            if (isTRUE(o$nctEdges) && ke == 0)
-                edge_table$setNote("none", etxt("nct", "no_edges_note"))
+            # Only when at least one comparison ran: if every one failed,
+            # nothing was tested and an empty table is not a null result.
+            # ES: Solo si se ejecutó al menos una comparación: si todas
+            # fallaron, no se probó nada y la tabla vacía no es un resultado
+            # nulo.
+            if (isTRUE(o$nctEdges) && length(done) > 0 && ke == 0)
+                edge_table$setNote("none", .el_nct_edges_note(function(k) etxt("nct", k), o$nctAdjust,
+                    vapply(done, function(cmp) cmp$label, ""), length(comps)))
             if (length(comps) == 1) {
                 for (t in list(global, edge_table, cen_table)) t$getColumn("pair")$setVisible(FALSE)
                 global$getColumn("value1")$setTitle(comps[[1]]$names[1])
@@ -964,12 +970,15 @@ netanalysisClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class
             private$.addKey("findings", if (!m_sig && !s_sig) sprintf(txt("key", "nct_same"), pair_label)
                 else sprintf(txt("key", "nct_diff"), pair_label,
                              txt("key", if (m_sig && s_sig) "nct_both" else if (m_sig) "nct_structure" else "nct_strength")))
+            # The wording says whether the p values were corrected.
+            # ES: El texto dice si los valores p se corrigieron.
+            nk <- function(k) .el_nct_key(k, o$nctAdjust)
             if (isTRUE(o$nctEdges))
-                paragraphs <- c(paragraphs, if (counts$n_edges == 0) etxt("nct", "interp_edges_none") else
-                    sprintf(etxt("nct", "interp_edges_some"), counts$n_edges))
+                paragraphs <- c(paragraphs, if (counts$n_edges == 0) etxt("nct", nk("interp_edges_none")) else
+                    sprintf(etxt("nct", nk("interp_edges_some")), counts$n_edges))
             if (isTRUE(o$nctCentrality))
-                paragraphs <- c(paragraphs, if (counts$n_cen == 0) txt("nct", "interp_cen_none") else
-                    sprintf(etxt("nct", "interp_cen_some"), counts$n_cen))
+                paragraphs <- c(paragraphs, if (counts$n_cen == 0) txt("nct", nk("interp_cen_none")) else
+                    sprintf(etxt("nct", nk("interp_cen_some")), counts$n_cen))
             paragraphs
         },
 

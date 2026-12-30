@@ -71,6 +71,15 @@ test_that("the version is the same in DESCRIPTION, 0000.yaml and every analysis"
         y <- yaml::read_yaml(repoFile("jamovi", paste0(a, ".a.yaml")))
         expect_equal(as.character(y$version), version, info = a)
     }
+    # The citation in the README and CITATION.cff give the same version.
+    # ES: La cita del README y CITATION.cff dan la misma versión.
+    readme <- readLines(repoFile("README.md"), encoding = "UTF-8")
+    start <- grep("*EGAnetLab: A jamovi module", readme, fixed = TRUE)
+    expect_length(start, 1)
+    cite <- paste(readme[start + 0:1], collapse = " ")
+    expect_match(cite, sprintf("(Version %s)", version), fixed = TRUE)
+    cff <- yaml::read_yaml(repoFile("CITATION.cff"))
+    expect_equal(as.character(cff$version), version)
 })
 
 test_that("networktools and the other packages used are in Imports", {

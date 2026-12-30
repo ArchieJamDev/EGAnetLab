@@ -1659,12 +1659,15 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.addKey("findings", if (!m_sig && !s_sig) sprintf(txt("key", "nct_same"), pair_label)
                 else sprintf(txt("key", "nct_diff"), pair_label,
                              txt("key", if (m_sig && s_sig) "nct_both" else if (m_sig) "nct_structure" else "nct_strength")))
+            # The wording says whether the p values were corrected.
+            # ES: El texto dice si los valores p se corrigieron.
+            nk <- function(k) .el_nct_key(k, o$nctAdjust)
             if (isTRUE(o$nctEdges))
-                paragraphs <- c(paragraphs, if (n_edges == 0) txt("nct", "interp_edges_none") else
-                    sprintf(txt("nct", "interp_edges_some"), n_edges))
+                paragraphs <- c(paragraphs, if (n_edges == 0) txt("nct", nk("interp_edges_none")) else
+                    sprintf(txt("nct", nk("interp_edges_some")), n_edges))
             if (isTRUE(o$nctCentrality))
-                paragraphs <- c(paragraphs, if (n_cen == 0) txt("nct", "interp_cen_none") else
-                    sprintf(txt("nct", "interp_cen_some"), n_cen))
+                paragraphs <- c(paragraphs, if (n_cen == 0) txt("nct", nk("interp_cen_none")) else
+                    sprintf(txt("nct", nk("interp_cen_some")), n_cen))
             paragraphs
         },
 
@@ -1709,6 +1712,7 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # cambiar otra sección no repite las permutaciones.
             cache <- self$results$nctStatus$state
             if (is.null(cache)) cache <- list()
+            ran <- character(0)
             for (ci in seq_along(comps)) {
                 cmp <- comps[[ci]]
                 key <- paste0("c", ci)
@@ -1728,6 +1732,7 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     next
                 }
                 v <- fit$value
+                ran <- c(ran, cmp$label)
                 counts <- private$.fillNCTComparison(cmp, v, global, edge_table, cen_table, k, ke, kc, txt)
                 k <- counts$k; ke <- counts$ke; kc <- counts$kc
                 paragraphs <- c(paragraphs, private$.interpretNCTComparison(cmp, v, counts$n_edges, counts$n_cen, txt))
@@ -1737,8 +1742,14 @@ egaClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Si ninguna arista queda tras la corrección, la tabla queda
             # vacía y una nota dice por qué (una fila de celdas numéricas en
             # blanco se ve como NaN).
-            if (isTRUE(o$nctEdges) && ke == 0)
-                edge_table$setNote("none", txt("nct", "no_edges_note"))
+            # Only when at least one comparison ran: if every one failed,
+            # nothing was tested and an empty table is not a null result.
+            # ES: Solo si se ejecutó al menos una comparación: si todas
+            # fallaron, no se probó nada y la tabla vacía no es un resultado
+            # nulo.
+            if (isTRUE(o$nctEdges) && length(ran) > 0 && ke == 0)
+                edge_table$setNote("none", .el_nct_edges_note(function(k) txt("nct", k), o$nctAdjust,
+                    ran, length(comps)))
             if (length(comps) == 1) {
                 global$getColumn("pair")$setVisible(FALSE)
                 edge_table$getColumn("pair")$setVisible(FALSE)

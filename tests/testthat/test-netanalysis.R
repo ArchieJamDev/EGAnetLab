@@ -409,6 +409,57 @@ test_that("a failed NCT shows its own error unless it is a variable with no vari
     expect_false(grepl("NCT", res$record$content, fixed = TRUE))
 })
 
+test_that("a failed NCT leaves no 'No edge differs' note under the edge table", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    local_mocked_bindings(.el_net_nct = function(...)
+        list(value = NULL, error = "a made-up failure", warnings = character(0)),
+        .package = "EGAnetLab")
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, nctCentrality = TRUE)
+    # Nothing was tested, so an empty table is not a null result.
+    # ES: No se probó nada, así que la tabla vacía no es un resultado nulo.
+    expect_null(res$nctEdgeTable$notes$none)
+    expect_match(res$nctInterpretation$content, "a made-up failure", fixed = TRUE)
+})
+
+test_that("with no p-value correction, the NCT texts do not mention one", {
+
+    data <- edgeStructureData()
+    data$sex <- factor(rep(c("F", "M"), length.out = nrow(data)))
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, nctCentrality = TRUE, nctAdjust = "none")
+    text <- res$nctInterpretation$content
+    expect_match(text, "without correction for multiple tests", fixed = TRUE)
+    expect_false(grepl("after the correction", text, fixed = TRUE))
+    edges <- res$nctEdgeTable
+    if (edges$rowCount == 0)
+        expect_match(edges$notes$none$note, "without correction for multiple tests", fixed = TRUE)
+
+    # With a correction, the texts say so.
+    # ES: Con corrección, los textos lo dicen.
+    res <- runNet(data, runCentrality = FALSE, runNCT = TRUE, group = "sex", nctIter = 100,
+                  nctEdges = TRUE, nctCentrality = TRUE, nctAdjust = "holm")
+    text <- res$nctInterpretation$content
+    expect_match(text, "after the correction for multiple tests", fixed = TRUE)
+    expect_false(grepl("without correction for multiple tests", text, fixed = TRUE))
+})
+
+test_that("the empty edge table note covers only the comparisons that ran", {
+
+    text <- function(k) switch(k,
+        no_edges_note = "Corrected.",
+        no_edges_note_nocorr = "Uncorrected.",
+        no_edges_partial = "Only: %s.")
+    expect_null(EGAnetLab:::.el_nct_edges_note(text, "holm", character(0), 3))
+    expect_equal(EGAnetLab:::.el_nct_edges_note(text, "holm", c("A vs. B", "A vs. C", "B vs. C"), 3),
+                 "Corrected.")
+    expect_equal(EGAnetLab:::.el_nct_edges_note(text, "none", "A vs. B", 1), "Uncorrected.")
+    expect_equal(EGAnetLab:::.el_nct_edges_note(text, "BH", c("A vs. B", "B vs. C"), 3),
+                 "Corrected. Only: A vs. B; B vs. C.")
+})
+
 test_that("variables in a node group but not in Variables are named", {
 
     data <- edgeStructureData()

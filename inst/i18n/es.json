@@ -431,6 +431,9 @@
             "Centrality values that differ between the networks after the correction for multiple tests: %d (see the centrality table).": [
                 "Valores de centralidad que difieren entre las redes tras la corrección por pruebas múltiples: %d (ver la tabla de centralidad)."
             ],
+            "Centrality values that differ between the networks at p of .05 or less, without correction for multiple tests: %d (see the centrality table). With many tests, some of these differences may appear by chance.": [
+                "Valores de centralidad que difieren entre las redes con p de .05 o menor, sin corrección por pruebas múltiples: %d (ver la tabla de centralidad). Con muchas pruebas, algunas de estas diferencias pueden aparecer por azar."
+            ],
             "Centrality: the difference in strength and expected influence of each item between the networks, with the chosen correction.": [
                 "Centralidad: la diferencia en fuerza e influencia esperada de cada ítem entre las redes, con la corrección elegida."
             ],
@@ -514,6 +517,9 @@
             ],
             "Connections that differ between the networks after the correction for multiple tests: %d (see the edge table).": [
                 "Conexiones que difieren entre las redes tras la corrección por pruebas múltiples: %d (ver la tabla de aristas)."
+            ],
+            "Connections that differ between the networks at p of .05 or less, without correction for multiple tests: %d (see the edge table). With many tests, some of these differences may appear by chance.": [
+                "Conexiones que difieren entre las redes con p de .05 o menor, sin corrección por pruebas múltiples: %d (ver la tabla de aristas). Con muchas pruebas, algunas de estas diferencias pueden aparecer por azar."
             ],
             "Control wording effects (random intercept)": [
                 "Controlar efectos de redacción (intercepto aleatorio)"
@@ -1739,6 +1745,9 @@
             "No edge differs between the networks at p of .05 or less after the correction.": [
                 "Ninguna arista difiere entre las redes con p de .05 o menor tras la corrección."
             ],
+            "No edge differs between the networks at p of .05 or less, without correction for multiple tests.": [
+                "Ninguna arista difiere entre las redes con p de .05 o menor, sin corrección por pruebas múltiples."
+            ],
             "No evidence that the networks of %s differ (Network Comparison Test).": [
                 "No hay evidencia de que las redes de %s difieran (Network Comparison Test)."
             ],
@@ -1751,8 +1760,14 @@
             "No individual connection differs after the correction for multiple tests.": [
                 "Ninguna conexión individual difiere tras la corrección por pruebas múltiples."
             ],
+            "No individual connection differs at p of .05 or less, without correction for multiple tests.": [
+                "Ninguna conexión individual difiere con p de .05 o menor, sin corrección por pruebas múltiples."
+            ],
             "No item differs in centrality between the networks after the correction for multiple tests.": [
                 "Ningún ítem difiere en centralidad entre las redes tras la corrección por pruebas múltiples."
+            ],
+            "No item differs in centrality between the networks at p of .05 or less, without correction for multiple tests.": [
+                "Ningún ítem difiere en centralidad entre las redes con p de .05 o menor, sin corrección por pruebas múltiples."
             ],
             "No item is marked in Negatively Worded Items, so nothing in this analysis supports reading the random intercept as a wording effect. Mark the negatively worded items, or read riEGA only as a sensitivity check.": [
                 "Ningún ítem está marcado en Ítems redactados en negativo, así que nada en este análisis respalda leer el intercepto aleatorio como un efecto de redacción. Marque los ítems redactados en negativo, o lea riEGA solo como una prueba de sensibilidad."
@@ -1783,6 +1798,9 @@
             ],
             "No variable differs in centrality between the networks after the correction for multiple tests.": [
                 "Ninguna variable difiere en centralidad entre las redes tras la corrección por pruebas múltiples."
+            ],
+            "No variable differs in centrality between the networks at p of .05 or less, without correction for multiple tests.": [
+                "Ninguna variable difiere en centralidad entre las redes con p de .05 o menor, sin corrección por pruebas múltiples."
             ],
             "Node Groups": [
                 "Grupos de Nodos"
@@ -2800,6 +2818,9 @@
             ],
             "These variables look like measurement schedule variables rather than responses, because nearly every person has the same value at the same measurement number: %s. Examples are the day or the beep number. Time variables change together by design, so they form a dimension of their own. Remove them from Items, and use one of them as Time if it orders the measurements.": [
                 "Estas variables parecen variables del calendario de mediciones y no respuestas, porque casi todas las personas tienen el mismo valor en el mismo número de medición: %s. Ejemplos son el día o el número de aviso. Las variables de tiempo cambian juntas por diseño, así que forman una dimensión propia. Quítelas de Ítems, y use una de ellas como Tiempo si ordena las mediciones."
+            ],
+            "This covers only the comparisons that could be run: %s.": [
+                "Esto abarca solo las comparaciones que se pudieron ejecutar: %s."
             ],
             "This result is valid only if the negatively worded items are in their original, unrecoded direction and the scale mixes both directions. If all items are worded in the same direction, do not read it as a wording effect.": [
                 "Este resultado solo es válido si los ítems redactados en negativo están en su dirección original, sin recodificar, y la escala mezcla ambas direcciones. Si todos los ítems están redactados en la misma dirección, no lo interprete como un efecto de redacción."

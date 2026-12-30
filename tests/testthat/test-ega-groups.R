@@ -168,6 +168,35 @@ test_that("NCT compares two independent groups", {
     }
 })
 
+test_that("a failed NCT leaves no 'No edge differs' note in Exploratory Graph Analysis", {
+
+    data <- groupData()
+    local_mocked_bindings(.el_nct = function(...)
+        list(value = NULL, error = "a made-up failure", warnings = character(0)),
+        .package = "EGAnetLab")
+    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12), group = "grp",
+                          runNCT = TRUE, nctIter = 100, nctEdges = TRUE, nctCentrality = TRUE)
+    # Nothing was tested, so an empty table is not a null result.
+    # ES: No se probó nada, así que la tabla vacía no es un resultado nulo.
+    expect_null(res$nctEdgeTable$notes$none)
+    expect_match(res$nctInterpretation$content, "a made-up failure", fixed = TRUE)
+})
+
+test_that("with no p-value correction, the NCT of Exploratory Graph Analysis does not mention one", {
+
+    skip_if_not_installed("NetworkComparisonTest")
+    data <- groupData()
+    res <- EGAnetLab::ega(data = data, vars = paste0("item", 1:12), group = "grp",
+                          runNCT = TRUE, nctIter = 100, nctEdges = TRUE, nctCentrality = TRUE,
+                          nctAdjust = "none")
+    text <- res$nctInterpretation$content
+    expect_match(text, "without correction for multiple tests", fixed = TRUE)
+    expect_false(grepl("after the correction", text, fixed = TRUE))
+    edges <- res$nctEdgeTable
+    if (edges$rowCount == 0)
+        expect_match(edges$notes$none$note, "without correction for multiple tests", fixed = TRUE)
+})
+
 test_that("NCT compares the same people measured twice", {
 
     skip_if_not_installed("NetworkComparisonTest")

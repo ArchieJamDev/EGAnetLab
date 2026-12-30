@@ -1,3 +1,19 @@
+# EGAnetLab (development version)
+
+**jamovi's audit of 1.1.1 (2026-12-24).**
+
+* **Empty edge table of the NCT.** The note "No edge differs between the
+  networks" appears only when at least one comparison ran (EGA and
+  Psychological Network Analysis). When every comparison failed, nothing
+  was tested, so the table no longer reports a null result. When only some
+  comparisons ran, the note names the ones it covers.
+* **p-value correction None.** The edge-table note and the interpretation
+  sentences for edges and centrality now say "without correction for
+  multiple tests" when the correction is None, instead of describing a
+  correction that was not applied.
+* **README.** The citation gives version 1.1.1; a test checks that it and
+  `CITATION.cff` follow `DESCRIPTION`.
+
 # EGAnetLab 1.1.1 (released 2026-12-24)
 
 Fixes to the report of the **Network Comparison Test** (EGA and

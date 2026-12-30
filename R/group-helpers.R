@@ -125,6 +125,41 @@
 }
 
 # -----------------------------------------------------------------------------
+# .el_nct_key(key, adjust)
+#
+# Input: key - a text key of the NCT section; adjust - the p-value correction.
+# Output: the key of the version that says no correction was applied
+#   ("<key>_nocorr") when the correction is None, otherwise key.
+# ES: Devuelve la clave del texto que dice que no se aplicó corrección
+#   cuando la corrección es Ninguna; si no, la misma clave.
+# -----------------------------------------------------------------------------
+.el_nct_key <- function(key, adjust) {
+    if (identical(adjust, "none")) paste0(key, "_nocorr") else key
+}
+
+# -----------------------------------------------------------------------------
+# .el_nct_edges_note(text, adjust, ran, total)
+#
+# Input: text - function(key) returning a text of the NCT section of
+#   .el_text(); adjust - the p-value correction; ran - labels of the
+#   comparisons that ran; total - number of comparisons asked for.
+# Output: the note for an edge table with no row, or NULL when no comparison
+#   ran (an empty table then is not a null result). When only some
+#   comparisons ran, the note names them.
+# ES: Nota de la tabla de aristas vacía, o NULL si no se ejecutó ninguna
+#   comparación (la tabla vacía no es entonces un resultado nulo). Si solo
+#   se ejecutaron algunas, la nota las nombra.
+# -----------------------------------------------------------------------------
+.el_nct_edges_note <- function(text, adjust, ran, total) {
+    if (length(ran) == 0)
+        return(NULL)
+    note <- text(.el_nct_key("no_edges_note", adjust))
+    if (length(ran) < total)
+        note <- paste(note, sprintf(text("no_edges_partial"), paste(ran, collapse = "; ")))
+    note
+}
+
+# -----------------------------------------------------------------------------
 # .el_nct()
 #
 # Input: d1, d2 - item data frames of the two groups (same columns); paired -

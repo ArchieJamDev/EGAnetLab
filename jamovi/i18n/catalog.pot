@@ -607,6 +607,10 @@ msgid "Centrality values that differ between the networks after the correction f
 msgstr ""
 
 #: R/texts.R
+msgid "Centrality values that differ between the networks at p of .05 or less, without correction for multiple tests: %d (see the centrality table). With many tests, some of these differences may appear by chance."
+msgstr ""
+
+#: R/texts.R
 msgid "Centrality: the difference in strength and expected influence of each item between the networks, with the chosen correction."
 msgstr ""
 
@@ -729,6 +733,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Connections that differ between the networks after the correction for multiple tests: %d (see the edge table)."
+msgstr ""
+
+#: R/texts.R
+msgid "Connections that differ between the networks at p of .05 or less, without correction for multiple tests: %d (see the edge table). With many tests, some of these differences may appear by chance."
 msgstr ""
 
 #: ega/options/runRI.title
@@ -2536,6 +2544,10 @@ msgstr ""
 msgid "No edge differs between the networks at p of .05 or less after the correction."
 msgstr ""
 
+#: R/texts.R
+msgid "No edge differs between the networks at p of .05 or less, without correction for multiple tests."
+msgstr ""
+
 #: R/texts-net.R
 msgid "No evidence that the networks of %s differ (Network Comparison Test)."
 msgstr ""
@@ -2553,7 +2565,15 @@ msgid "No individual connection differs after the correction for multiple tests.
 msgstr ""
 
 #: R/texts.R
+msgid "No individual connection differs at p of .05 or less, without correction for multiple tests."
+msgstr ""
+
+#: R/texts.R
 msgid "No item differs in centrality between the networks after the correction for multiple tests."
+msgstr ""
+
+#: R/texts.R
+msgid "No item differs in centrality between the networks at p of .05 or less, without correction for multiple tests."
 msgstr ""
 
 #: R/texts.R
@@ -2594,6 +2614,10 @@ msgstr ""
 
 #: R/texts-net.R
 msgid "No variable differs in centrality between the networks after the correction for multiple tests."
+msgstr ""
+
+#: R/texts-net.R
+msgid "No variable differs in centrality between the networks at p of .05 or less, without correction for multiple tests."
 msgstr ""
 
 #: netanalysis/ui[0][1].label
@@ -4008,6 +4032,10 @@ msgid "These variables look like measurement schedule variables rather than resp
 msgstr ""
 
 #: R/texts.R
+msgid "This covers only the comparisons that could be run: %s."
+msgstr ""
+
+#: R/texts.R
 msgid "This result is valid only if the negatively worded items are in their original, unrecoded direction and the scale mixes both directions. If all items are worded in the same direction, do not read it as a wording effect."
 msgstr ""
 
@@ -4613,3 +4641,4 @@ msgstr ""
 #: ega/results/cfaCompareMore.columns.title
 msgid "χ²/df"
 msgstr ""
+

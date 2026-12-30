@@ -167,6 +167,7 @@
             interp_S_sig = .("Global strength differs: %s in %s and %s in %s (%s). In one network the variables are, overall, more strongly connected."),
             interp_S_ns = .("No difference in global strength was detected: %s in %s and %s in %s (%s). Not detecting a difference does not show that the overall level of connection is the same."),
             interp_cen_none = .("No variable differs in centrality between the networks after the correction for multiple tests."),
+            interp_cen_none_nocorr = .("No variable differs in centrality between the networks at p of .05 or less, without correction for multiple tests."),
             NULL),
         key = switch(key,
             intro = .("This summary gathers the main results of the sections below, what remains uncertain and what needs attention. Each line points to the section that explains it."),
@@ -226,7 +227,7 @@
         choices = c("h_gamma", "h_communities", "gamma_g50", "gamma_g25", "gamma_g0", "communities_none", "communities_declared", "communities_detect", "stability"),
         cen = c("intro", "guide", "guide_z", "guide_raw", "empty", "failed", "no_order", "order_bad", "order_mid", "order_good", "ei_diff", "ei_same", "bridge_top", "bridge_none"),
         bn = c("intro", "done", "failed", "empty", "guide", "m_strength", "m_ei", "m_ei2", "m_bstrength", "m_bei", "diff_note", "interp_diff", "interp_edge_diff", "interp_next", "sd_zero", "interp_cs_good", "interp_cs_mid", "interp_cs_bad"),
-        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "failed_other", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none"),
+        nct = c("estimator_pearson", "estimator_same", "blocks", "nothing", "paired_count", "complete_cases", "interp_next", "plot_note", "failed", "failed_other", "guide", "interp_M_sig", "interp_M_ns", "interp_S_sig", "interp_S_ns", "interp_cen_none", "interp_cen_none_nocorr"),
         key = c("intro", "none_findings", "network", "network_empty", "cen_no_cs", "cen_top", "cs_line", "cs_bad_line", "groups_left_out", "nct_same", "nct_diff", "nct_structure", "nct_strength", "nct_both", "binary", "ratio", "notes"),
         report = c("p_network", "p_stability", "p_nct", "nct_pair", "nct_pair_paired", "p_nct_tests", "p_nct_tests_none", "nct_t_edges", "nct_t_cen", "nct_t_both", "p_causal", "corr_auto", "corr_pearson", "corr_spearman", "na_pairwise", "na_listwise")
     )
