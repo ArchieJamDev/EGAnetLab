@@ -273,8 +273,8 @@ table.
 | Network Comparison Test | Permutations | 1000 | More when a p value is close to the threshold |
 | Network Comparison Test | Test every edge / Test strength and expected influence | Off | On to locate where two networks differ |
 | Network Comparison Test | p-value correction | Holm | Another method if your field requires it |
-| Output | Key findings summary, About your choices, Table of edges, Report paragraph and record | On | Off to shorten the output |
-| Output | Reading guides (section introductions, how to read each table, "Next step" sentences) | Off | On while learning the method or teaching it |
+| Report Content | Key findings summary, About your choices, Table of edges, Report paragraph and record | On | Off to shorten the output |
+| Report Content | Help texts (section introductions, how to read each table, "Next step" sentences) | Off | On while learning the method or teaching it |
 | Network Plot | Layout, nodes, edges, labels, legend | Module defaults | Same controls as the EGA plot |
 
 ## 9. Notices and what to do about them

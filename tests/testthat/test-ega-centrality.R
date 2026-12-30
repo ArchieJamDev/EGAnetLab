@@ -173,7 +173,7 @@ test_that("the centrality bootstrap passes jamovi's checkpoint", {
     expect_match(body, "checkpoint = function() private$.checkpoint()", fixed = TRUE)
 })
 
-test_that("Reading guides hides the fixed texts of EGA's sections", {
+test_that("Help texts hides the fixed texts of EGA's sections", {
 
     data <- edgeStructureData()
     run <- function(guides) EGAnetLab::ega(data = data, vars = paste0("item", 1:12),

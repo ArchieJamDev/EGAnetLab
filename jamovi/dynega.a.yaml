@@ -212,7 +212,7 @@ options:
   # ES: Textos didácticos fijos (introducción del nivel individual y frases
   # de "Siguiente paso"), como en EGA.
   - name: showGuides
-    title: Reading guides
+    title: Help texts
     type: Bool
     default: false
 

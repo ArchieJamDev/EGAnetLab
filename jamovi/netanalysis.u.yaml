@@ -186,7 +186,7 @@ children:
             name: showNctPlot
             enable: (runNCT)
   - type: CollapseBox
-    label: Output
+    label: Report Content
     collapsed: true
     children:
       - type: LayoutBox

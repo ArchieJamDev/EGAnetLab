@@ -576,8 +576,12 @@ options:
   # secciones y frases de "Siguiente paso". Desactivados por defecto para que
   # el informe sea compacto, como en el resto de la suite; una casilla los
   # muestra todos.
+  # Shown as "Help texts" ("Ayudas") in Report Content: these texts do not
+  # change with the data and will move to the future help panel.
+  # ES: Se muestra como "Help texts" ("Ayudas") en Report Content: estos
+  # textos no cambian con los datos y pasarán al futuro panel de ayuda.
   - name: showGuides
-    title: Reading guides
+    title: Help texts
     type: Bool
     default: false
 

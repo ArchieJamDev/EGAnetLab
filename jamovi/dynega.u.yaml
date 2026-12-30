@@ -113,7 +113,7 @@ children:
             name: showIndTable
             enable: (levelIndividual)
   - type: CollapseBox
-    label: Output
+    label: Report Content
     collapsed: true
     children:
       - type: LayoutBox

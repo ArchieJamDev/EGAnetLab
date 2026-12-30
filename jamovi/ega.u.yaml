@@ -324,7 +324,7 @@ children:
             name: splitOV
             enable: (runCFA && splitSample)
   - type: CollapseBox
-    label: Output
+    label: Report Content
     collapsed: true
     children:
       - type: LayoutBox

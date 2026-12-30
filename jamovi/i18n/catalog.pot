@@ -2784,7 +2784,8 @@ msgstr ""
 
 #: ega/ui[10].label
 #: dynega/ui[4].label
-msgid "Output"
+#: netanalysis/ui[6].label
+msgid "Report Content"
 msgstr ""
 
 #: R/texts.R
@@ -3034,7 +3035,7 @@ msgid "Reading"
 msgstr ""
 
 #: ega/options/showGuides.title
-msgid "Reading guides"
+msgid "Help texts"
 msgstr ""
 
 #: ega/options/edgeNegColor/red.title

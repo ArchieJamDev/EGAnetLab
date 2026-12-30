@@ -300,7 +300,7 @@ options:
     default: true
 
   - name: showGuides
-    title: Reading guides
+    title: Help texts
     type: Bool
     default: false
 
