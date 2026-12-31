@@ -3,6 +3,9 @@
 Interface names in the Report Content box and fixes from jamovi's audit of
 1.1.1 to the Network Comparison Test texts. No estimated result changes.
 
+* Archived in Zenodo: version DOI
+  [10.5281/zenodo.25799472](https://doi.org/10.5281/zenodo.25799472).
+
 **Interface.**
 
 * **Report Content.** The *Output* box of every analysis (EGA, Dynamic
